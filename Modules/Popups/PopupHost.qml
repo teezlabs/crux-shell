@@ -151,6 +151,7 @@ PanelWindow {
     HuePanelContent {
       id: hueContent
       anchors.fill: parent
+      active: hueCard.shown
     }
   }
 
