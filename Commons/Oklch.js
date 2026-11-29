@@ -1,6 +1,6 @@
 .pragma library
 
-// OKLCH <-> sRGB hex (Björn Ottosson's OKLab), and crux's theme generator built on it.
+// OKLCH <-> sRGB hex (Björn Ottosson's OKLab), and the full-saturation helper the Hue swatches use.
 // L is 0..1, C is chroma (about 0..0.37 inside sRGB), H is degrees.
 
 function _toLinear(c) {
@@ -72,33 +72,6 @@ function fromHex(hex) {
   var C = Math.sqrt(A * A + B * B);
   var H = C < 1e-4 ? 0 : (Math.atan2(B, A) * 180 / Math.PI + 360) % 360;
   return { "L": L, "C": C, "H": H };
-}
-
-// Every crux theme role from one accent. mood scales how much colour the surfaces and accent carry:
-// "muted" 0.5, "balanced" 1, "vivid" 1.6.
-function generate(accentHex, mood) {
-  var k = mood === "muted" ? 0.5 : mood === "vivid" ? 1.6 : 1;
-  var a = fromHex(accentHex);
-  var H = a.H;
-  var accentC = Math.max(0.1 * k, Math.min(0.2, a.C));
-  var tint = 0.012 * k;
-  return {
-    "surface": toHex(0.16, tint, H),
-    "surfaceContainerLow": toHex(0.19, tint, H),
-    "surfaceContainer": toHex(0.22, tint * 1.1, H),
-    "surfaceContainerHigh": toHex(0.27, tint * 1.2, H),
-    "outline": toHex(0.42, tint * 1.6, H),
-    "outlineVariant": toHex(0.33, tint * 1.4, H),
-    "primary": toHex(0.8, accentC, H),
-    "primaryContainer": toHex(0.36, accentC * 0.45, H),
-    "primaryContainerText": toHex(0.9, accentC * 0.35, H),
-    "tertiary": toHex(0.8, accentC * 0.6, (H + 60) % 360),
-    "errorTone": toHex(0.76, 0.14, 25),
-    "surfaceText": toHex(0.93, tint * 0.8, H),
-    "surfaceTextMuted": toHex(0.76, tint * 1.2, H),
-    "primaryText": toHex(0.2, accentC * 0.25, H),
-    "errorText": toHex(0.2, 0.04, 25)
-  };
 }
 
 // The same hue at full HSV saturation and value: the purest version of a colour, as a bulb shows it.
