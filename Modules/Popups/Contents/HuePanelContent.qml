@@ -77,31 +77,29 @@ ColumnLayout {
     }
   }
 
-  // The lights' colour right now, then colours that go with the current theme: primary, tertiary, and harmonies of
-  // the primary hue, rotated in OKLCH. Each is shown at full HSV saturation, the purest version of its hue, and the
-  // lamp gets it as exact xy.
+  // The lights' colour right now, then four that sit with the current theme: primary, its two neighbouring hues
+  // (±30° in OKLCH) and tertiary. Each is shown at full HSV saturation, as a bulb shows it, and sent as exact xy.
   readonly property var themeSwatches: {
     const p = Oklch.fromHex(Colors.primary.toString());
     const t = Oklch.fromHex(Colors.tertiary.toString());
     const vivid = h => Oklch.pure(Oklch.toHex(0.72, 0.15, (h + 360) % 360));
-    const at = (dh, label) => ({
-          "color": vivid(p.H + dh),
-          "label": label
-        });
     return [
+      {
+        "color": vivid(p.H - 30),
+        "label": "Near primary"
+      },
       {
         "color": vivid(p.H),
         "label": "Primary"
       },
       {
+        "color": vivid(p.H + 30),
+        "label": "Near primary"
+      },
+      {
         "color": vivid(t.H),
         "label": "Tertiary"
-      },
-      at(-30, "Neighbour"),
-      at(30, "Neighbour"),
-      at(120, "Triad"),
-      at(240, "Triad"),
-      at(180, "Complement")
+      }
     ];
   }
 
