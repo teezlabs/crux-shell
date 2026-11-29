@@ -100,3 +100,19 @@ function generate(accentHex, mood) {
     "errorText": toHex(0.2, 0.04, 25)
   };
 }
+
+// The same hue at full HSV saturation and value: the purest version of a colour, as a bulb shows it.
+function pure(hex) {
+  var m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(String(hex || ""));
+  if (!m)
+    return "#ffffff";
+  var r = parseInt(m[1], 16) / 255, g = parseInt(m[2], 16) / 255, b = parseInt(m[3], 16) / 255;
+  var max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+  if (d < 1e-6)
+    return "#ffffff";
+  var h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  h = (h * 60 + 360) % 360;
+  var x = 1 - Math.abs((h / 60) % 2 - 1);
+  var rgb = h < 60 ? [1, x, 0] : h < 120 ? [x, 1, 0] : h < 180 ? [0, 1, x] : h < 240 ? [0, x, 1] : h < 300 ? [x, 0, 1] : [1, 0, x];
+  return "#" + rgb.map(_hex2).join("");
+}

@@ -78,22 +78,23 @@ ColumnLayout {
   }
 
   // The lights' colour right now, then colours that go with the current theme: primary, tertiary, and harmonies of
-  // the primary hue, kept bright and saturated enough to read on a bulb.
+  // the primary hue, rotated in OKLCH. Each is shown at full HSV saturation, the purest version of its hue, and the
+  // lamp gets it as exact xy.
   readonly property var themeSwatches: {
     const p = Oklch.fromHex(Colors.primary.toString());
     const t = Oklch.fromHex(Colors.tertiary.toString());
-    const C = Math.max(0.15, p.C * 1.3);
+    const vivid = h => Oklch.pure(Oklch.toHex(0.72, 0.15, (h + 360) % 360));
     const at = (dh, label) => ({
-          "color": Oklch.toHex(0.75, C, (p.H + dh + 360) % 360),
+          "color": vivid(p.H + dh),
           "label": label
         });
     return [
       {
-        "color": Oklch.toHex(0.78, Math.max(0.12, p.C * 1.2), p.H),
+        "color": vivid(p.H),
         "label": "Primary"
       },
       {
-        "color": Oklch.toHex(0.78, Math.max(0.12, t.C * 1.2), t.H),
+        "color": vivid(t.H),
         "label": "Tertiary"
       },
       at(-30, "Neighbour"),
@@ -104,13 +105,13 @@ ColumnLayout {
     ];
   }
 
-  // Same hue and saturation as what the lights show (lightness doesn't reach the bulb).
+  // Same xy as what the lights show (lightness doesn't reach the bulb).
   function matchesLight(c) {
     if (!root.group)
       return false;
-    const l = root.group.lightColor;
-    const dh = Math.abs(c.hsvHue - l.hsvHue);
-    return Math.min(dh, 1 - dh) < 0.015 && Math.abs(c.hsvSaturation - l.hsvSaturation) < 0.08;
+    const a = Hue.rgbToXy(c);
+    const b = Hue.rgbToXy(root.group.lightColor);
+    return Math.abs(a[0] - b[0]) < 0.01 && Math.abs(a[1] - b[1]) < 0.01;
   }
 
   ColumnLayout {

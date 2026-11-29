@@ -68,6 +68,19 @@ Singleton {
     return Qt.rgba(r / m, g / m, b / m, 1);
   }
 
+  // sRGB to CIE xy (Philips' published conversion); the bridge clips it to what the bulb can show.
+  function rgbToXy(c) {
+    const lin = v => v > 0.04045 ? Math.pow((v + 0.055) / 1.055, 2.4) : v / 12.92;
+    const r = lin(c.r), g = lin(c.g), b = lin(c.b);
+    const X = r * 0.664511 + g * 0.154324 + b * 0.162028;
+    const Y = r * 0.283881 + g * 0.668433 + b * 0.047685;
+    const Z = r * 0.000088 + g * 0.072310 + b * 0.986039;
+    const sum = X + Y + Z;
+    if (sum <= 0)
+      return [0.3227, 0.329];
+    return [Math.round(X / sum * 10000) / 10000, Math.round(Y / sum * 10000) / 10000];
+  }
+
   // Colour temperature to RGB (Tanner Helland's fit), for lights in white mode.
   function _kelvinToRgb(k) {
     const t = Math.max(1000, Math.min(40000, k)) / 100;
@@ -351,21 +364,17 @@ Singleton {
       debounceTimer.restart();
     }
 
-    // Applies an RGB color immediately via the bulb's HSV support
+    // Applies an RGB colour as exact CIE xy; hue/sat only approximates it.
     function setColor(rgbColor) {
-      const hueFrac = Math.max(0, rgbColor.hsvHue); // -1 for achromatic (gray/white) - clamp to 0
-      const hue = Math.round(hueFrac * 65535);
-      const sat = Math.round(rgbColor.hsvSaturation * 254);
-
+      const xy = root.rgbToXy(rgbColor);
       group.lastColor = rgbColor;
-      group.lightColor = Qt.hsva(Math.max(0, rgbColor.hsvHue), rgbColor.hsvSaturation, 1, 1);
+      group.lightColor = root._xyToRgb(xy[0], xy[1]);
       group.on = true;
       debounceTimer.stop();
       group.queuedBrightness01 = -1;
       group._sendState({
                           "on": true,
-                          "hue": hue,
-                          "sat": sat
+                          "xy": xy
                         });
     }
 
