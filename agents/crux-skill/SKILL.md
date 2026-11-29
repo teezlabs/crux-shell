@@ -1,6 +1,6 @@
 ---
 name: crux
-description: 'REQUIRED for working on "crux shell" — the user''s own from-scratch QuickShell desktop at ~/.config/quickshell/crux, their daily driver. Use when editing anything under ~/.config/quickshell/crux, adding or fixing bar widgets, popups or settings, porting features from Omarchy (basecamp/omarchy) or noctalia-shell into crux, or touching ~/.config/hypr/ in service of crux. Triggers: crux shell, crux bar, QuickShell widget, bar widget registry, PopupHost, Hyprland Lua config, omarchy source port, matugen theming.'
+description: 'REQUIRED for working on "crux shell" — the user''s own from-scratch QuickShell desktop at ~/.config/quickshell/crux, their daily driver. Use when editing anything under ~/.config/quickshell/crux, adding or fixing bar widgets, popups or settings, porting features from noctalia-shell into crux, or touching ~/.config/hypr/ in service of crux. Triggers: crux shell, crux bar, QuickShell widget, bar widget registry, PopupHost, Hyprland Lua config, noctalia source port, matugen theming.'
 ---
 
 # Crux

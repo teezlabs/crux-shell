@@ -1,19 +1,17 @@
-# Porting From Omarchy or noctalia
+# Porting From noctalia
 
 Read this before bringing a feature over from another shell.
 
 ## Get the source
 
-- **Omarchy:** fetch it fresh, `git clone --depth 1 --branch quattro https://github.com/basecamp/omarchy`. Panels live in `shell/plugins/panels/<name>/{Panel.qml,Model.js,manifest.json}`, bar widgets in `shell/plugins/bar/widgets/`, CLI helpers in `bin/omarchy-*`
 - **noctalia-shell:** `~/dev/noctalia-shell`
-- `~/dev/omarchy`, `~/dev/aurora-plugins` and `aurora-switch-shell` no longer exist. Don't search the disk for them
 
 ## What to copy and what to rebuild
 
-- **Copy verbatim:** `Model.js` files. They're plain JS (parsing, sorting, formatting) with no framework ties. `NetworkModel.js` and `BluetoothModel.js` came over this way
-- **Copy and rename:** `bin/omarchy-*` scripts that don't call other Omarchy scripts. Check with `grep -n "omarchy-\|source " <script>` first, then rename to `crux-*`
-- **Rebuild:** `Panel.qml` and widget files. They're built on Omarchy's `Ui` kit and plugin framework. Read them for the data flow (which `Quickshell.*` service, which calls, in what order), then rebuild the UI on crux's `Widgets/` kit
-- **Never import** Omarchy's `shell/Ui/` or `shell/Commons/` wholesale
+- **Copy verbatim:** plain JS helpers (parsing, sorting, formatting) with no framework ties
+- **Copy and rename:** CLI scripts that don't call other scripts from the source shell. Check with `grep -n "source " <script>` first, then rename to `crux-*`
+- **Rebuild:** panels and widgets built on the source shell's own UI kit. Read them for the data flow (which `Quickshell.*` service, which calls, in what order), then rebuild the UI on crux's `Widgets/` kit
+- **Never import** another shell's UI kit or commons wholesale
 
 ## Fitting it into crux
 
