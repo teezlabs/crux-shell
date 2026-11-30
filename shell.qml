@@ -1,4 +1,5 @@
 //@ pragma UseQApplication
+//@ pragma Env QSG_RENDER_LOOP=basic
 // crux shell entry point (`qs -c crux`). UseQApplication is required for the tray's DBusMenu popups.
 
 import QtQuick
