@@ -56,7 +56,7 @@ Item {
         }
       }
 
-      ArchLogo {
+      CruxLogo {
         anchors.centerIn: parent
         width: 16
         height: 16
