@@ -95,3 +95,7 @@ Some Material Symbols glyphs (`settings` is the clear case) build their filled f
 ## `FileView.setText` doesn't create a missing file
 
 On a `FileView` whose file doesn't exist yet, `setText()` silently writes nothing: no file, no log line. `Monitors.keep()` lost its first saved layout this way on 2026-11-28. To create a file, write it through a `Process` (`printf "%s\n" "$2" > "$1.tmp" && mv "$1.tmp" "$1"`).
+
+## A `WheelHandler` that declines a touchpad event doesn't hand it to its `Flickable`
+
+`NSmoothWheel` used to set `event.accepted = false` on phased (touchpad) wheel events, expecting the `Flickable` to scroll them with its own kinetics. On Qt 6.12 under Hyprland the declined events never reach the `Flickable`: on shittop on 2026-11-30, a logging test got 782 touchpad events (`device.type` 4, `phase` 2) and `contentY` never moved, so no crux scroll view scrolled with a touchpad. The handler now moves `contentY` by `pixelDelta.y` itself. The compositor already sends decaying deltas after the fingers lift, so the momentum survives without Qt's.

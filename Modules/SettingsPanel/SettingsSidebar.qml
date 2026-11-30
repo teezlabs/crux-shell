@@ -19,9 +19,28 @@ ColumnLayout {
   signal searchQueryEdited(string text)
   signal tabSelected(string id)
 
+  // Search hit picked by the arrow keys; Return opens it.
+  property int selectedIndex: 0
+  onSearchResultsChanged: selectedIndex = 0
+
   function focusSearch(): void {
     searchInput.forceActiveFocus();
     searchInput.selectAll();
+  }
+
+  function moveSelection(step: int): void {
+    if (panel.searchResults.length === 0)
+      return;
+    panel.selectedIndex = Math.max(0, Math.min(panel.searchResults.length - 1, panel.selectedIndex + step));
+    const item = resultsRepeater.itemAt(panel.selectedIndex);
+    if (!item)
+      return;
+    const top = item.y + resultsCol.y;
+    const bottom = top + item.height;
+    if (top < scrollView.contentY)
+      scrollView.contentY = top;
+    else if (bottom > scrollView.contentY + scrollView.height)
+      scrollView.contentY = bottom - scrollView.height;
   }
 
   spacing: 2
@@ -94,6 +113,12 @@ ColumnLayout {
           clip: true
           text: panel.searchQuery
           onTextChanged: panel.searchQueryEdited(text)
+          Keys.onDownPressed: panel.moveSelection(1)
+          Keys.onUpPressed: panel.moveSelection(-1)
+          Keys.onReturnPressed: if (panel.searchResults.length > 0)
+            panel.jumpToSearchHit(panel.searchResults[panel.selectedIndex])
+          Keys.onEnterPressed: if (panel.searchResults.length > 0)
+            panel.jumpToSearchHit(panel.searchResults[panel.selectedIndex])
 
           NText {
             visible: searchInput.text === "" && !searchInput.activeFocus
@@ -230,17 +255,28 @@ ColumnLayout {
           }
 
           Repeater {
+            id: resultsRepeater
             model: panel.searchResults
 
             delegate: Item {
               id: resultItem
               required property var modelData
+              required property int index
+              readonly property bool selected: index === panel.selectedIndex
               Layout.fillWidth: true
               height: 40
 
               Rectangle {
                 anchors.fill: parent
-                color: resultHover.hovered ? Colors.surfaceContainerHigh : "transparent"
+                color: resultItem.selected || resultHover.hovered ? Colors.surfaceContainerHigh : "transparent"
+              }
+              Rectangle {
+                visible: resultItem.selected
+                anchors.left: parent.left
+                anchors.top: parent.top
+                anchors.bottom: parent.bottom
+                width: Tokens.borderMarker
+                color: Colors.primary
               }
 
               ColumnLayout {
