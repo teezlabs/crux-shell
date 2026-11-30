@@ -930,3 +930,9 @@ The grid cell is about 1.5% of the screen width, clamped to 20–60px, picked so
 Resizing uses `Item.scale` on the card's frame, where noctalia multiplied every size by `widgetScale` to keep text sharp. That's one property instead of a size factor threaded through every widget, at the cost of slightly soft icons at odd scales: `NSymbol` uses native rendering (see the filled-glyph note in `docs/qml-gotchas.md`), which doesn't rescale crisply the way distance-field text does.
 
 Positions are bindings to the saved settings, with the live drag offset added while a drag is active. Nothing assigns `x` or `y` directly, so "Reset position and size" needs no binding restore.
+
+## The logo
+
+The mark is the shell's chamfered octagon with its right edge removed, so the C ends in the same 45° cut as every panel corner. The diamond in the mouth has its edges parallel to the jaws, with an even gap to both. It sits on a 48-unit grid with a 4-unit margin and a 7-unit wall, and uses only 0°, 45° and 90° edges. It was picked from three families (an open C, the Southern Cross constellation and the four trimmed corners) because it's the one that still reads at 16px.
+
+`Assets/Logo/crux.svg` is the mark alone, filled with `currentColor`, for use inside the shell, where it should take `Colors.primary` and follow a retheme. `.github/logo-dark.svg` and `.github/logo-light.svg` are the README lockups. GitHub renders README images without the page's colors or fonts, so these use fixed colors (the amber `#ffb873` and its light-scheme counterpart `#8f4f0e`) and the "crux" text is converted to outlines from Departure Mono (OFL) at 44 units, 8 units from the mark.
