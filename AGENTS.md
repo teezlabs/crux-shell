@@ -6,7 +6,7 @@ Deeper instructions for specific kinds of work live in `agents/skills/`. Read th
 - [`agents/skills/bar-widgets.md`](agents/skills/bar-widgets.md) - adding or changing widgets under `Modules/Bar/`
 - [`agents/skills/popups.md`](agents/skills/popups.md) - popups, panels, PopupHost cards and their IPC targets
 - [`agents/skills/settings.md`](agents/skills/settings.md) - new settings, schema files and settings-panel tabs
-- [`agents/skills/porting.md`](agents/skills/porting.md) - bringing a feature over from Omarchy or noctalia-shell
+- [`agents/skills/porting.md`](agents/skills/porting.md) - bringing a feature over from noctalia-shell
 - [`agents/skills/privileged.md`](agents/skills/privileged.md) - scripts that need root, the polkit agent, the lock screen
 - [`agents/skills/visual-verification.md`](agents/skills/visual-verification.md) - checking any change with a visual effect in the running shell
 
@@ -42,7 +42,7 @@ Two documentation trees, split by genre:
 
 # Command Naming
 
-CLI helpers live in `bin/` and all start with `crux-`. Scripts ported from Omarchy keep their name with `omarchy-` swapped for `crux-` (`crux-network-status`, `crux-bluetooth-device`).
+CLI helpers live in `bin/` and all start with `crux-`.
 
 # Runtime Environment
 

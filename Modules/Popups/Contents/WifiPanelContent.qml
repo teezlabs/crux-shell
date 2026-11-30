@@ -41,7 +41,7 @@ ColumnLayout {
 
   readonly property string _binDir: Quickshell.shellDir + "/bin/"
 
-  // ---------------- Connection details (ported from Omarchy's Panel.qml) ----------------
+  // ---------------- Connection details ----------------
   property var info: ({})
   property real prevRxBytes: 0
   property real prevTxBytes: 0

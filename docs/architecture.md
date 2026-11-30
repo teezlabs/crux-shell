@@ -27,7 +27,7 @@ Modules/
   <Feature>/             # Launcher, Notifications, Sidebar, SessionMenu, Wallpaper,
                          # Background, LockScreen, OSD, Polkit, Tooltip, SettingsPanel
 Assets/                  # bundled fonts and images
-bin/crux-*               # CLI helpers, many ported from Omarchy
+bin/crux-*               # CLI helpers
 packaging/               # PKGBUILD (AUR source of truth), sudoers grants
 site/                    # teezlabs.github.io/crux-shell, deployed by pages.yml
 docs/                    # this reference; the visual spec PDF
