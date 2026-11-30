@@ -38,6 +38,83 @@ Singleton {
 
   readonly property QtObject selectedGroup: root.getGroup(Settings.data.hue.selectedGroupId)
 
+  // The colour a group's lights show, from its v1 `action` state, whichever colour mode it's in.
+  function actionColor(action) {
+    if (!action)
+      return Qt.rgba(1, 1, 1, 1);
+    if (action.colormode === "xy" && Array.isArray(action.xy))
+      return root._xyToRgb(action.xy[0], action.xy[1]);
+    if (action.colormode === "ct" && typeof action.ct === "number")
+      return root._kelvinToRgb(1000000 / action.ct);
+    if (typeof action.hue === "number" && typeof action.sat === "number")
+      return Qt.hsva(action.hue / 65535, action.sat / 254, 1, 1);
+    return Qt.rgba(1, 1, 1, 1);
+  }
+
+  // CIE xy to sRGB at full brightness (Philips' published conversion).
+  function _xyToRgb(x, y) {
+    const z = 1 - x - y;
+    const Y = 1;
+    const X = y > 0 ? (Y / y) * x : 0;
+    const Z = y > 0 ? (Y / y) * z : 0;
+    let r = X * 1.656492 - Y * 0.354851 - Z * 0.255038;
+    let g = -X * 0.707196 + Y * 1.655397 + Z * 0.036152;
+    let b = X * 0.051713 - Y * 0.121364 + Z * 1.011530;
+    const gamma = c => c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055;
+    r = gamma(Math.max(0, r));
+    g = gamma(Math.max(0, g));
+    b = gamma(Math.max(0, b));
+    const m = Math.max(r, g, b, 1e-6);
+    return Qt.rgba(r / m, g / m, b / m, 1);
+  }
+
+  // sRGB to CIE xy (Philips' published conversion); the bridge clips it to what the bulb can show.
+  function rgbToXy(c) {
+    const lin = v => v > 0.04045 ? Math.pow((v + 0.055) / 1.055, 2.4) : v / 12.92;
+    const r = lin(c.r), g = lin(c.g), b = lin(c.b);
+    const X = r * 0.664511 + g * 0.154324 + b * 0.162028;
+    const Y = r * 0.283881 + g * 0.668433 + b * 0.047685;
+    const Z = r * 0.000088 + g * 0.072310 + b * 0.986039;
+    const sum = X + Y + Z;
+    if (sum <= 0)
+      return [0.3227, 0.329];
+    return [Math.round(X / sum * 10000) / 10000, Math.round(Y / sum * 10000) / 10000];
+  }
+
+  // Colour temperature to RGB (Tanner Helland's fit), for lights in white mode.
+  function _kelvinToRgb(k) {
+    const t = Math.max(1000, Math.min(40000, k)) / 100;
+    const r = t <= 66 ? 255 : 329.698727446 * Math.pow(t - 60, -0.1332047592);
+    const g = t <= 66 ? 99.4708025861 * Math.log(t) - 161.1195681661 : 288.1221695283 * Math.pow(t - 60, -0.0755148492);
+    const b = t >= 66 ? 255 : (t <= 19 ? 0 : 138.5177312231 * Math.log(t - 10) - 305.0447927307);
+    const c = v => Math.max(0, Math.min(255, v)) / 255;
+    return Qt.rgba(c(r), c(g), c(b), 1);
+  }
+
+  // Re-reads one group's power, brightness and colour in place (the popup calls this when it opens).
+  function refreshGroup(group) {
+    if (!root.paired || !group)
+      return;
+    const request = new XMLHttpRequest();
+    request.onreadystatechange = function () {
+      if (request.readyState !== XMLHttpRequest.DONE || request.status !== 200)
+        return;
+      try {
+        const g = JSON.parse(request.responseText);
+        if (!g || !g.action)
+          return;
+        group.on = !!(g.state && g.state.any_on);
+        if (typeof g.action.bri === "number")
+          group.brightness01 = g.action.bri / 254;
+        group.lightColor = root.actionColor(g.action);
+      } catch (e) {
+        console.warn("[Hue] Couldn't read group", group.groupId, e);
+      }
+    };
+    request.open("GET", `http://${root.bridgeIp}/api/${root.username}/groups/${group.groupId}`);
+    request.send();
+  }
+
   function selectGroup(groupId, groupName) {
     Settings.data.hue.selectedGroupId = groupId;
     Settings.data.hue.selectedGroupName = groupName;
@@ -228,7 +305,8 @@ Singleton {
                         "groupId": groupId,
                         "name": g.name,
                         "on": !!(g.action && g.action.on),
-                        "brightness01": bri / 254
+                        "brightness01": bri / 254,
+                        "lightColor": root.actionColor(g.action)
                       });
         }
         root.groupsData = parsed;
@@ -262,6 +340,8 @@ Singleton {
     property bool on: modelData.on
     property real brightness01: modelData.brightness01
     property color lastColor: "white"
+    // What the lights actually show, read from the bridge; updated locally on setColor.
+    property color lightColor: modelData.lightColor !== undefined ? modelData.lightColor : "white"
 
     property real queuedBrightness01: -1
 
@@ -284,20 +364,17 @@ Singleton {
       debounceTimer.restart();
     }
 
-    // Applies an RGB color immediately via the bulb's HSV support
+    // Applies an RGB colour as exact CIE xy; hue/sat only approximates it.
     function setColor(rgbColor) {
-      const hueFrac = Math.max(0, rgbColor.hsvHue); // -1 for achromatic (gray/white) - clamp to 0
-      const hue = Math.round(hueFrac * 65535);
-      const sat = Math.round(rgbColor.hsvSaturation * 254);
-
+      const xy = root.rgbToXy(rgbColor);
       group.lastColor = rgbColor;
+      group.lightColor = root._xyToRgb(xy[0], xy[1]);
       group.on = true;
       debounceTimer.stop();
       group.queuedBrightness01 = -1;
       group._sendState({
                           "on": true,
-                          "hue": hue,
-                          "sat": sat
+                          "xy": xy
                         });
     }
 

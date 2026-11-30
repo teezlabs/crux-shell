@@ -5,10 +5,16 @@ import qs.Modules.SettingsPanel.Controls
 import qs.Widgets
 import qs.Modules.Popups
 import qs.Services
+import "../../../Commons/Oklch.js" as Oklch
 
 // Hue brightness and colour control; bridge pairing lives in Settings > Hue.
 ColumnLayout {
   id: root
+
+  // Bound to the card's `shown`; opening re-reads what the lights actually show.
+  property bool active: false
+  onActiveChanged: if (active)
+    Hue.refreshGroup(root.group)
 
   spacing: Tokens.spaceLg
 
@@ -71,31 +77,118 @@ ColumnLayout {
     }
   }
 
-  Row {
-    id: colorSwatchRow
-    spacing: 10
+  // The lights' colour right now, then four that sit with the current theme: primary, its two neighbouring hues
+  // (±30° in OKLCH) and tertiary. Each is shown at full HSV saturation, as a bulb shows it, and sent as exact xy.
+  readonly property var themeSwatches: {
+    const p = Oklch.fromHex(Colors.primary.toString());
+    const t = Oklch.fromHex(Colors.tertiary.toString());
+    const vivid = h => Oklch.pure(Oklch.toHex(0.72, 0.15, (h + 360) % 360));
+    return [
+      {
+        "color": vivid(p.H - 30),
+        "label": "Near primary"
+      },
+      {
+        "color": vivid(p.H),
+        "label": "Primary"
+      },
+      {
+        "color": vivid(p.H + 30),
+        "label": "Near primary"
+      },
+      {
+        "color": vivid(t.H),
+        "label": "Tertiary"
+      }
+    ];
+  }
+
+  // Same xy as what the lights show (lightness doesn't reach the bulb).
+  function matchesLight(c) {
+    if (!root.group)
+      return false;
+    const a = Hue.rgbToXy(c);
+    const b = Hue.rgbToXy(root.group.lightColor);
+    return Math.abs(a[0] - b[0]) < 0.01 && Math.abs(a[1] - b[1]) < 0.01;
+  }
+
+  ColumnLayout {
+    Layout.fillWidth: true
     visible: Hue.paired && root.group !== null
+    spacing: Tokens.spaceSm
 
-    property int diameter: 22
+    NText {
+      text: "COLOUR"
+      tracking: true
+      size: NText.Size.LabelXs
+      color: Colors.labelText
+    }
 
-    Repeater {
-      model: [Colors.primary, Colors.tertiary, Colors.error, Colors.surfaceText]
+    Flow {
+      Layout.fillWidth: true
+      spacing: Tokens.spaceSm
+
+      // What the lights show now, read from the bridge when the popup opens.
+      Item {
+        width: 40
+        height: 26
+
+        Chamfer {
+          anchors.fill: parent
+          chamferSize: Tokens.chamferIcon
+          cutTopRight: true
+          cutBottomLeft: true
+          fillColor: root.group ? root.group.lightColor : Colors.surfaceContainerHigh
+          strokeColor: Colors.surfaceText
+          strokeWidth: Tokens.borderMarker
+        }
+        NText {
+          anchors.centerIn: parent
+          text: "NOW"
+          tracking: true
+          size: NText.Size.LabelXs
+          font.weight: Font.DemiBold
+          color: root.group && root.group.lightColor.hslLightness > 0.6 ? Colors.surface : Colors.surfaceText
+        }
+      }
 
       Rectangle {
-        width: colorSwatchRow.diameter
-        height: colorSwatchRow.diameter
-        radius: 0
-        color: modelData
-        border.width: root.group && root.group.lastColor.toString() === modelData.toString() ? 2 : 1
-        border.color: root.group && root.group.lastColor.toString() === modelData.toString() ? Colors.surfaceText : Colors.outline
+        width: Tokens.borderDivider
+        height: 26
+        color: Colors.outlineVariant
+      }
 
-        HoverHandler {
-          cursorShape: Qt.PointingHandCursor
-        }
-        TapHandler {
-          onTapped: {
-            if (root.group)
-              root.group.setColor(modelData);
+      Repeater {
+        model: root.themeSwatches
+
+        Item {
+          id: swatch
+          required property var modelData
+          readonly property color c: modelData.color
+          readonly property bool current: root.matchesLight(swatch.c)
+          width: 26
+          height: 26
+
+          Chamfer {
+            anchors.fill: parent
+            chamferSize: Tokens.chamferIcon
+            cutTopRight: true
+            cutBottomLeft: true
+            fillColor: swatch.c
+            strokeColor: swatch.current || swatchHover.hovered ? Colors.surfaceText : Colors.outline
+            strokeWidth: swatch.current ? Tokens.borderMarker : Tokens.borderModule
+          }
+
+          HoverHandler {
+            id: swatchHover
+            cursorShape: Qt.PointingHandCursor
+            onHoveredChanged: hovered ? TooltipService.show(swatch, swatch.modelData.label) : TooltipService.hide()
+          }
+          TapHandler {
+            onTapped: {
+              if (root.group)
+                root.group.setColor(swatch.c);
+            }
           }
         }
       }
