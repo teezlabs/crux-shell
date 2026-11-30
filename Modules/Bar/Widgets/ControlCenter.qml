@@ -23,13 +23,15 @@ Item {
   BarModule {
     id: module
     vertical: root.vertical
+    leftPadding: 6
+    rightPadding: 6
     topPadding: 8
     bottomPadding: 8
     invertChamfer: root.invertChamfer
 
     Item {
       id: slot
-      width: 24
+      width: module.vertical ? 24 : 20
       height: module.vertical ? measureCol.implicitHeight : 16
 
       // Invisible spacer matching Sound.qml's stacked-text metrics.
