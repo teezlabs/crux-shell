@@ -78,11 +78,11 @@ code, kbd { font-family: var(--mono); font-size: .9em; }
   font-family: var(--pixel);
   font-size: 14px;
 }
-/* Inset panel over the rim-colored bar leaves a 1px outline that follows the chamfer. */
+/* Inset panel over the rim-colored bar leaves a 1px outline that follows the chamfer (inner cut 10 - 0.586px). */
 .bar::before {
   content: ""; position: absolute; inset: 1px; z-index: -1;
   background: var(--panel);
-  clip-path: polygon(0 0, calc(100% - 9.6px) 0, 100% 9.6px, 100% 100%, 9.6px 100%, 0 calc(100% - 9.6px));
+  clip-path: polygon(0 0, calc(100% - 9.414px) 0, 100% 9.414px, 100% 100%, 9.414px 100%, 0 calc(100% - 9.414px));
 }
 .bar-logo { display: grid; place-items: center; width: 26px; height: 26px; }
 .bar-logo svg { width: 20px; height: 20px; fill: var(--amber); transition: transform .4s var(--ease); }
@@ -127,10 +127,15 @@ h1 {
 .cta { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; margin-top: 34px; }
 .cmd {
   --cut: 10px;
+  position: relative; isolation: isolate;
   display: flex; align-items: center; gap: 12px;
   padding: 0 6px 0 16px; min-height: 48px;
+  background: var(--rim);
+}
+.cmd::before {
+  content: ""; position: absolute; inset: 1px; z-index: -1;
   background: var(--panel);
-  box-shadow: inset 0 0 0 1px var(--rim);
+  clip-path: polygon(0 0, calc(100% - 9.414px) 0, 100% 9.414px, 100% 100%, 9.414px 100%, 0 calc(100% - 9.414px));
 }
 .cmd .prompt { color: var(--amber); font-family: var(--pixel); }
 .cmd code { font-size: 15px; }
@@ -149,20 +154,27 @@ h1 {
 }
 .btn:hover { background: var(--bone); }
 
-/* Screenshots sit in a chamfered frame with an amber rim, like the README showcase. */
+/* Screen crops sit in a bezel: a 1px amber chamfered frame around a dark gap, so the cut never reaches the
+   screenshot (14px + 14px gap clears a 24px cut). The inner panel's cut is 0.586px shorter, 1px in from a 45-degree edge. */
 .frame {
-  --cut: 22px;
+  --cut: 24px;
+  position: relative; isolation: isolate;
   width: fit-content;
   max-width: 100%;
   margin: 0;
-  padding: 1px;
-  background: linear-gradient(135deg, var(--amber), var(--amber-dim) 40%, var(--rim));
+  padding: 14px;
+  background: var(--amber-dim);
 }
-.frame img {
-  clip-path: polygon(0 0, calc(100% - var(--cut) + 1px) 0, 100% calc(var(--cut) - 1px), 100% 100%, calc(var(--cut) - 1px) 100%, 0 calc(100% - var(--cut) + 1px));
-  background: var(--void);
+.frame::before {
+  --in: calc(var(--cut) - .586px);
+  content: ""; position: absolute; inset: 1px; z-index: -1;
+  background: var(--panel);
+  clip-path: polygon(0 0, calc(100% - var(--in)) 0, 100% var(--in), 100% 100%, var(--in) 100%, 0 calc(100% - var(--in)));
 }
-.frame-hero { --cut: 36px; margin-top: clamp(48px, 8vw, 88px); }
+/* crux surfaces are cut out along their own outline, so the shell's chamfer is the only frame. */
+.shot { width: fit-content; max-width: 100%; margin: 0; }
+.shot img { filter: drop-shadow(0 18px 34px rgb(0 0 0 / .55)); }
+.frame-hero { margin-top: clamp(48px, 8vw, 88px); }
 
 /* ---- Workspace sections ---- */
 .ws-section { padding-top: clamp(96px, 14vw, 168px); }
@@ -184,9 +196,9 @@ h2 { font: 400 clamp(28px, 4vw, 44px)/1.1 var(--pixel); letter-spacing: -.01em; 
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 80px); align-items: start; }
 .split-flip { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
 .pair { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 80px); align-items: start; }
-.pair .copy-col .frame { margin-top: 18px; max-width: 460px; }
+.pair .copy-col .shot { margin-top: 18px; max-width: 460px; }
 .stack { display: grid; gap: 18px; }
-#desktop .frame { max-width: 420px; justify-self: end; }
+#desktop .frame { justify-self: end; }
 
 .prefixes { display: grid; gap: 2px; margin: 4px 0 0; }
 .prefixes div {
