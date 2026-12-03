@@ -22,7 +22,7 @@ Two documentation trees, split by genre:
   - [`docs/hyprland.md`](docs/hyprland.md) - this machine's Lua Hyprland config and how crux talks to it
   - [`docs/design-notes.md`](docs/design-notes.md) - the why behind individual decisions, one section per topic
 
-`README.md` is for people installing crux; never put codebase internals there.
+`README.md` is for people installing crux; never put codebase internals there. User-facing docs live in `site-docs/` (Astro Starlight, published at https://teezlabs.github.io/crux-shell/docs/ by `pages.yml`); update the IPC and Settings pages there when a target, page id, hook or prefix changes.
 
 # Crux Is the Live Desktop
 

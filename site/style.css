@@ -79,6 +79,7 @@ figure { margin: 0; }
 
 /* Nav */
 .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.nav-links { display: flex; gap: 8px; }
 .logo { display: inline-flex; align-items: center; gap: 9px; font: 22px/1 "Departure Mono", var(--mono); }
 .logo svg { width: 15px; height: 15px; fill: var(--accent); }
 

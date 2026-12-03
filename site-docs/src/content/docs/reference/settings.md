@@ -1,0 +1,83 @@
+---
+title: Settings
+description: Where settings live, page ids, and the settings that read files you write.
+---
+
+Everything is set in the settings panel (`SUPER + ,` if you bind it, or `qs ipc -c crux call settings toggle`). Press `/` in the panel to search every setting.
+
+The panel saves to `~/.config/crux/settings.json` as you change things. You shouldn't need to edit that file by hand, and edits made while crux is running may be overwritten.
+
+## Page ids
+
+`qs ipc -c crux call settings openTab <id>` opens the panel on a page. Subtabs are listed for reference; they're picked inside the panel.
+
+| Section | Page | Id | Subtabs |
+| --- | --- | --- | --- |
+| | Home | `home` | |
+| | General | `general` | General, Keybinds |
+| Personalize | Appearance | `appearance` | General, Colors |
+| | Wallpaper | `wallpaper` | Library, Theme, Transition |
+| | Bar | `bar` | Layout, Appearance, Monitors, Widgets |
+| | Desktop Widgets | `desktopWidgets` | General, Clock, Music, Weather |
+| Shell | Control Center | `controlCenter` | Tiles, Shortcuts, Cards |
+| | Launcher | `launcher` | |
+| | Notifications | `notifications` | General, Duration, History |
+| | OSD | `osd` | |
+| System | Audio | `audio` | Volume, Devices, Media |
+| | Display | `display` | Brightness, Night Light, Monitors |
+| | Connections | `connections` | Wi-Fi, Bluetooth, Hue |
+| | Peripherals | `peripherals` | |
+| | System Monitor | `systemMonitor` | |
+| | Updates | `updates` | |
+| Session | Lock Screen | `lockScreen` | Appearance, Behavior, Monitors |
+| | Idle | `idle` | Behavior, Custom |
+| | Session Menu | `sessionMenu` | |
+| Advanced | Hooks | `hooks` | General, Hooks |
+| | Plugins | `plugins` | Installed, Available, Sources |
+| | About | `about` | |
+
+## Launcher prefixes
+
+Settings → Launcher. Typing a prefix first switches what the launcher searches. Set a prefix to empty to turn that mode off.
+
+| Default | Mode |
+| --- | --- |
+| `>` | Run the rest as a shell command (`sh -c`) |
+| `@` | Your `~/.ssh/config` hosts. Enter opens `ssh <host>` in the SSH terminal (default `kitty -e`). Anything that isn't a host is offered as `ssh <what you typed>` |
+| `?` | Web search, with `{}` in the search URL replaced by your terms. A domain like `?example.com` also gets an "Open" row |
+
+Typing a sum with no prefix (`12*4.5`) shows the answer, and Enter copies it.
+
+## Color presets
+
+Appearance → Colors lists the built-in presets. To add your own, drop a JSON file into `Assets/ColorSchemes/` in the crux directory and it shows up in the picker. Copy an existing file there for the format.
+
+## Window corners
+
+Appearance → General chooses which window corners Hyprland cuts, through a shader override. The cut follows Hyprland's `decoration:rounding` (`rounding = 30` cuts about 14px), so keep rounding above 0. Turning window corners off restores Hyprland's stock shaders.
+
+## Hooks
+
+Hooks → Hooks runs your own shell commands (through `sh -lc`) when something happens. The master switch is on Hooks → General.
+
+| Hook | When | Placeholders |
+| --- | --- | --- |
+| Startup | Once, when crux finishes booting | |
+| Wallpaper | The wallpaper changes | `$1` path, `$2` screen name, `$3` `dark` or `light` |
+| Color generation | matugen regenerates colors | `$1` `dark` or `light` |
+| Dark mode | Light/dark switches | `$1` `true` or `false` |
+| Lock / unlock | The screen locks or unlocks | `$1` `lock` or `unlock` |
+| Session | Before a session menu action | the action name is added as an argument |
+
+Example: `notify-send "new wallpaper" "$1 on $2"`
+
+## Plugins
+
+A plugin is a bar widget you write yourself. Make a directory `~/.config/crux/plugins/<name>/` with:
+
+- `manifest.json`: at least `{"id": "my-widget", "label": "My widget"}`
+- `Widget.qml`: the widget, loaded like a built-in one
+
+It then shows up in Plugins → Installed and in the bar's widget picker.
+
+Plugins → Sources takes git repos to browse in Plugins → Available. A source needs a `registry.json` at its root, `{"plugins": [{"id": "...", "label": "...", "description": "..."}]}`, with each plugin in a subdirectory named after its id.

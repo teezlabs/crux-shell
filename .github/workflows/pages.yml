@@ -1,12 +1,14 @@
 name: Deploy site to GitHub Pages
 
 # site/ is static HTML, served at https://teezlabs.github.io/crux-shell/
+# site-docs/ is a Starlight project, built into the same artifact at /crux-shell/docs/
 
 on:
   push:
     branches: [main]
     paths:
       - site/**
+      - site-docs/**
       - .github/workflows/pages.yml
   workflow_dispatch:
 
@@ -28,8 +30,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: site-docs/package-lock.json
+      - name: Build the docs
+        working-directory: site-docs
+        run: |
+          npm ci
+          npm run build
+      - name: Put the docs under the landing page
+        run: |
+          mkdir _site
+          cp -r site/. _site/
+          cp -r site-docs/dist _site/docs
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
