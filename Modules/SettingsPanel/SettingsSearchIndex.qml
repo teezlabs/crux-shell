@@ -104,11 +104,11 @@ Item {
 
     // ---- Desktop Widgets ----
     { "label": "Monitors", "description": "Arrange screens, resolution, refresh rate, scale and rotation", "tab": "display", "subTab": "monitors", "keywords": "monitors displays screens resolution refresh hz scale rotation layout arrange position" },
-    { "label": "Desktop widgets", "description": "Clock, music and weather cards pinned to the desktop", "tab": "desktopWidgets", "subTab": "", "keywords": "desktop cards" },
-    { "label": "Edit desktop layout", "description": "Move and resize desktop widgets on a grid", "tab": "desktopWidgets", "subTab": "", "keywords": "desktop widgets edit grid snap resize move layout" },
-    { "label": "Desktop clock", "description": "Big clock with a date line on the desktop", "tab": "desktopWidgets", "subTab": "", "keywords": "desktop clock time date widget" },
-    { "label": "Weather card", "description": "Show/hide and position of the weather card", "tab": "desktopWidgets", "subTab": "" },
-    { "label": "Media card", "description": "Show/hide and position of the now-playing card", "tab": "desktopWidgets", "subTab": "", "keywords": "now playing" },
+    { "label": "Desktop widgets", "description": "Clock, music and weather cards pinned to the desktop", "tab": "desktopWidgets", "subTab": "general", "keywords": "desktop cards" },
+    { "label": "Edit desktop layout", "description": "Move and resize desktop widgets on a grid", "tab": "desktopWidgets", "subTab": "general", "keywords": "desktop widgets edit grid snap resize move layout" },
+    { "label": "Desktop clock", "description": "Big clock with a date line on the desktop", "tab": "desktopWidgets", "subTab": "clock", "keywords": "desktop clock time date widget" },
+    { "label": "Weather card", "description": "Show/hide and position of the weather card", "tab": "desktopWidgets", "subTab": "weather" },
+    { "label": "Media card", "description": "Show/hide and position of the now-playing card", "tab": "desktopWidgets", "subTab": "music", "keywords": "now playing" },
 
     // ---- OSD ----
     { "label": "Volume OSD", "description": "Volume overlay — enabled, position, duration", "tab": "osd", "subTab": "", "keywords": "overlay popup" },

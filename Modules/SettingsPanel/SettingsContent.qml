@@ -257,6 +257,7 @@ ColumnLayout {
     DesktopWidgetsTab {
       anchors.fill: parent
       visible: panel.activeTab === "desktopWidgets"
+      initialSubTab: panel.activeTab === "desktopWidgets" ? panel.jumpSubTab : ""
     }
 
     LockScreenTab {
