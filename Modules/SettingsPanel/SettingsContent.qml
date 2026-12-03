@@ -246,6 +246,7 @@ ColumnLayout {
     ControlCenterTab {
       anchors.fill: parent
       visible: panel.activeTab === "controlCenter"
+      initialSubTab: panel.activeTab === "controlCenter" ? panel.jumpSubTab : ""
     }
 
     LauncherTab {

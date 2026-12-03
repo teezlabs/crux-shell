@@ -1,114 +1,53 @@
 import QtQuick
 import QtQuick.Layouts
-import qs.Commons
-import qs.Modules.ControlCenter
-import qs.Modules.SettingsPanel.Controls
 import qs.Widgets
 
-// Control Center configuration; live system state stays in the panel itself.
-NScrollView {
+// Control Center tab: Tiles, Shortcuts and Cards subtabs.
+ColumnLayout {
   id: root
-  contentHeight: col.implicitHeight
+  spacing: 14
 
-  ColumnLayout {
-    id: col
-    width: parent.width - 4
-    spacing: 20
+  property string subTab: "tiles"
 
-  SettingsSection {
-    title: "Shortcut buttons"
-    description: "The row of icon buttons under your name in the Control Center, left to right."
+  property string initialSubTab: ""
+  onInitialSubTabChanged: if (initialSubTab !== "")
+                             root.subTab = initialSubTab
 
-    CcIdListEditor {
-      key: "shortcuts"
-      registry: CcShortcutRegistry
-      emptyText: "No shortcuts. The row is hidden."
-    }
-
-    SettingRow {
-      label: "Screenshot command"
-      description: "Run through sh -c, so flags work (e.g. \"rishot -c\")"
-
-      NTextInput {
-        Layout.preferredWidth: 220
-        height: 28
-        text: Settings.data.controlCenter.screenshotCommand
-        onEditingFinished: Settings.data.controlCenter.screenshotCommand = text
+  NTabBar {
+    Layout.fillWidth: true
+    model: [
+      {
+        "id": "tiles",
+        "label": "Tiles"
+      },
+      {
+        "id": "shortcuts",
+        "label": "Shortcuts"
+      },
+      {
+        "id": "cards",
+        "label": "Cards"
       }
-    }
+    ]
+    activeId: root.subTab
+    onActivated: id => root.subTab = id
   }
 
-  SettingsSection {
-    title: "Toggle tiles"
-    description: "The tiles under the shortcut buttons in the Control Center, in reading order."
-
-    CcIdListEditor {
-      key: "toggles"
-      registry: CcToggleRegistry
-      emptyText: "No tiles. The grid is hidden."
-    }
+  ControlCenterTilesSubTab {
+    Layout.fillWidth: true
+    Layout.fillHeight: true
+    visible: root.subTab === "tiles"
   }
 
-  SettingsSection {
-    title: "Weather"
-    description: "The forecast card shown in the Control Center popup, when weather data is available."
-
-    SettingRow {
-      label: "Show weather card"
-      NToggle {
-        checked: Settings.data.controlCenter.showWeather
-        onToggled: checked => Settings.data.controlCenter.showWeather = checked
-      }
-    }
-
-    SettingRow {
-      label: "Temperature unit"
-
-      NSegmented {
-        model: [{
-            "key": "fahrenheit",
-            "label": "°F"
-          }, {
-            "key": "celsius",
-            "label": "°C"
-          }]
-        currentKey: Settings.data.controlCenter.tempUnit
-        tileWidth: 56
-        uppercase: false
-        onSelected: key => Settings.data.controlCenter.tempUnit = key
-      }
-    }
+  ControlCenterShortcutsSubTab {
+    Layout.fillWidth: true
+    Layout.fillHeight: true
+    visible: root.subTab === "shortcuts"
   }
 
-  SettingsSection {
-    title: "Homelab"
-    description: "Hosts the Control Center pings while it's open. The card is hidden while this list is empty."
-
-    SettingRow {
-      label: "Hosts"
-      description: "name=address, separated by commas"
-
-      NTextInput {
-        Layout.fillWidth: true
-        height: 28
-        text: Settings.data.homelab.hosts.join(", ")
-        placeholderText: "nas=10.0.0.5, pi=raspberrypi.lan"
-        onEditingFinished: Settings.data.homelab.hosts = text.split(",").map(h => h.trim()).filter(h => h.indexOf("=") > 0)
-      }
-    }
-
-    SettingRow {
-      label: "Dashboard"
-      description: "Opened by DASHBOARD on the card"
-
-      NTextInput {
-        Layout.fillWidth: true
-        height: 28
-        text: Settings.data.homelab.dashboardUrl
-        placeholderText: "https://dashboard.lan"
-        onEditingFinished: Settings.data.homelab.dashboardUrl = text.trim()
-      }
-    }
-  }
+  ControlCenterCardsSubTab {
+    Layout.fillWidth: true
+    Layout.fillHeight: true
+    visible: root.subTab === "cards"
   }
 }

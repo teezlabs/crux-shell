@@ -102,7 +102,7 @@ NPanelWindow {
       "label": "Control Center",
       "section": "Shell",
       "icon": "dashboard-show",
-      "description": "Toggle tiles, weather and shortcut actions"
+      "description": "Toggle tiles, shortcut buttons and the weather and homelab cards"
     },
     {
       "id": "launcher",
