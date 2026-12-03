@@ -219,6 +219,7 @@ ColumnLayout {
     AudioTab {
       anchors.fill: parent
       visible: panel.activeTab === "audio"
+      initialSubTab: panel.activeTab === "audio" ? panel.jumpSubTab : ""
     }
 
     DisplayTab {
