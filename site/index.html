@@ -4,101 +4,173 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>crux: a desktop shell for Hyprland</title>
-  <meta name="description" content="crux is a Quickshell desktop shell for Hyprland.">
+  <meta name="description" content="crux is a Quickshell desktop shell for Hyprland: a bar, Control Center, launcher, notifications, lock screen and login screen, themed from your wallpaper.">
   <meta property="og:title" content="crux: a desktop shell for Hyprland">
-  <meta property="og:image" content="https://teezlabs.github.io/crux-shell/screenshot.webp">
+  <meta property="og:description" content="A Quickshell desktop shell for Hyprland. Sharp by design.">
+  <meta property="og:image" content="https://teezlabs.github.io/crux-shell/shots/desktop-top.webp">
   <meta name="theme-color" content="#0a0a0b">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 0h11v11l-5 5H0V5z' fill='%23e6a866'/%3E%3C/svg%3E">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/MonaSans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/DepartureMono-Regular.otf" as="font" type="font/otf" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="nav wrap">
-    <a class="logo" href="#top" aria-label="crux home">
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 0h11v11l-5 5H0V5z"/></svg>
-      <span>crux</span>
+  <a class="skip" href="#desktop">Skip to content</a>
+
+  <!-- The site's bar is a crux bar on the left edge: workspaces are the page's sections. -->
+  <header class="bar" aria-label="Site">
+    <a class="bar-logo" href="#top" aria-label="crux, back to top">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M44 16L32 4L16 4L4 16L4 32L16 44L32 44L44 32L37 27.9L27.9 37L20.1 37L11 27.9L11 20.1L20.1 11L27.9 11L37 20.1ZM31.5 19L36.5 24L31.5 29L26.5 24Z"/></svg>
     </a>
-    <nav class="nav-links">
-      <a class="btn btn-ghost btn-sm" href="docs/">Docs</a>
-      <a class="btn btn-ghost btn-sm" href="https://github.com/teezlabs/crux-shell">
-        <svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>
-        GitHub
-      </a>
+    <time class="clock" aria-label="Current time"><span class="h"></span><span class="sep">:</span><span class="m"></span></time>
+    <nav class="ws" aria-label="Sections">
+      <a href="#desktop" data-ws="desktop" title="Desktop">1</a>
+      <a href="#control" data-ws="control" title="Control Center">2</a>
+      <a href="#launcher" data-ws="launcher" title="Launcher">3</a>
+      <a href="#theme" data-ws="theme" title="Theming">4</a>
+      <a href="#settings" data-ws="settings" title="Settings">5</a>
+    </nav>
+    <nav class="bar-links" aria-label="Links">
+      <a href="docs/" title="Docs"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1.5h5.25c.42 0 .75.34.75.75V15c-.4-.6-1-.9-1.75-.9H2zm12 0H8.75A.75.75 0 0 0 8 2.25V15c.4-.6 1-.9 1.75-.9H14zM3.5 3v9.6h3.25V3zm6 0v9.6h3V3z" fill-rule="evenodd"/></svg><span class="label">Docs</span></a>
+      <a href="https://github.com/teezlabs/crux-shell" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg><span class="label">GitHub</span></a>
     </nav>
   </header>
 
   <main id="top">
-    <section class="hero wrap">
+    <section class="hero">
+      <svg class="wordmark" viewBox="0 0 168 48" role="img" aria-label="crux">
+        <path class="mark" d="M44 16L32 4L16 4L4 16L4 32L16 44L32 44L44 32L37 27.9L27.9 37L20.1 37L11 27.9L11 20.1L20.1 11L27.9 11L37 20.1ZM31.5 19L36.5 24L31.5 29L26.5 24Z"/>
+        <path class="type" d="M64.0 12.0V16.0H76.0V12.0ZM60.0 16.0V32.0H64.0V16.0ZM64.0 32.0V36.0H76.0V32.0ZM76.0 16.0V20.0H80.0V16.0ZM76.0 28.0V32.0H80.0V28.0ZM96.0 12.0H88.0V16.0H92.0V32.0H88.0V36.0H104.0V32.0H96.0V20.0H100.0V16.0H96.0ZM108.0 12.0H100.0V16.0H108.0ZM116.0 12.0V32.0H120.0V12.0ZM120.0 32.0V36.0H128.0V32.0ZM132.0 12.0V28.0H128.0V32.0H132.0V36.0H136.0V12.0ZM144.0 12.0V16.0H148.0V12.0ZM160.0 12.0V16.0H164.0V12.0ZM144.0 28.0V36.0H148.0V28.0ZM156.0 16.0V20.0H160.0V16.0ZM148.0 16.0V20.0H152.0V16.0ZM152.0 20.0V24.0H156.0V20.0ZM148.0 24.0V28.0H152.0V24.0ZM156.0 24.0V28.0H160.0V24.0ZM160.0 28.0V36.0H164.0V28.0Z"/>
+      </svg>
       <h1>Sharp by design.</h1>
-      <p class="lede">A desktop shell for Hyprland, built on Quickshell.</p>
+      <p class="lede">A desktop shell for Hyprland, built on Quickshell. Bar, Control Center, launcher, notifications, lock screen and login screen, all themed from your wallpaper.</p>
       <div class="cta">
-        <div class="cmd cham">
+        <div class="cmd">
+          <span class="prompt" aria-hidden="true">$</span>
           <code>yay -S crux-shell-git</code>
-          <button type="button" class="copy" data-copy="yay -S crux-shell-git" aria-label="Copy install command">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1h7l3 3v8H5zM1 5h3v1.5H2.5v7h6V13H10v2H1z"/></svg>
-          </button>
+          <button type="button" class="copy" data-copy="yay -S crux-shell-git" aria-label="Copy install command">copy</button>
+        </div>
+        <a class="btn" href="docs/guides/install/">Install guide</a>
+      </div>
+    </section>
+
+    <section class="ws-section" id="desktop" data-ws="desktop">
+      <header class="ws-head">
+        <span class="tag">1</span>
+        <h2>Desktop</h2>
+      </header>
+      <div class="copy-row">
+        <p>The bar sits on any edge, per monitor, as a docked strip or a floating pill. There are 37 widgets to put on it, and you drag them around with a long press.</p>
+        <p>Drawers open joined to the bar's outline. On the desktop itself you can pin a clock, a music card and the weather, and move them around on a snapping grid.</p>
+      </div>
+      <div class="desktops">
+        <figure class="frame desk-left">
+          <img src="shots/desktop.webp" width="1920" height="1080" alt="the crux desktop at 04:20 with the bar on the left edge and a large desktop clock in the top right, over a dark pixel-art forest wallpaper">
+          <figcaption>Bar on the left</figcaption>
+        </figure>
+        <figure class="frame desk-top">
+          <img src="shots/desktop-top.webp" width="1920" height="1080" loading="lazy" alt="the same desktop at 04:20 with the bar along the top edge and the desktop clock in the bottom left">
+          <figcaption>Bar on top</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="ws-section" id="control" data-ws="control">
+      <header class="ws-head">
+        <span class="tag">2</span>
+        <h2>Control Center</h2>
+      </header>
+      <div class="pair">
+        <figure class="shot">
+          <img src="shots/control-center.webp" width="436" height="736" loading="lazy" alt="the Control Center: quick actions, toggle tiles for Bluetooth, microphone, night light, do not disturb, game mode and Wi-Fi, volume sliders, weather, system gauges and a homelab status card">
+        </figure>
+        <div class="copy-col">
+          <p>Toggles, volume, weather, CPU and memory gauges, and a status card that pings your homelab. Bluetooth and Wi-Fi open their device lists right beside it.</p>
+          <p>Game mode turns off Hyprland's animations, blur and shadows and switches to the performance profile, then puts it all back.</p>
+          <figure class="shot">
+            <img src="shots/weather.webp" width="520" height="656" loading="lazy" alt="the weather popup: current conditions, a 24-hour temperature curve and a 7-day forecast">
+          </figure>
         </div>
       </div>
     </section>
 
-    <figure class="shot shot-hero cham reveal">
-      <img src="screenshot.webp" width="2560" height="1440" alt="crux on two monitors: a floating top bar on one, a floating vertical bar with the calendar drawer open on the other">
-    </figure>
-
-    <ul class="parts wrap reveal" aria-label="What's included">
-      <li>Bar</li>
-      <li>Control Center</li>
-      <li>Launcher</li>
-      <li>Notifications</li>
-      <li>Lock screen</li>
-      <li>Wallpaper theming</li>
-    </ul>
-
-    <section class="gallery wrap">
-      <figure class="tile tile-wide reveal">
-        <div class="bare"><img src="wallpapers.webp" width="1100" height="484" loading="lazy" alt="the wallpaper browser: local wallpapers as slanted slices, with apply buttons along the bottom"></div>
-        <figcaption><b>Wallpaper browser</b> The palette follows the wallpaper, into Hyprland, GTK, Qt, kitty, Neovim and more.</figcaption>
-      </figure>
-
-      <figure class="tile reveal">
-        <div class="bare"><img src="settings.webp" width="631" height="547" loading="lazy" alt="the settings panel home page: theme swatches, quick toggles, and shortcut buttons into other settings pages"></div>
-        <figcaption><b>Settings panel</b> Every option in one place, with search.</figcaption>
-      </figure>
-
-      <div class="tile stats cham reveal">
-        <dl>
-          <div><dt>37</dt><dd>bar widgets</dd></div>
-          <div><dt>20</dt><dd>settings tabs</dd></div>
-          <div><dt>10</dt><dd>apps themed from your wallpaper</dd></div>
-          <div><dt>45°</dt><dd>on every corner</dd></div>
-        </dl>
+    <section class="ws-section" id="launcher" data-ws="launcher">
+      <header class="ws-head">
+        <span class="tag">3</span>
+        <h2>Launcher</h2>
+      </header>
+      <div class="split">
+        <div class="copy-col">
+          <p>Type to find an app. Type something else first and the launcher does something else:</p>
+          <dl class="prefixes">
+            <div><dt><kbd>&gt;</kbd></dt><dd>run a shell command</dd></div>
+            <div><dt><kbd>@</kbd></dt><dd>open an SSH session to a host from <code>~/.ssh/config</code></dd></div>
+            <div><dt><kbd>?</kbd></dt><dd>search the web, or open a link</dd></div>
+            <div><dt><kbd>12*4</kbd></dt><dd>see the answer; Enter copies it</dd></div>
+          </dl>
+        </div>
+        <div class="stack">
+          <figure class="shot">
+            <img src="shots/launcher.webp" width="660" height="520" loading="lazy" alt="the launcher listing apps, with the first result highlighted">
+          </figure>
+          <figure class="shot">
+            <img src="shots/launcher-web.webp" width="660" height="110" loading="lazy" alt="the launcher in web search mode, offering to search for hyprland wiki">
+          </figure>
+        </div>
       </div>
     </section>
 
-    <section class="get wrap reveal">
+    <section class="ws-section" id="theme" data-ws="theme">
+      <header class="ws-head">
+        <span class="tag">4</span>
+        <h2>Theming</h2>
+      </header>
+      <p class="wide-copy">Pick a wallpaper and crux builds a palette from it with matugen, in light or dark, and pushes it into Hyprland, GTK and Qt. Or skip the wallpaper and use a preset: Catppuccin, Gruvbox, Kanagawa, Nord, Rosé Pine, Tokyo Night and more. Browse your own folder, or search Wallhaven.</p>
+      <figure class="shot shot-wide">
+        <img src="shots/wallpapers.webp" width="1560" height="678" loading="lazy" alt="the wallpaper browser: local wallpapers as slanted slices, the selected one large in the middle, with apply buttons along the bottom">
+      </figure>
+    </section>
+
+    <section class="ws-section" id="settings" data-ws="settings">
+      <header class="ws-head">
+        <span class="tag">5</span>
+        <h2>Settings</h2>
+      </header>
+      <div class="split split-flip">
+        <figure class="shot">
+          <img src="shots/settings.webp" width="1040" height="800" loading="lazy" alt="the settings panel on the Bar page, with a sidebar of pages grouped into Personalize, Shell, System and Session">
+        </figure>
+        <div class="copy-col">
+          <p>Every option has a place in one panel, grouped the way you'd look for it. Press <kbd>/</kbd> to search all of them.</p>
+          <p>Everything else, from keybinds to hooks, plugins and every IPC target, is in the <a href="docs/">docs</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="get" id="get">
       <h2>Get crux</h2>
-      <p class="lede">For Arch and Hyprland with a Lua config.</p>
+      <p>For Arch, with Hyprland running a Lua config.</p>
       <div class="cta">
-        <div class="cmd cham">
+        <div class="cmd">
+          <span class="prompt" aria-hidden="true">$</span>
           <code>yay -S crux-shell-git</code>
-          <button type="button" class="copy" data-copy="yay -S crux-shell-git" aria-label="Copy install command">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1h7l3 3v8H5zM1 5h3v1.5H2.5v7h6V13H10v2H1z"/></svg>
-          </button>
+          <button type="button" class="copy" data-copy="yay -S crux-shell-git" aria-label="Copy install command">copy</button>
         </div>
-        <a class="btn btn-primary cham" href="https://github.com/teezlabs/crux-shell#install">Setup guide</a>
+        <a class="btn" href="docs/">Read the docs</a>
       </div>
     </section>
   </main>
 
-  <footer class="foot wrap">
-    <span class="muted">crux · pre-1.0</span>
+  <footer class="foot">
+    <span>crux · pre-1.0 · changes without warning</span>
     <nav aria-label="Footer">
+      <a href="docs/">Docs</a>
       <a href="https://github.com/teezlabs/crux-shell">Source</a>
       <a href="https://github.com/teezlabs/crux-shell/releases">Releases</a>
       <a href="https://aur.archlinux.org/packages/crux-shell-git">AUR</a>
     </nav>
   </footer>
 
-  <script src="main.js" defer></script>
+  <script src="main.js"></script>
 </body>
 </html>
