@@ -17,11 +17,12 @@
 <body>
   <a class="skip" href="#desktop">Skip to content</a>
 
-  <!-- The header is a crux bar: workspaces are the page's sections. -->
+  <!-- The site's bar is a crux bar on the left edge: workspaces are the page's sections. -->
   <header class="bar" aria-label="Site">
     <a class="bar-logo" href="#top" aria-label="crux, back to top">
       <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M44 16L32 4L16 4L4 16L4 32L16 44L32 44L44 32L37 27.9L27.9 37L20.1 37L11 27.9L11 20.1L20.1 11L27.9 11L37 20.1ZM31.5 19L36.5 24L31.5 29L26.5 24Z"/></svg>
     </a>
+    <time class="clock" aria-label="Current time"><span class="h"></span><span class="sep">:</span><span class="m"></span></time>
     <nav class="ws" aria-label="Sections">
       <a href="#desktop" data-ws="desktop" title="Desktop">1</a>
       <a href="#control" data-ws="control" title="Control Center">2</a>
@@ -29,12 +30,10 @@
       <a href="#theme" data-ws="theme" title="Theming">4</a>
       <a href="#settings" data-ws="settings" title="Settings">5</a>
     </nav>
-    <span class="ws-name" aria-hidden="true"></span>
     <nav class="bar-links" aria-label="Links">
-      <a href="docs/">Docs</a>
-      <a href="https://github.com/teezlabs/crux-shell">GitHub</a>
+      <a href="docs/" title="Docs"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1.5h5.25c.42 0 .75.34.75.75V15c-.4-.6-1-.9-1.75-.9H2zm12 0H8.75A.75.75 0 0 0 8 2.25V15c.4-.6 1-.9 1.75-.9H14zM3.5 3v9.6h3.25V3zm6 0v9.6h3V3z" fill-rule="evenodd"/></svg><span class="label">Docs</span></a>
+      <a href="https://github.com/teezlabs/crux-shell" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg><span class="label">GitHub</span></a>
     </nav>
-    <time class="clock" aria-label="Current time"></time>
   </header>
 
   <main id="top">

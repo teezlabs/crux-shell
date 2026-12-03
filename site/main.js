@@ -11,23 +11,23 @@
     } catch {}
   }));
 
-  // The bar's clock, 24-hour like crux's.
+  // The bar's clock, 24-hour like crux's, stacked hours over minutes on the vertical bar.
   const clock = document.querySelector(".clock");
+  const [hh, mm] = [clock.querySelector(".h"), clock.querySelector(".m")];
   const tick = () => {
     const d = new Date();
-    clock.textContent = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+    hh.textContent = String(d.getHours()).padStart(2, "0");
+    mm.textContent = String(d.getMinutes()).padStart(2, "0");
     clock.dateTime = d.toISOString();
   };
   tick();
   setInterval(tick, 10000);
 
-  // The workspace for the section in view lights up, and its name shows beside the numbers.
+  // The workspace for the section in view lights up.
   const links = new Map($$(".ws a").map(a => [a.dataset.ws, a]));
-  const name = document.querySelector(".ws-name");
   const sections = $$(".ws-section");
   const setActive = id => {
     links.forEach((a, key) => a.setAttribute("aria-current", key === id ? "true" : "false"));
-    name.textContent = id ? links.get(id).title : "";
   };
   const pick = () => {
     const line = innerHeight * 0.4;
