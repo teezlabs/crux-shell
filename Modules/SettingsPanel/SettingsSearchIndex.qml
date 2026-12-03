@@ -5,7 +5,7 @@ Item {
   id: root
 
   readonly property var entries: [
-    // ---- Input > General / Keybinds ----
+    // ---- General / Appearance ----
     { "label": "Font family", "description": "Interface font used across the shell", "tab": "appearance", "subTab": "general", "keywords": "font typeface" },
     { "label": "UI scale", "description": "Global multiplier for every font-size token", "tab": "appearance", "subTab": "general", "keywords": "scale zoom size" },
     { "label": "Keybinds", "description": "Edit ~/.config/hypr/keybinds.lua, then hyprctl reload", "tab": "general", "subTab": "keybinds", "keywords": "shortcuts keys hyprland" },
@@ -111,10 +111,10 @@ Item {
     { "label": "Media card", "description": "Show/hide and position of the now-playing card", "tab": "desktopWidgets", "subTab": "", "keywords": "now playing" },
 
     // ---- OSD ----
-    { "label": "Volume OSD", "description": "Volume overlay — enabled, position, duration", "tab": "notifications", "subTab": "osd", "keywords": "overlay popup" },
+    { "label": "Volume OSD", "description": "Volume overlay — enabled, position, duration", "tab": "osd", "subTab": "", "keywords": "overlay popup" },
 
     // ---- Session Menu ----
-    { "label": "Session menu actions", "description": "Which power actions show and which need a confirm tap", "tab": "idle", "subTab": "sessionMenu", "keywords": "power lock suspend logout reboot shutdown confirm" },
+    { "label": "Session menu actions", "description": "Which power actions show and which need a confirm tap", "tab": "sessionMenu", "subTab": "", "keywords": "power lock suspend logout reboot shutdown confirm" },
 
     // ---- Plugins ----
     { "label": "Plugins", "description": "Discovered and enabled local plugins", "tab": "plugins", "subTab": "", "keywords": "extensions add" },

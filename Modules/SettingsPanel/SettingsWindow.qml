@@ -63,6 +63,13 @@ NPanelWindow {
       "description": "Your theme at a glance, quick switches and shortcuts"
     },
     {
+      "id": "general",
+      "label": "General",
+      "section": "",
+      "icon": "preferences-system",
+      "description": "Clock format, scrolling and keybinds"
+    },
+    {
       "id": "appearance",
       "label": "Appearance",
       "section": "Personalize",
@@ -109,7 +116,14 @@ NPanelWindow {
       "label": "Notifications",
       "section": "Shell",
       "icon": "notifications",
-      "description": "Popups, how long they stay, history and the OSD"
+      "description": "Popups, how long they stay, and history"
+    },
+    {
+      "id": "osd",
+      "label": "OSD",
+      "section": "Shell",
+      "icon": "player-volume",
+      "description": "The volume overlay: where it shows and for how long"
     },
     {
       "id": "audio",
@@ -169,17 +183,17 @@ NPanelWindow {
     },
     {
       "id": "idle",
-      "label": "Power",
+      "label": "Idle",
       "section": "Session",
-      "icon": "battery-full",
-      "description": "Idle timeouts, custom idle commands and the session menu"
+      "icon": "chronometer",
+      "description": "Screen off, lock and suspend timeouts, and custom idle commands"
     },
     {
-      "id": "general",
-      "label": "Input",
-      "section": "Advanced",
-      "icon": "input-keyboard",
-      "description": "Clock format, scrolling and keybinds"
+      "id": "sessionMenu",
+      "label": "Session Menu",
+      "section": "Session",
+      "icon": "system-shutdown",
+      "description": "Which power actions show and which ask to confirm"
     },
     {
       "id": "hooks",

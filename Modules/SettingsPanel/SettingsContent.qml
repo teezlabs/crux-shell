@@ -280,6 +280,16 @@ ColumnLayout {
       initialSubTab: panel.activeTab === "notifications" ? panel.jumpSubTab : ""
     }
 
+    OsdTab {
+      anchors.fill: parent
+      visible: panel.activeTab === "osd"
+    }
+
+    SessionMenuTab {
+      anchors.fill: parent
+      visible: panel.activeTab === "sessionMenu"
+    }
+
     PeripheralsTab {
       anchors.fill: parent
       visible: panel.activeTab === "peripherals"
