@@ -132,7 +132,7 @@ NPanelWindow {
           "name": h.name,
           "detail": h.address,
           "icon": "utilities-terminal",
-          "run": () => root.openSsh(h.target)
+          "run": () => root.openSsh(h.name)
         }));
     if (q !== "" && !q.startsWith("-") && !SshHosts.hosts.some(h => h.name === q))
       rows.push({

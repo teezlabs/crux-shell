@@ -90,7 +90,7 @@ NScrollView {
       }
 
       NText {
-        text: "Typing this first lists hosts from ~/.ssh/config and the homelab list. Enter opens ssh in the terminal below. Empty disables it."
+        text: "Typing this first lists hosts from ~/.ssh/config. Enter opens ssh in the terminal below. Empty disables it."
         color: Colors.labelText
         size: NText.Size.Caption
         wrapMode: Text.WordWrap

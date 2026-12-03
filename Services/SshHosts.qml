@@ -3,13 +3,12 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import qs.Commons
 
-// SSH targets for the launcher: Host entries from ~/.ssh/config, then homelab hosts the config doesn't name.
+// SSH targets for the launcher: the Host entries in ~/.ssh/config.
 Singleton {
   id: root
 
-  // [{name, address, target}]; target is what ssh gets: the name for config hosts (keeps User/IdentityFile), the address otherwise.
+  // [{name, address}] in config order; address is the HostName, or the name when there is none.
   readonly property var hosts: {
     const out = [];
     const seen = {};
@@ -32,8 +31,7 @@ Singleton {
             continue;
           const h = {
             "name": name,
-            "address": name,
-            "target": name
+            "address": name
           };
           seen[name] = true;
           out.push(h);
@@ -42,16 +40,6 @@ Singleton {
       } else if (key === "hostname") {
         for (const h of current)
           h.address = m[2];
-      }
-    }
-    for (const h of Homelab.hosts) {
-      if (!seen[h.name]) {
-        seen[h.name] = true;
-        out.push({
-          "name": h.name,
-          "address": h.address,
-          "target": h.address
-        });
       }
     }
     return out;
