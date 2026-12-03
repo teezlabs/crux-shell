@@ -3,7 +3,7 @@ import QtQuick.Layouts
 import qs.Widgets
 import qs.Services
 
-// Power tab: idle Behavior and Custom, and the Session Menu.
+// Idle tab: Behavior and Custom subtabs.
 ColumnLayout {
   id: root
   spacing: 14
@@ -24,10 +24,6 @@ ColumnLayout {
       {
         "id": "custom",
         "label": "Custom"
-      },
-      {
-        "id": "sessionMenu",
-        "label": "Session Menu"
       }
     ]
     activeId: root.subTab
@@ -44,11 +40,5 @@ ColumnLayout {
     Layout.fillWidth: true
     Layout.fillHeight: true
     visible: root.subTab === "custom"
-  }
-
-  SessionMenuTab {
-    Layout.fillWidth: true
-    Layout.fillHeight: true
-    visible: root.subTab === "sessionMenu"
   }
 }

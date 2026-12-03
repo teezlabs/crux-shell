@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import qs.Widgets
 
-// Bar tab: Layout and Widgets subtabs.
+// Bar tab: Layout, Appearance, Monitors and Widgets subtabs.
 ColumnLayout {
   id: root
   property string screenName: ""
@@ -22,6 +22,14 @@ ColumnLayout {
         "label": "Layout"
       },
       {
+        "id": "appearance",
+        "label": "Appearance"
+      },
+      {
+        "id": "monitors",
+        "label": "Monitors"
+      },
+      {
         "id": "widgets",
         "label": "Widgets"
       }
@@ -34,7 +42,18 @@ ColumnLayout {
     Layout.fillWidth: true
     Layout.fillHeight: true
     visible: root.subTab === "layout"
-    screenName: root.screenName
+  }
+
+  BarAppearanceSubTab {
+    Layout.fillWidth: true
+    Layout.fillHeight: true
+    visible: root.subTab === "appearance"
+  }
+
+  BarMonitorsSubTab {
+    Layout.fillWidth: true
+    Layout.fillHeight: true
+    visible: root.subTab === "monitors"
   }
 
   BarWidgetsSubTab {
