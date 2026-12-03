@@ -88,6 +88,8 @@ Item {
     { "label": "Fuzzy matching", "description": "Fuzzy vs plain substring app search", "tab": "launcher", "subTab": "", "keywords": "launcher apps search fuzzysort" },
     { "label": "Launcher result limit", "description": "Max apps shown in the launcher", "tab": "launcher", "subTab": "", "keywords": "launcher results count" },
     { "label": "Run-command prefix", "description": "Prefix that runs the rest of the query as a shell command", "tab": "launcher", "subTab": "", "keywords": "launcher exec shell command run" },
+    { "label": "SSH from the launcher", "description": "Prefix that lists SSH hosts, and the terminal they open in", "tab": "launcher", "subTab": "", "keywords": "ssh hosts terminal kitty remote server" },
+    { "label": "Web search from the launcher", "description": "Prefix that searches the web, and the search engine URL", "tab": "launcher", "subTab": "", "keywords": "web search google duckduckgo browser url engine" },
     { "label": "Clipboard history size", "description": "How many cliphist entries are shown/kept in the popup", "tab": "launcher", "subTab": "", "keywords": "clipboard cliphist history" },
 
     // ---- Connections ----

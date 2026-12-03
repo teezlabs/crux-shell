@@ -76,6 +76,90 @@ NScrollView {
         Layout.fillWidth: true
       }
     }
+
+    SettingRow {
+      label: "SSH prefix"
+
+      NTextInput {
+        Layout.preferredWidth: 80
+        Layout.minimumWidth: 80
+        Layout.maximumWidth: 80
+        height: 28
+        text: Settings.data.launcher.sshPrefix
+        onEditingFinished: Settings.data.launcher.sshPrefix = text
+      }
+
+      NText {
+        text: "Typing this first lists hosts from ~/.ssh/config. Enter opens ssh in the terminal below. Empty disables it."
+        color: Colors.labelText
+        size: NText.Size.Caption
+        wrapMode: Text.WordWrap
+        Layout.fillWidth: true
+      }
+    }
+
+    SettingRow {
+      label: "SSH terminal"
+
+      NTextInput {
+        Layout.preferredWidth: 160
+        Layout.minimumWidth: 160
+        Layout.maximumWidth: 160
+        height: 28
+        text: Settings.data.launcher.sshTerminal
+        onEditingFinished: Settings.data.launcher.sshTerminal = text
+      }
+
+      NText {
+        text: "Command that runs ssh; ssh <host> is added to the end."
+        color: Colors.labelText
+        size: NText.Size.Caption
+        wrapMode: Text.WordWrap
+        Layout.fillWidth: true
+      }
+    }
+
+    SettingRow {
+      label: "Web search prefix"
+
+      NTextInput {
+        Layout.preferredWidth: 80
+        Layout.minimumWidth: 80
+        Layout.maximumWidth: 80
+        height: 28
+        text: Settings.data.launcher.webPrefix
+        onEditingFinished: Settings.data.launcher.webPrefix = text
+      }
+
+      NText {
+        text: "Typing this first searches the web, or opens a link. Empty disables it."
+        color: Colors.labelText
+        size: NText.Size.Caption
+        wrapMode: Text.WordWrap
+        Layout.fillWidth: true
+      }
+    }
+
+    SettingRow {
+      label: "Search URL"
+
+      NTextInput {
+        Layout.preferredWidth: 260
+        Layout.minimumWidth: 260
+        Layout.maximumWidth: 260
+        height: 28
+        text: Settings.data.launcher.searchUrl
+        onEditingFinished: Settings.data.launcher.searchUrl = text
+      }
+
+      NText {
+        text: "{} is replaced with the search terms."
+        color: Colors.labelText
+        size: NText.Size.Caption
+        wrapMode: Text.WordWrap
+        Layout.fillWidth: true
+      }
+    }
   }
 
   SettingsSection {
