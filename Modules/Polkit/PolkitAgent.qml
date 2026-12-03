@@ -123,11 +123,6 @@ Item {
         easing.type: Tokens.easingPanel
       }
 
-      Rectangle {
-        anchors.fill: parent
-        color: Colors.alpha(Colors.surface, 0.6)
-      }
-
       Chamfer {
         id: card
         anchors.centerIn: parent
