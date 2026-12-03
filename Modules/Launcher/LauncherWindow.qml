@@ -7,6 +7,7 @@ import Quickshell.Wayland
 import Quickshell.Hyprland
 import Quickshell.Widgets
 import qs.Commons
+import qs.Services
 import qs.Widgets
 import "Calculator.js" as Calculator
 
@@ -40,13 +41,21 @@ NPanelWindow {
   readonly property string _execPrefix: Settings.isLoaded ? Settings.data.launcher.execPrefix : ""
   readonly property bool execMode: root._execPrefix !== "" && query.indexOf(root._execPrefix) === 0
   readonly property string execCommand: root.execMode ? query.slice(root._execPrefix.length) : ""
-  readonly property string calcResult: root.execMode ? "" : Calculator.evaluate(query)
+  readonly property string _sshPrefix: Settings.isLoaded ? Settings.data.launcher.sshPrefix : ""
+  readonly property bool sshMode: !root.execMode && root._sshPrefix !== "" && query.indexOf(root._sshPrefix) === 0
+  readonly property string _webPrefix: Settings.isLoaded ? Settings.data.launcher.webPrefix : ""
+  readonly property bool webMode: !root.execMode && !root.sshMode && root._webPrefix !== "" && query.indexOf(root._webPrefix) === 0
+  readonly property string calcResult: root.execMode || root.sshMode || root.webMode ? "" : Calculator.evaluate(query)
   readonly property bool calcMode: root.calcResult !== ""
   readonly property int _resultLimit: Settings.isLoaded ? Settings.data.launcher.resultLimit : 30
 
   readonly property var results: {
     if (root.execMode || root.calcMode)
       return [];
+    if (root.sshMode)
+      return root._sshResults(query.slice(root._sshPrefix.length).trim());
+    if (root.webMode)
+      return root._webResults(query.slice(root._webPrefix.length).trim());
     var q = query.trim().toLowerCase();
     var list = allApps;
     if (q !== "") {
@@ -116,6 +125,58 @@ NPanelWindow {
     root.query = "";
   }
 
+  // Rows with a run() are launched by calling it, not as desktop entries.
+  function _sshResults(q) {
+    const needle = q.toLowerCase();
+    const rows = SshHosts.hosts.filter(h => h.name.toLowerCase().indexOf(needle) !== -1 || h.address.toLowerCase().indexOf(needle) !== -1).map(h => ({
+          "name": h.name,
+          "detail": h.address,
+          "icon": "utilities-terminal",
+          "run": () => root.openSsh(h.target)
+        }));
+    if (q !== "" && !q.startsWith("-") && !SshHosts.hosts.some(h => h.name === q))
+      rows.push({
+        "name": "ssh " + q,
+        "detail": "new connection",
+        "icon": "utilities-terminal",
+        "run": () => root.openSsh(q)
+      });
+    return rows.slice(0, root._resultLimit);
+  }
+
+  function _webResults(q) {
+    if (q === "")
+      return [];
+    const rows = [];
+    if (/^(https?:\/\/)?[^\s\/]+\.[a-z]{2,}(\/\S*)?$/i.test(q)) {
+      const url = /^https?:\/\//i.test(q) ? q : "https://" + q;
+      rows.push({
+        "name": "Open " + url,
+        "detail": "link",
+        "icon": "internet-web-browser",
+        "run": () => root.openUrl(url)
+      });
+    }
+    const template = Settings.data.launcher.searchUrl;
+    const engine = (template.match(/^\w+:\/\/(?:www\.)?([^\/?#]+)/) || ["", "the web"])[1];
+    rows.push({
+      "name": "Search for \u201c" + q + "\u201d",
+      "detail": engine,
+      "icon": "internet-web-browser",
+      "run": () => root.openUrl(template.replace("{}", encodeURIComponent(q)))
+    });
+    return rows;
+  }
+
+  function openSsh(target) {
+    const term = Settings.data.launcher.sshTerminal.trim().split(/\s+/).filter(w => w !== "");
+    Quickshell.execDetached(term.concat(["ssh", target]));
+  }
+
+  function openUrl(url) {
+    Quickshell.execDetached(["xdg-open", url]);
+  }
+
   function copyCalcResult() {
     Quickshell.execDetached(["wl-copy", root.calcResult]);
     Toast.show("Copied " + root.calcResult);
@@ -129,6 +190,12 @@ NPanelWindow {
   function launch(app) {
     if (!app)
       return;
+    if (app.run) {
+      root.visible = false;
+      query = "";
+      Qt.callLater(app.run);
+      return;
+    }
     root._bumpUsageCount(app.id);
     root.visible = false;
     query = "";
@@ -141,7 +208,7 @@ NPanelWindow {
     });
   }
 
-  // 660 wide, centred; apps, run-command and inline calculator; no windows mode.
+  // 660 wide, centred; apps, run-command, SSH hosts, web search and inline calculator; no windows mode.
   Item {
     id: card
     anchors.centerIn: parent
@@ -245,8 +312,8 @@ NPanelWindow {
 
         NText {
           tracking: true
-          text: root.execMode ? "RUN" : root.calcMode ? "CALC" : String(root.results.length).padStart(2, "0") + " MATCHES"
-          color: root.execMode || root.calcMode ? Colors.primary : Colors.labelText
+          text: root.execMode ? "RUN" : root.calcMode ? "CALC" : root.sshMode ? "SSH" : root.webMode ? "WEB" : String(root.results.length).padStart(2, "0") + " MATCHES"
+          color: root.execMode || root.calcMode || root.sshMode || root.webMode ? Colors.primary : Colors.labelText
           size: NText.Size.LabelXs
         }
       }
@@ -257,18 +324,18 @@ NPanelWindow {
         color: Colors.surfaceContainerHigh
       }
 
-      // ---- Exec mode hint (shown instead of the results list) ----
+      // ---- Exec mode hint, or an empty web search (shown instead of the results list) ----
       Item {
         Layout.fillWidth: true
         Layout.fillHeight: true
-        visible: root.execMode
+        visible: root.execMode || (root.webMode && root.results.length === 0)
 
         NText {
           anchors.left: parent.left
           anchors.top: parent.top
           anchors.margins: 18
-          text: root.execCommand.trim() === "" ? "Type a command to run…" : "⏎  sh -c \"" + root.execCommand + "\""
-          color: root.execCommand.trim() === "" ? Colors.labelText : Colors.surfaceText
+          text: root.webMode ? "Type to search the web, or a link to open…" : root.execCommand.trim() === "" ? "Type a command to run…" : "⏎  sh -c \"" + root.execCommand + "\""
+          color: root.webMode || root.execCommand.trim() === "" ? Colors.labelText : Colors.surfaceText
           wrapMode: Text.WordWrap
           width: parent.width - 36
         }
@@ -339,7 +406,7 @@ NPanelWindow {
         Layout.fillWidth: true
         Layout.fillHeight: true
         clip: true
-        visible: !root.execMode && !root.calcMode
+        visible: !root.execMode && !root.calcMode && !(root.webMode && root.results.length === 0)
         model: root.results
         currentIndex: root.selectedIndex
 
@@ -348,7 +415,7 @@ NPanelWindow {
           required property var modelData
           required property int index
           readonly property bool selected: index === root.selectedIndex
-          readonly property string execPath: rowItem.modelData.command && rowItem.modelData.command.length > 0 ? rowItem.modelData.command[0] : ""
+          readonly property string execPath: rowItem.modelData.detail !== undefined ? rowItem.modelData.detail : rowItem.modelData.command && rowItem.modelData.command.length > 0 ? rowItem.modelData.command[0] : ""
           width: ListView.view.width
           height: 48
 
