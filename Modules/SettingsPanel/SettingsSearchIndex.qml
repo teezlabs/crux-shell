@@ -14,18 +14,19 @@ Item {
     { "label": "Bar clock time format", "description": "Qt date/time format for the bar's Clock widget", "tab": "general", "subTab": "basics", "keywords": "region locale 24 hour 12 hour clock" },
     { "label": "Bar clock date format", "description": "Qt date/time format for the bar's Clock widget", "tab": "general", "subTab": "basics", "keywords": "region locale date" },
 
-    // ---- Bar > Layout / Widgets ----
+    // ---- Bar > Layout / Appearance / Monitors / Widgets ----
     { "label": "Bar position", "description": "Which screen edge the bar sits on", "tab": "bar", "subTab": "layout", "keywords": "top bottom left right edge" },
     { "label": "Bar thickness", "description": "Cross-axis size of the bar strip", "tab": "bar", "subTab": "layout", "keywords": "size height width" },
     { "label": "Density presets", "description": "Comfortable/Compact bundle for thickness, spacing, and padding", "tab": "bar", "subTab": "layout", "keywords": "comfortable compact size" },
     { "label": "Widget spacing", "description": "Gap between bar widgets", "tab": "bar", "subTab": "layout", "keywords": "gap padding" },
     { "label": "Content padding", "description": "Inset between bar content and its edges", "tab": "bar", "subTab": "layout" },
     { "label": "Floating gap", "description": "Gap between the bar and the screen edge", "tab": "bar", "subTab": "layout", "keywords": "float margin" },
-    { "label": "Auto-hide bar", "description": "Hide until the pointer touches the bar's screen edge", "tab": "bar", "subTab": "layout", "keywords": "autohide hide" },
-    { "label": "Bar border", "description": "Show/hide and width of the bar's border", "tab": "bar", "subTab": "layout", "keywords": "outline stroke" },
-    { "label": "Bar background opacity", "description": "Opacity of the bar strip and the drawers joined to it", "tab": "bar", "subTab": "layout", "keywords": "transparency alpha strip" },
-    { "label": "Bar module opacity", "description": "Opacity of the module plates and group surfaces", "tab": "bar", "subTab": "layout", "keywords": "transparency alpha plates" },
-    { "label": "Per-monitor bar overrides", "description": "Position and widgets per screen", "tab": "bar", "subTab": "layout", "keywords": "monitor screens dp-1 dp-2 override" },
+    { "label": "Auto-hide bar", "description": "Hide until the pointer touches the bar's screen edge", "tab": "bar", "subTab": "appearance", "keywords": "autohide hide" },
+    { "label": "Bar border", "description": "Show/hide and width of the bar's border", "tab": "bar", "subTab": "appearance", "keywords": "outline stroke" },
+    { "label": "Bar background opacity", "description": "Opacity of the bar strip and the drawers joined to it", "tab": "bar", "subTab": "appearance", "keywords": "transparency alpha strip" },
+    { "label": "Bar module opacity", "description": "Opacity of the module plates and group surfaces", "tab": "bar", "subTab": "appearance", "keywords": "transparency alpha plates" },
+    { "label": "Per-monitor bar overrides", "description": "Position and widgets per screen", "tab": "bar", "subTab": "monitors", "keywords": "monitor screens dp-1 dp-2 override" },
+    { "label": "Bar monitors", "description": "Which screens show the bar", "tab": "bar", "subTab": "monitors", "keywords": "screens displays dp-1 dp-2 hide show" },
     { "label": "Bar widgets", "description": "Add, remove and drag-reorder widgets on the bar", "tab": "bar", "subTab": "widgets", "keywords": "add remove reorder drag" },
     { "label": "Widget settings", "description": "Per-instance config for widgets like CustomButton and Spacer", "tab": "bar", "subTab": "widgets", "keywords": "edit custom button spacer" },
 
