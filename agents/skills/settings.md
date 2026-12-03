@@ -11,9 +11,9 @@ Read this before adding a setting or touching the settings panel.
 
 ## Panel tabs
 
-- `Modules/SettingsPanel/SettingsWindow.qml` holds the `tabs` array (`{id, label, section, icon, description}`). It's the authoritative list, in sidebar order. The sidebar draws a section header wherever `section` changes: Personalize, Shell, System, Session, Advanced. Home has an empty `section`, so it sits above the first header; the panel opens on it
-- Some ids outlived their labels: `general` is the Input tab and `idle` is the Power tab. `openTab` callers and `SettingsSearchIndex.qml` use the id
-- Prefer a subtab on an existing tab over a new top-level tab for anything with only a setting or two (OSD lives under Notifications, the session menu under Power)
+- `Modules/SettingsPanel/SettingsWindow.qml` holds the `tabs` array (`{id, label, section, icon, description}`). It's the authoritative list, in sidebar order. The sidebar draws a section header wherever `section` changes: Personalize, Shell, System, Session, Advanced. Home and General have an empty `section`, so they sit above the first header; the panel opens on Home
+- `openTab` callers and `SettingsSearchIndex.qml` use the id, not the label. Moving a setting means updating its search entry too
+- Each page is named for what's on it. A feature with its own surface (OSD, session menu) gets its own page; a feature that belongs to a bigger one becomes a subtab of it
 - A new tab is one entry there plus `<Name>Tab.qml`, shown with `visible: root.activeTab === "<id>"`. `icon` is a symbolic icon name that resolves through pixora-dark → breeze-dark (not Adwaita), shown in the sidebar and the page header; `description` is the one line under the page title
 - A tab with several pages uses `Widgets/NTabBar.qml` and its own `subTab` property. A one-page tab skips the bar
 - Every tab is built eagerly, so a clean boot log covers every tab's bindings, not just the one on screen

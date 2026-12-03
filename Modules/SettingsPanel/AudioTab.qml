@@ -1,292 +1,53 @@
 import QtQuick
 import QtQuick.Layouts
-import Quickshell.Services.Pipewire
-import Quickshell.Services.Mpris
-import qs.Commons
-import qs.Modules.SettingsPanel.Controls
 import qs.Widgets
 
-NScrollView {
+// Audio tab: Volume, Devices and Media subtabs.
+ColumnLayout {
   id: root
-  contentHeight: col.implicitHeight
+  spacing: 14
 
-  readonly property var sink: Pipewire.ready ? Pipewire.defaultAudioSink : null
-  readonly property var source: Pipewire.ready ? Pipewire.defaultAudioSource : null
-  readonly property var allSinks: {
-    if (!Pipewire.ready || !Pipewire.nodes)
-      return [];
-    return Pipewire.nodes.values.filter(function (n) {
-      return n && n.isSink && !n.isStream;
-    });
-  }
-  // A source is any non-stream, non-sink node with audio; Pipewire has no isSource flag.
-  readonly property var allSources: {
-    if (!Pipewire.ready || !Pipewire.nodes)
-      return [];
-    return Pipewire.nodes.values.filter(function (n) {
-      return n && !n.isSink && !n.isStream && n.audio;
-    });
-  }
+  property string subTab: "volume"
 
-  PwObjectTracker {
-    objects: root.sink ? [root.sink] : []
-  }
-  PwObjectTracker {
-    objects: root.source ? [root.source] : []
-  }
+  property string initialSubTab: ""
+  onInitialSubTabChanged: if (initialSubTab !== "")
+                             root.subTab = initialSubTab
 
-  readonly property var mprisPlayers: Mpris.players ? Mpris.players.values : []
-
-  ColumnLayout {
-    id: col
-    width: parent.width - 4
-    spacing: 20
-
-  SettingsSection {
-    title: "Volume"
-    description: "How much each step changes the volume by."
-
-    SettingRow {
-      label: "Scroll step"
-      NValueSlider {
-        from: 0.01
-        to: 0.2
-        stepSize: 0.01
-        value: Settings.data.audio.step
-        sliderWidth: 200
-        readoutText: Math.round(Settings.data.audio.step * 100) + "%"
-        onMoved: value => Settings.data.audio.step = value
+  NTabBar {
+    Layout.fillWidth: true
+    model: [
+      {
+        "id": "volume",
+        "label": "Volume"
+      },
+      {
+        "id": "devices",
+        "label": "Devices"
+      },
+      {
+        "id": "media",
+        "label": "Media"
       }
-    }
-
-    NText {
-      text: "Per scroll notch on the bar's Status module, and per hardware volume key press."
-      color: Colors.labelText
-      size: NText.Size.Caption
-      wrapMode: Text.WordWrap
-      Layout.fillWidth: true
-    }
-
-    SettingRow {
-      label: "Overdrive"
-      NToggle {
-        checked: Settings.data.audio.volumeOverdrive
-        onToggled: checked => Settings.data.audio.volumeOverdrive = checked
-      }
-      NText {
-        text: "Lets scroll/hardware keys push volume up to 150% — the Sound popup's own slider still caps at 100%."
-        color: Colors.labelText
-        size: NText.Size.Caption
-        wrapMode: Text.WordWrap
-        Layout.fillWidth: true
-      }
-    }
+    ]
+    activeId: root.subTab
+    onActivated: id => root.subTab = id
   }
 
-  SettingsSection {
-    title: "Output devices"
-    description: "Pick which speaker or headset gets audio by default."
-
-    ColumnLayout {
-      Layout.fillWidth: true
-      spacing: 4
-
-      Repeater {
-        model: root.allSinks
-
-        delegate: Rectangle {
-          id: sinkRow
-          required property var modelData
-          Layout.fillWidth: true
-          height: 34
-          readonly property bool isDefault: root.sink && modelData.id === root.sink.id
-          color: sinkRow.isDefault ? Colors.primaryContainer : (hoverSink.hovered ? Colors.surfaceContainerHigh : "transparent")
-
-          RowLayout {
-            anchors.fill: parent
-            anchors.leftMargin: 8
-            anchors.rightMargin: 8
-
-            Text {
-              text: sinkRow.isDefault ? "●" : "○"
-              color: sinkRow.isDefault ? Colors.primary : Colors.labelText
-              font.pixelSize: Tokens.bodySize
-            }
-
-            NText {
-              text: sinkRow.modelData.description || sinkRow.modelData.name || ""
-              color: sinkRow.isDefault ? Colors.primaryContainerText : Colors.surfaceText
-              size: NText.Size.BodySm
-              elide: Text.ElideRight
-              Layout.fillWidth: true
-            }
-
-            NText {
-              visible: sinkRow.modelData.audio
-              text: sinkRow.modelData.audio ? Math.round(sinkRow.modelData.audio.volume * 100) + "%" : ""
-              color: Colors.labelText
-              size: NText.Size.BodySm
-            }
-          }
-
-          HoverHandler {
-            id: hoverSink
-            cursorShape: Qt.PointingHandCursor
-          }
-
-          TapHandler {
-            onTapped: Pipewire.preferredDefaultAudioSink = sinkRow.modelData
-          }
-        }
-      }
-
-      NText {
-        visible: root.allSinks.length === 0
-        text: "No output devices found."
-        color: Colors.labelText
-        size: NText.Size.BodySm
-      }
-    }
+  AudioVolumeSubTab {
+    Layout.fillWidth: true
+    Layout.fillHeight: true
+    visible: root.subTab === "volume"
   }
 
-  SettingsSection {
-    title: "Input devices"
-    description: "Pick which microphone is used by default."
-
-    ColumnLayout {
-      Layout.fillWidth: true
-      spacing: 4
-
-      Repeater {
-        model: root.allSources
-
-        delegate: Rectangle {
-          id: sourceRow
-          required property var modelData
-          Layout.fillWidth: true
-          height: 34
-          readonly property bool isDefault: root.source && modelData.id === root.source.id
-          color: sourceRow.isDefault ? Colors.primaryContainer : (hoverSource.hovered ? Colors.surfaceContainerHigh : "transparent")
-
-          RowLayout {
-            anchors.fill: parent
-            anchors.leftMargin: 8
-            anchors.rightMargin: 8
-
-            Text {
-              text: sourceRow.isDefault ? "●" : "○"
-              color: sourceRow.isDefault ? Colors.primary : Colors.labelText
-              font.pixelSize: Tokens.bodySize
-            }
-
-            NText {
-              text: sourceRow.modelData.description || sourceRow.modelData.name || ""
-              color: sourceRow.isDefault ? Colors.primaryContainerText : Colors.surfaceText
-              size: NText.Size.BodySm
-              elide: Text.ElideRight
-              Layout.fillWidth: true
-            }
-
-            NText {
-              visible: sourceRow.modelData.audio
-              text: sourceRow.modelData.audio ? Math.round(sourceRow.modelData.audio.volume * 100) + "%" : ""
-              color: Colors.labelText
-              size: NText.Size.BodySm
-            }
-          }
-
-          HoverHandler {
-            id: hoverSource
-            cursorShape: Qt.PointingHandCursor
-          }
-
-          TapHandler {
-            onTapped: Pipewire.preferredDefaultAudioSource = sourceRow.modelData
-          }
-        }
-      }
-
-      NText {
-        visible: root.allSources.length === 0
-        text: "No input devices found."
-        color: Colors.labelText
-        size: NText.Size.BodySm
-      }
-    }
+  AudioDevicesSubTab {
+    Layout.fillWidth: true
+    Layout.fillHeight: true
+    visible: root.subTab === "devices"
   }
 
-  SettingsSection {
-    title: "Media"
-    description: "Which MPRIS player the bar's media widget and popover show, when more than one is active."
-
-    Flow {
-      Layout.fillWidth: true
-      spacing: 4
-
-      Repeater {
-        model: {
-          var list = [{
-              "id": "",
-              "label": "Auto"
-            }];
-          var seen = {};
-          for (var i = 0; i < root.mprisPlayers.length; i++) {
-            var p = root.mprisPlayers[i];
-            if (p && p.identity && !seen[p.identity]) {
-              seen[p.identity] = true;
-              list.push({
-                "id": p.identity,
-                "label": p.identity
-              });
-            }
-          }
-          return list;
-        }
-
-        delegate: Item {
-          id: playerPill
-          required property var modelData
-          readonly property bool selected: Settings.data.audio.preferredMediaPlayer === modelData.id
-          width: playerLabel.implicitWidth + 20
-          height: 26
-
-          Chamfer {
-            anchors.fill: parent
-            chamferSize: Tokens.chamferIcon
-            cutTopRight: true
-            cutBottomLeft: true
-            fillColor: playerPill.selected ? Colors.primaryContainer : Colors.surfaceContainer
-            strokeColor: playerPill.selected ? Colors.primary : Colors.outline
-            strokeWidth: Tokens.borderModule
-          }
-
-          NText {
-            tracking: true
-            id: playerLabel
-            anchors.centerIn: parent
-            text: playerPill.modelData.label
-            color: playerPill.selected ? Colors.primaryContainerText : Colors.surfaceText
-            size: NText.Size.LabelXs
-          }
-
-          HoverHandler {
-            cursorShape: Qt.PointingHandCursor
-          }
-          TapHandler {
-            onTapped: Settings.data.audio.preferredMediaPlayer = playerPill.modelData.id
-          }
-        }
-      }
-    }
-
-    NText {
-      visible: root.mprisPlayers.length === 0
-      text: "No MPRIS players currently detected — open one to pick it here."
-      color: Colors.labelText
-      size: NText.Size.BodySm
-      wrapMode: Text.WordWrap
-      Layout.fillWidth: true
-    }
-  }
+  AudioMediaSubTab {
+    Layout.fillWidth: true
+    Layout.fillHeight: true
+    visible: root.subTab === "media"
   }
 }

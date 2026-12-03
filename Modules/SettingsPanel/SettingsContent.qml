@@ -22,12 +22,15 @@ ColumnLayout {
   signal navigate(string tab, string subTab)
   signal closeRequested
 
-  // Each tab's opening sub-tab, so a visit without a target starts on its first page again.
+  // [tab, opening sub-tab] pairs, held by reference: layer effects join tabContentArea.children and shift indexes.
   property var _firstSubTabs: []
   Component.onCompleted: {
     const first = [];
-    for (let i = 0; i < tabContentArea.children.length; i++)
-      first.push(tabContentArea.children[i].subTab);
+    for (let i = 0; i < tabContentArea.children.length; i++) {
+      const tab = tabContentArea.children[i];
+      if (tab.subTab !== undefined)
+        first.push([tab, tab.subTab]);
+    }
     panel._firstSubTabs = first;
   }
   // Sidebar index of the page on screen, so the next one can slide in from the side it sits on.
@@ -41,11 +44,8 @@ ColumnLayout {
     panel._pageIndex = next;
     if (panel.jumpSubTab !== "")
       return;
-    for (let i = 0; i < tabContentArea.children.length; i++) {
-      const tab = tabContentArea.children[i];
-      if (panel._firstSubTabs[i] !== undefined)
-        tab.subTab = panel._firstSubTabs[i];
-    }
+    for (const [tab, first] of panel._firstSubTabs)
+      tab.subTab = first;
   }
 
   Layout.margins: 16
@@ -219,11 +219,7 @@ ColumnLayout {
     AudioTab {
       anchors.fill: parent
       visible: panel.activeTab === "audio"
-    }
-
-    HueTab {
-      anchors.fill: parent
-      visible: panel.activeTab === "hue"
+      initialSubTab: panel.activeTab === "audio" ? panel.jumpSubTab : ""
     }
 
     DisplayTab {
@@ -250,6 +246,7 @@ ColumnLayout {
     ControlCenterTab {
       anchors.fill: parent
       visible: panel.activeTab === "controlCenter"
+      initialSubTab: panel.activeTab === "controlCenter" ? panel.jumpSubTab : ""
     }
 
     LauncherTab {
@@ -260,6 +257,7 @@ ColumnLayout {
     DesktopWidgetsTab {
       anchors.fill: parent
       visible: panel.activeTab === "desktopWidgets"
+      initialSubTab: panel.activeTab === "desktopWidgets" ? panel.jumpSubTab : ""
     }
 
     LockScreenTab {
@@ -280,6 +278,16 @@ ColumnLayout {
       initialSubTab: panel.activeTab === "notifications" ? panel.jumpSubTab : ""
     }
 
+    OsdTab {
+      anchors.fill: parent
+      visible: panel.activeTab === "osd"
+    }
+
+    SessionMenuTab {
+      anchors.fill: parent
+      visible: panel.activeTab === "sessionMenu"
+    }
+
     PeripheralsTab {
       anchors.fill: parent
       visible: panel.activeTab === "peripherals"
@@ -288,6 +296,7 @@ ColumnLayout {
     ConnectionsTab {
       anchors.fill: parent
       visible: panel.activeTab === "connections"
+      initialSubTab: panel.activeTab === "connections" ? panel.jumpSubTab : ""
     }
 
     HooksTab {

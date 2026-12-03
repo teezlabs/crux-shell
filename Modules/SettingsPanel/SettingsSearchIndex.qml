@@ -5,7 +5,7 @@ Item {
   id: root
 
   readonly property var entries: [
-    // ---- Input > General / Keybinds ----
+    // ---- General / Appearance ----
     { "label": "Font family", "description": "Interface font used across the shell", "tab": "appearance", "subTab": "general", "keywords": "font typeface" },
     { "label": "UI scale", "description": "Global multiplier for every font-size token", "tab": "appearance", "subTab": "general", "keywords": "scale zoom size" },
     { "label": "Keybinds", "description": "Edit ~/.config/hypr/keybinds.lua, then hyprctl reload", "tab": "general", "subTab": "keybinds", "keywords": "shortcuts keys hyprland" },
@@ -14,18 +14,19 @@ Item {
     { "label": "Bar clock time format", "description": "Qt date/time format for the bar's Clock widget", "tab": "general", "subTab": "basics", "keywords": "region locale 24 hour 12 hour clock" },
     { "label": "Bar clock date format", "description": "Qt date/time format for the bar's Clock widget", "tab": "general", "subTab": "basics", "keywords": "region locale date" },
 
-    // ---- Bar > Layout / Widgets ----
+    // ---- Bar > Layout / Appearance / Monitors / Widgets ----
     { "label": "Bar position", "description": "Which screen edge the bar sits on", "tab": "bar", "subTab": "layout", "keywords": "top bottom left right edge" },
     { "label": "Bar thickness", "description": "Cross-axis size of the bar strip", "tab": "bar", "subTab": "layout", "keywords": "size height width" },
     { "label": "Density presets", "description": "Comfortable/Compact bundle for thickness, spacing, and padding", "tab": "bar", "subTab": "layout", "keywords": "comfortable compact size" },
     { "label": "Widget spacing", "description": "Gap between bar widgets", "tab": "bar", "subTab": "layout", "keywords": "gap padding" },
     { "label": "Content padding", "description": "Inset between bar content and its edges", "tab": "bar", "subTab": "layout" },
     { "label": "Floating gap", "description": "Gap between the bar and the screen edge", "tab": "bar", "subTab": "layout", "keywords": "float margin" },
-    { "label": "Auto-hide bar", "description": "Hide until the pointer touches the bar's screen edge", "tab": "bar", "subTab": "layout", "keywords": "autohide hide" },
-    { "label": "Bar border", "description": "Show/hide and width of the bar's border", "tab": "bar", "subTab": "layout", "keywords": "outline stroke" },
-    { "label": "Bar background opacity", "description": "Opacity of the bar strip and the drawers joined to it", "tab": "bar", "subTab": "layout", "keywords": "transparency alpha strip" },
-    { "label": "Bar module opacity", "description": "Opacity of the module plates and group surfaces", "tab": "bar", "subTab": "layout", "keywords": "transparency alpha plates" },
-    { "label": "Per-monitor bar overrides", "description": "Position and widgets per screen", "tab": "bar", "subTab": "layout", "keywords": "monitor screens dp-1 dp-2 override" },
+    { "label": "Auto-hide bar", "description": "Hide until the pointer touches the bar's screen edge", "tab": "bar", "subTab": "appearance", "keywords": "autohide hide" },
+    { "label": "Bar border", "description": "Show/hide and width of the bar's border", "tab": "bar", "subTab": "appearance", "keywords": "outline stroke" },
+    { "label": "Bar background opacity", "description": "Opacity of the bar strip and the drawers joined to it", "tab": "bar", "subTab": "appearance", "keywords": "transparency alpha strip" },
+    { "label": "Bar module opacity", "description": "Opacity of the module plates and group surfaces", "tab": "bar", "subTab": "appearance", "keywords": "transparency alpha plates" },
+    { "label": "Per-monitor bar overrides", "description": "Position and widgets per screen", "tab": "bar", "subTab": "monitors", "keywords": "monitor screens dp-1 dp-2 override" },
+    { "label": "Bar monitors", "description": "Which screens show the bar", "tab": "bar", "subTab": "monitors", "keywords": "screens displays dp-1 dp-2 hide show" },
     { "label": "Bar widgets", "description": "Add, remove and drag-reorder widgets on the bar", "tab": "bar", "subTab": "widgets", "keywords": "add remove reorder drag" },
     { "label": "Widget settings", "description": "Per-instance config for widgets like CustomButton and Spacer", "tab": "bar", "subTab": "widgets", "keywords": "edit custom button spacer" },
 
@@ -39,10 +40,10 @@ Item {
     { "label": "Dark mode", "description": "Switch between the cached dark and light theme branches", "tab": "appearance", "subTab": "colors", "keywords": "light theme" },
 
     // ---- Audio ----
-    { "label": "Volume scroll step", "description": "Volume change per scroll notch / hardware key", "tab": "audio", "subTab": "", "keywords": "step increment" },
-    { "label": "Output devices", "description": "Available audio outputs (shown in the sound popup)", "tab": "audio", "subTab": "", "keywords": "sink speaker" },
-    { "label": "Input devices", "description": "Available audio inputs", "tab": "audio", "subTab": "", "keywords": "microphone source" },
-    { "label": "Preferred media player", "description": "Which MPRIS player the bar media widget shows when more than one is active", "tab": "audio", "subTab": "", "keywords": "mpris spotify firefox music" },
+    { "label": "Volume scroll step", "description": "Volume change per scroll notch / hardware key", "tab": "audio", "subTab": "volume", "keywords": "step increment" },
+    { "label": "Output devices", "description": "Available audio outputs (shown in the sound popup)", "tab": "audio", "subTab": "devices", "keywords": "sink speaker" },
+    { "label": "Input devices", "description": "Available audio inputs", "tab": "audio", "subTab": "devices", "keywords": "microphone source" },
+    { "label": "Preferred media player", "description": "Which MPRIS player the bar media widget shows when more than one is active", "tab": "audio", "subTab": "media", "keywords": "mpris spotify firefox music" },
 
     // ---- Display > Brightness / Night Light ----
     { "label": "Brightness", "description": "Internal backlight control via brightnessctl", "tab": "display", "subTab": "brightness", "keywords": "backlight screen" },
@@ -55,8 +56,8 @@ Item {
     { "label": "Use my location", "description": "Real sunrise/sunset for night light via IP geolocation", "tab": "display", "subTab": "nightLight", "keywords": "location geolocation auto automatic" },
 
     // ---- Hue ----
-    { "label": "Hue bridge", "description": "Philips Hue bridge IP and authentication", "tab": "hue", "subTab": "", "keywords": "philips lights" },
-    { "label": "Hue rooms & zones", "description": "Pick which Hue group the bar widget controls", "tab": "hue", "subTab": "", "keywords": "group light" },
+    { "label": "Hue bridge", "description": "Philips Hue bridge IP and authentication", "tab": "connections", "subTab": "hue", "keywords": "philips lights" },
+    { "label": "Hue rooms & zones", "description": "Pick which Hue group the bar widget controls", "tab": "connections", "subTab": "hue", "keywords": "group light" },
 
     // ---- System Monitor ----
     { "label": "System monitor sampling", "description": "How often system stats refresh", "tab": "systemMonitor", "subTab": "", "keywords": "refresh interval cpu ram" },
@@ -75,13 +76,13 @@ Item {
     { "label": "VPN connections", "description": "Configured NetworkManager VPN profiles", "tab": "peripherals", "subTab": "", "keywords": "vpn wireguard nmcli" },
 
     // ---- Control Center ----
-    { "label": "Show weather card", "description": "Toggle the forecast card in the Control Center popup", "tab": "controlCenter", "subTab": "", "keywords": "forecast weather" },
-    { "label": "Temperature unit", "description": "Fahrenheit or Celsius for the weather card", "tab": "controlCenter", "subTab": "", "keywords": "fahrenheit celsius degrees" },
-    { "label": "Shortcut buttons", "description": "Choose and order the Control Center's shortcut buttons", "tab": "controlCenter", "subTab": "", "keywords": "control center shortcuts buttons actions record lock clipboard" },
-    { "label": "Toggle tiles", "description": "Choose and order the Control Center's toggle tiles", "tab": "controlCenter", "subTab": "", "keywords": "control center quick toggles tiles wifi bluetooth" },
-    { "label": "Screenshot command", "description": "Command run by the screenshot shortcut", "tab": "controlCenter", "subTab": "", "keywords": "capture rishot screenshot" },
-    { "label": "Homelab hosts", "description": "Hosts the Control Center pings while open", "tab": "controlCenter", "subTab": "", "keywords": "server ping status lab homelab proxmox" },
-    { "label": "Homelab dashboard", "description": "Link opened from the Control Center's homelab card", "tab": "controlCenter", "subTab": "", "keywords": "dashboard url homelab" },
+    { "label": "Show weather card", "description": "Toggle the forecast card in the Control Center popup", "tab": "controlCenter", "subTab": "cards", "keywords": "forecast weather" },
+    { "label": "Temperature unit", "description": "Fahrenheit or Celsius for the weather card", "tab": "controlCenter", "subTab": "cards", "keywords": "fahrenheit celsius degrees" },
+    { "label": "Shortcut buttons", "description": "Choose and order the Control Center's shortcut buttons", "tab": "controlCenter", "subTab": "shortcuts", "keywords": "control center shortcuts buttons actions record lock clipboard" },
+    { "label": "Toggle tiles", "description": "Choose and order the Control Center's toggle tiles", "tab": "controlCenter", "subTab": "tiles", "keywords": "control center quick toggles tiles wifi bluetooth" },
+    { "label": "Screenshot command", "description": "Command run by the screenshot shortcut", "tab": "controlCenter", "subTab": "shortcuts", "keywords": "capture rishot screenshot" },
+    { "label": "Homelab hosts", "description": "Hosts the Control Center pings while open", "tab": "controlCenter", "subTab": "cards", "keywords": "server ping status lab homelab proxmox" },
+    { "label": "Homelab dashboard", "description": "Link opened from the Control Center's homelab card", "tab": "controlCenter", "subTab": "cards", "keywords": "dashboard url homelab" },
 
     // ---- Launcher ----
     { "label": "Fuzzy matching", "description": "Fuzzy vs plain substring app search", "tab": "launcher", "subTab": "", "keywords": "launcher apps search fuzzysort" },
@@ -92,8 +93,8 @@ Item {
     { "label": "Clipboard history size", "description": "How many cliphist entries are shown/kept in the popup", "tab": "launcher", "subTab": "", "keywords": "clipboard cliphist history" },
 
     // ---- Connections ----
-    { "label": "Saved Wi-Fi networks", "description": "Autoconnect priority and removal for saved networks", "tab": "connections", "subTab": "", "keywords": "wifi nmcli priority autoconnect forget" },
-    { "label": "Bluetooth discoverable", "description": "Let other devices see this machine while on", "tab": "connections", "subTab": "", "keywords": "bluetooth pairing visible" },
+    { "label": "Saved Wi-Fi networks", "description": "Autoconnect priority and removal for saved networks", "tab": "connections", "subTab": "wifi", "keywords": "wifi nmcli priority autoconnect forget" },
+    { "label": "Bluetooth discoverable", "description": "Let other devices see this machine while on", "tab": "connections", "subTab": "bluetooth", "keywords": "bluetooth pairing visible" },
 
     // ---- Wallpaper ----
     { "label": "Wallpaper directory", "description": "Where the wallpaper picker looks for images", "tab": "wallpaper", "subTab": "library", "keywords": "folder images" },
@@ -106,17 +107,17 @@ Item {
 
     // ---- Desktop Widgets ----
     { "label": "Monitors", "description": "Arrange screens, resolution, refresh rate, scale and rotation", "tab": "display", "subTab": "monitors", "keywords": "monitors displays screens resolution refresh hz scale rotation layout arrange position" },
-    { "label": "Desktop widgets", "description": "Clock, music and weather cards pinned to the desktop", "tab": "desktopWidgets", "subTab": "", "keywords": "desktop cards" },
-    { "label": "Edit desktop layout", "description": "Move and resize desktop widgets on a grid", "tab": "desktopWidgets", "subTab": "", "keywords": "desktop widgets edit grid snap resize move layout" },
-    { "label": "Desktop clock", "description": "Big clock with a date line on the desktop", "tab": "desktopWidgets", "subTab": "", "keywords": "desktop clock time date widget" },
-    { "label": "Weather card", "description": "Show/hide and position of the weather card", "tab": "desktopWidgets", "subTab": "" },
-    { "label": "Media card", "description": "Show/hide and position of the now-playing card", "tab": "desktopWidgets", "subTab": "", "keywords": "now playing" },
+    { "label": "Desktop widgets", "description": "Clock, music and weather cards pinned to the desktop", "tab": "desktopWidgets", "subTab": "general", "keywords": "desktop cards" },
+    { "label": "Edit desktop layout", "description": "Move and resize desktop widgets on a grid", "tab": "desktopWidgets", "subTab": "general", "keywords": "desktop widgets edit grid snap resize move layout" },
+    { "label": "Desktop clock", "description": "Big clock with a date line on the desktop", "tab": "desktopWidgets", "subTab": "clock", "keywords": "desktop clock time date widget" },
+    { "label": "Weather card", "description": "Show/hide and position of the weather card", "tab": "desktopWidgets", "subTab": "weather" },
+    { "label": "Media card", "description": "Show/hide and position of the now-playing card", "tab": "desktopWidgets", "subTab": "music", "keywords": "now playing" },
 
     // ---- OSD ----
-    { "label": "Volume OSD", "description": "Volume overlay — enabled, position, duration", "tab": "notifications", "subTab": "osd", "keywords": "overlay popup" },
+    { "label": "Volume OSD", "description": "Volume overlay — enabled, position, duration", "tab": "osd", "subTab": "", "keywords": "overlay popup" },
 
     // ---- Session Menu ----
-    { "label": "Session menu actions", "description": "Which power actions show and which need a confirm tap", "tab": "idle", "subTab": "sessionMenu", "keywords": "power lock suspend logout reboot shutdown confirm" },
+    { "label": "Session menu actions", "description": "Which power actions show and which need a confirm tap", "tab": "sessionMenu", "subTab": "", "keywords": "power lock suspend logout reboot shutdown confirm" },
 
     // ---- Plugins ----
     { "label": "Plugins", "description": "Discovered and enabled local plugins", "tab": "plugins", "subTab": "", "keywords": "extensions add" },

@@ -218,7 +218,7 @@ NScrollView {
               "subTab": "appearance"
             },
             {
-              "label": "Power and idle",
+              "label": "Idle",
               "tab": "idle",
               "subTab": "behavior"
             },

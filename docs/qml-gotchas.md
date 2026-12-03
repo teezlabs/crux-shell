@@ -99,3 +99,7 @@ On a `FileView` whose file doesn't exist yet, `setText()` silently writes nothin
 ## A `WheelHandler` that declines a touchpad event doesn't hand it to its `Flickable`
 
 `NSmoothWheel` used to set `event.accepted = false` on phased (touchpad) wheel events, expecting the `Flickable` to scroll them with its own kinetics. On Qt 6.12 under Hyprland the declined events never reach the `Flickable`: on shittop on 2026-11-30, a logging test got 782 touchpad events (`device.type` 4, `phase` 2) and `contentY` never moved, so no crux scroll view scrolled with a touchpad. The handler now moves `contentY` by `pixelDelta.y` itself. The compositor already sends decaying deltas after the fingers lift, so the momentum survives without Qt's.
+
+## `layer.effect` adds items to the parent's `children`
+
+An item with `layer.enabled` and a `layer.effect` puts a `QQuickShaderEffectSource` and the effect item into its parent's `children`, next to it. The count changes while the page loads: in `SettingsContent`, the first `onActiveTabChanged` saw 23 children and `Component.onCompleted` saw 29, so an index into `children` from one moment can point at a different item in another. `SettingsContent` matched each tab to its opening subtab by index until 2026-12-03 and threw `Cannot assign to non-existent property "subTab"` once the indexes moved. Hold references to the items instead of their indexes.
