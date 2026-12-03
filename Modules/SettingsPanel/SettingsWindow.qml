@@ -144,7 +144,7 @@ NPanelWindow {
       "label": "Connections",
       "section": "System",
       "icon": "network-wireless",
-      "description": "Saved Wi-Fi networks and Bluetooth"
+      "description": "Saved Wi-Fi networks, Bluetooth and the Hue bridge"
     },
     {
       "id": "peripherals",
@@ -152,13 +152,6 @@ NPanelWindow {
       "section": "System",
       "icon": "input-mouse",
       "description": "Keyboard, lock keys and VPN connections"
-    },
-    {
-      "id": "hue",
-      "label": "Hue",
-      "section": "System",
-      "icon": "brightness-high",
-      "description": "The Hue bridge and the room the bar controls"
     },
     {
       "id": "systemMonitor",

@@ -221,11 +221,6 @@ ColumnLayout {
       visible: panel.activeTab === "audio"
     }
 
-    HueTab {
-      anchors.fill: parent
-      visible: panel.activeTab === "hue"
-    }
-
     DisplayTab {
       anchors.fill: parent
       visible: panel.activeTab === "display"
@@ -298,6 +293,7 @@ ColumnLayout {
     ConnectionsTab {
       anchors.fill: parent
       visible: panel.activeTab === "connections"
+      initialSubTab: panel.activeTab === "connections" ? panel.jumpSubTab : ""
     }
 
     HooksTab {

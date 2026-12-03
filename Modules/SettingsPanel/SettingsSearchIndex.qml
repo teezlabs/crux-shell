@@ -55,8 +55,8 @@ Item {
     { "label": "Use my location", "description": "Real sunrise/sunset for night light via IP geolocation", "tab": "display", "subTab": "nightLight", "keywords": "location geolocation auto automatic" },
 
     // ---- Hue ----
-    { "label": "Hue bridge", "description": "Philips Hue bridge IP and authentication", "tab": "hue", "subTab": "", "keywords": "philips lights" },
-    { "label": "Hue rooms & zones", "description": "Pick which Hue group the bar widget controls", "tab": "hue", "subTab": "", "keywords": "group light" },
+    { "label": "Hue bridge", "description": "Philips Hue bridge IP and authentication", "tab": "connections", "subTab": "hue", "keywords": "philips lights" },
+    { "label": "Hue rooms & zones", "description": "Pick which Hue group the bar widget controls", "tab": "connections", "subTab": "hue", "keywords": "group light" },
 
     // ---- System Monitor ----
     { "label": "System monitor sampling", "description": "How often system stats refresh", "tab": "systemMonitor", "subTab": "", "keywords": "refresh interval cpu ram" },
@@ -90,8 +90,8 @@ Item {
     { "label": "Clipboard history size", "description": "How many cliphist entries are shown/kept in the popup", "tab": "launcher", "subTab": "", "keywords": "clipboard cliphist history" },
 
     // ---- Connections ----
-    { "label": "Saved Wi-Fi networks", "description": "Autoconnect priority and removal for saved networks", "tab": "connections", "subTab": "", "keywords": "wifi nmcli priority autoconnect forget" },
-    { "label": "Bluetooth discoverable", "description": "Let other devices see this machine while on", "tab": "connections", "subTab": "", "keywords": "bluetooth pairing visible" },
+    { "label": "Saved Wi-Fi networks", "description": "Autoconnect priority and removal for saved networks", "tab": "connections", "subTab": "wifi", "keywords": "wifi nmcli priority autoconnect forget" },
+    { "label": "Bluetooth discoverable", "description": "Let other devices see this machine while on", "tab": "connections", "subTab": "bluetooth", "keywords": "bluetooth pairing visible" },
 
     // ---- Wallpaper ----
     { "label": "Wallpaper directory", "description": "Where the wallpaper picker looks for images", "tab": "wallpaper", "subTab": "library", "keywords": "folder images" },
