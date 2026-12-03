@@ -35,7 +35,7 @@
   --max: 1180px;
   --gutter: clamp(18px, 4vw, 40px);
   --bar-h: 44px;
-  --bar-w: 46px;
+  --bar-w: 36px;
   --ease: cubic-bezier(.2, .7, .1, 1);
 }
 
@@ -68,10 +68,10 @@ code, kbd { font-family: var(--mono); font-size: .9em; }
 /* ---- The bar: a vertical crux bar on the left edge, a top bar on narrow screens ---- */
 .bar {
   --cut: 10px;
-  position: fixed; left: 12px; top: 12px; bottom: 12px; z-index: 10;
-  display: flex; flex-direction: column; align-items: center; gap: 16px;
+  position: fixed; left: 6px; top: 6px; bottom: 6px; z-index: 10;
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
   width: var(--bar-w);
-  padding: 14px 0;
+  padding: 12px 0;
   isolation: isolate;
   background: var(--rim);
   font-family: var(--pixel);
@@ -83,24 +83,25 @@ code, kbd { font-family: var(--mono); font-size: .9em; }
   background: var(--panel);
   clip-path: polygon(0 0, calc(100% - 9.414px) 0, 100% 9.414px, 100% 100%, 9.414px 100%, 0 calc(100% - 9.414px));
 }
-.bar-logo { display: grid; place-items: center; width: 26px; height: 26px; }
-.bar-logo svg { width: 20px; height: 20px; fill: var(--amber); transition: transform .4s var(--ease); }
+.bar-logo { display: grid; place-items: center; width: 24px; height: 24px; }
+.bar-logo svg { width: 18px; height: 18px; fill: var(--amber); transition: transform .4s var(--ease); }
 .bar-logo:hover svg { transform: rotate(-45deg); }
 
-.clock { display: flex; flex-direction: column; align-items: center; line-height: 1.15; color: var(--bone); font-variant-numeric: tabular-nums; }
+.clock { display: flex; flex-direction: column; align-items: center; line-height: 1.15; font-size: 12px; color: var(--bone); font-variant-numeric: tabular-nums; }
 .clock .sep { display: none; }
 
 .ws { display: flex; flex-direction: column; gap: 2px; margin: auto 0; }
 .ws a {
   position: relative;
   display: grid; place-items: center;
-  width: 30px; height: 26px;
+  width: 28px; height: 24px;
+  font-size: 12px;
   color: var(--ash); text-decoration: none;
   transition: color .2s;
 }
 /* crux's active marker: a short amber line on the workspace's left. */
 .ws a::after {
-  content: ""; position: absolute; left: 4px; top: 6px; bottom: 6px; width: 2px;
+  content: ""; position: absolute; left: 3px; top: 6px; bottom: 6px; width: 2px;
   background: var(--amber);
   transform: scaleY(0); transition: transform .25s var(--ease);
 }
@@ -108,13 +109,13 @@ code, kbd { font-family: var(--mono); font-size: .9em; }
 .ws a[aria-current="true"] { color: var(--amber); }
 .ws a[aria-current="true"]::after { transform: scaleY(1); }
 
-.bar-links { display: flex; flex-direction: column; gap: 14px; }
-.bar-links a { display: grid; place-items: center; width: 26px; height: 26px; color: var(--ash); }
+.bar-links { display: flex; flex-direction: column; gap: 10px; }
+.bar-links a { display: grid; place-items: center; width: 24px; height: 24px; color: var(--ash); }
 .bar-links a:hover { color: var(--amber); }
-.bar-links svg { width: 16px; height: 16px; fill: currentColor; }
+.bar-links svg { width: 14px; height: 14px; fill: currentColor; }
 .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-body { padding-left: calc(var(--bar-w) + 24px); }
+body { padding-left: calc(var(--bar-w) + 12px); }
 
 /* ---- Page ---- */
 main { width: min(var(--max), calc(100% - 2 * var(--gutter))); margin: 0 auto; }
@@ -272,12 +273,12 @@ kbd {
     position: sticky; left: auto; bottom: auto;
     flex-direction: row; gap: 14px;
     width: calc(100% - 2 * var(--gutter)); height: var(--bar-h);
-    margin: 12px auto 0; padding: 0 14px;
+    top: 12px; margin: 12px auto 0; padding: 0 14px;
   }
-  .clock { order: 3; flex-direction: row; color: var(--amber); }
+  .clock { order: 3; flex-direction: row; font-size: 14px; color: var(--amber); }
   .clock .sep { display: inline; }
   .ws { flex-direction: row; margin: 0; }
-  .ws a { width: 26px; height: 28px; }
+  .ws a { width: 26px; height: 28px; font-size: 14px; }
   .ws a::after { left: 3px; top: 7px; bottom: 7px; }
   .bar-links { flex-direction: row; margin-left: auto; }
 }
