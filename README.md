@@ -32,7 +32,7 @@
 - Control Center: toggle tiles, quick actions (screenshot, recording, color picker, clipboard), audio and brightness, media, weather, system gauges, a homelab status card and recent notifications
 - Weather popup with a 24-hour temperature curve and the week ahead, from Open-Meteo with no API key
 - Game mode: turns off Hyprland's animations, blur and shadows and switches to the performance profile, then puts it all back
-- App launcher with fuzzy search, a run-command prefix and an inline calculator
+- App launcher with fuzzy search, a run-command prefix, SSH hosts (`@`), web search (`?`) and an inline calculator
 - Notifications with history and do-not-disturb, a volume OSD and a session menu
 - Built-in lock screen, polkit agent and idle handling (screen off, lock, suspend)
 - Night light, clipboard history and Philips Hue control
@@ -41,7 +41,7 @@
 **Theming**
 - Wallpaper browser: your local folder as slanted slices, or Wallhaven search as a grid
 - A matugen palette from your wallpaper, in light or dark, or a preset: Ayu, Catppuccin, Dracula, Eldritch, Everforest, Gruvbox, Kanagawa, Mocha, Nord, Rosé Pine, Tokyo Night
-- The palette is pushed into Hyprland, GTK, Qt and the [apps listed below](#theming-other-apps)
+- The palette is pushed into Hyprland, GTK and Qt
 - Chamfered window corners through Hyprland shader overrides, with a choice of which corners are cut
 
 <div align="center">
@@ -91,24 +91,9 @@ end)
 
 ## Configuration
 
-Everything is in the settings panel. It saves to `~/.config/crux/settings.json`, which you shouldn't need to edit.
+Everything is in the settings panel, with search (press `/`). It saves to `~/.config/crux/settings.json`, which you shouldn't need to edit.
 
-- **Color presets:** drop a JSON file into `Assets/ColorSchemes/` and it shows up in the picker. Copy an existing one for the format
-- **Window corners:** the cut follows Hyprland's `decoration:rounding` (`rounding = 30` cuts about 14px), so keep it above 0. Turning window corners off restores Hyprland's stock shaders
-- **Plugins:** put a `manifest.json` and a `Widget.qml` in `~/.config/crux/plugins/<name>/`. No marketplace
-
-### Theming other apps
-
-crux writes a theme for each of these on every wallpaper change. Point the app at it once:
-
-| App | Setup | Live reload |
-| --- | --- | --- |
-| kitty | `include themes/crux.conf` in `kitty.conf`, after any other theme include | Yes |
-| Neovim | Install [base16-nvim](https://github.com/RRethy/base16-nvim) and call `require('matugen').setup()` | Yes |
-| cava | `theme = 'crux'` under `[color]` in `~/.config/cava/config` | Yes |
-| yazi | `dark = "crux"` and `light = "crux"` under `[flavor]` in `~/.config/yazi/theme.toml` | No, reopen it |
-| btop | `color_theme = "crux"` in `btop.conf`, or pick crux in btop's options | No, reopen it |
-| starship, Discord (Vesktop, BetterDiscord) | Nothing | — |
+The [wiki](https://github.com/teezlabs/crux-shell/wiki) covers the rest: [every IPC target](https://github.com/teezlabs/crux-shell/wiki/IPC) for keybinds and scripts, and [settings that go beyond the panel](https://github.com/teezlabs/crux-shell/wiki/Settings) (color presets, plugins, hooks, window corners, launcher prefixes).
 
 ## Keybinds
 
@@ -118,13 +103,9 @@ Everything crux opens can be bound through Quickshell's IPC, and opens on the fo
 qs ipc -c crux call launcher toggle
 qs ipc -c crux call controlCenter toggle
 qs ipc -c crux call settings toggle
-qs ipc -c crux call wallpaperBrowser toggle
-qs ipc -c crux call lockscreen lock
-qs ipc -c crux call darkMode toggle
-qs ipc -c crux call volume increase
 ```
 
-`qs ipc -c crux show` lists every target.
+`qs ipc -c crux show` lists every target, and the [IPC page](https://github.com/teezlabs/crux-shell/wiki/IPC) explains them.
 
 ## Login screen
 
