@@ -27,7 +27,7 @@ Item {
       root.failed = false;
       syncFromFlow();
       Qt.callLater(function () {
-        passwordInput.forceActiveFocus();
+        passwordField.forceFocus();
       });
     }
     onIsActiveChanged: {
@@ -56,7 +56,7 @@ Item {
     failed = false;
     message = "";
     prompt = "";
-    passwordInput.text = "";
+    passwordField.text = "";
   }
 
   function submit() {
@@ -64,13 +64,13 @@ Item {
     if (!flow || !flow.isResponseRequired)
       return;
     submitted = true;
-    flow.submit(passwordInput.text);
-    passwordInput.text = "";
+    flow.submit(passwordField.text);
+    passwordField.text = "";
   }
 
   function cancel() {
     var flow = agent.flow;
-    passwordInput.text = "";
+    passwordField.text = "";
     if (flow)
       flow.cancelAuthenticationRequest();
   }
@@ -81,9 +81,9 @@ Item {
       root.syncFromFlow();
       if (agent.flow && agent.flow.failed) {
         root.submitted = false;
-        passwordInput.text = "";
+        passwordField.text = "";
         Qt.callLater(function () {
-          passwordInput.forceActiveFocus();
+          passwordField.forceFocus();
         });
       }
     }
@@ -106,113 +106,122 @@ Item {
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
     exclusionMode: ExclusionMode.Ignore
 
-    Rectangle {
+    onVisibleChanged: if (visible)
+      fadeIn.restart()
+
+    Item {
+      id: content
       anchors.fill: parent
-      color: "#00000099"
-    }
 
-    Rectangle {
-      id: card
-      anchors.centerIn: parent
-      width: 320
-      height: column.implicitHeight + 24
-      radius: Tokens.radiusXXS
-      color: Colors.surface
-      border.color: root.failed ? Colors.error : Colors.outline
-      border.width: 1
+      NumberAnimation {
+        id: fadeIn
+        target: content
+        property: "opacity"
+        from: 0
+        to: 1
+        duration: Tokens.durationPanel
+        easing.type: Tokens.easingPanel
+      }
 
-      Item {
-        anchors.fill: parent
-        focus: true
-        Keys.onPressed: function (event) {
-          if (event.key === Qt.Key_Escape) {
-            root.cancel();
-            event.accepted = true;
-          }
-        }
+      Chamfer {
+        id: card
+        anchors.centerIn: parent
+        width: 380
+        height: column.implicitHeight + Tokens.spaceXl * 2
+        chamferSize: Tokens.chamferPanel
+        cutTopRight: true
+        cutBottomLeft: true
+        fillColor: Colors.alpha(Colors.surface, Tokens.panelOpacity)
+        strokeColor: root.failed ? Colors.error : Colors.primary
+        strokeWidth: Tokens.borderPanel
+        // No shadow: the layer blur turns it into a slab under the card (as in PowerMenuWindow).
+        rimLight: true
 
-        ColumnLayout {
-          id: column
+        Item {
           anchors.fill: parent
-          anchors.margins: 12
-          spacing: 8
-
-          NText {
-            text: "Authentication required"
-            color: Colors.surfaceText
-            font.pixelSize: 13
-            font.bold: true
-            Layout.fillWidth: true
-          }
-
-          NText {
-            text: root.message
-            color: Colors.surfaceTextMuted
-            font.pixelSize: 11
-            wrapMode: Text.WordWrap
-            Layout.fillWidth: true
-          }
-
-          NText {
-            visible: root.failed
-            text: "Authentication failed — try again"
-            color: Colors.error
-            font.pixelSize: 11
-            Layout.fillWidth: true
-          }
-
-          Item {
-            Layout.fillWidth: true
-            height: 30
-
-            TextInput {
-              id: passwordInput
-              anchors.fill: parent
-              anchors.margins: 6
-              verticalAlignment: TextInput.AlignVCenter
-              echoMode: TextInput.Password
-              color: Colors.surfaceText
-              font.family: Settings.data.ui.fontFamily
-              font.pixelSize: 13
-              enabled: root.dialogVisible && !root.submitted
-              onAccepted: root.submit()
-
-              Rectangle {
-                z: -1
-                anchors.fill: parent
-                anchors.margins: -6
-                color: Colors.surfaceContainer
-                radius: Tokens.radiusXXS
-              }
+          focus: true
+          Keys.onPressed: function (event) {
+            if (event.key === Qt.Key_Escape) {
+              root.cancel();
+              event.accepted = true;
             }
           }
 
-          RowLayout {
-            Layout.fillWidth: true
-            spacing: 8
+          ColumnLayout {
+            id: column
+            anchors.fill: parent
+            anchors.margins: Tokens.spaceXl
+            spacing: Tokens.spaceLg
 
-            Item {
+            RowLayout {
+              Layout.fillWidth: true
+              spacing: Tokens.spaceMd
+
+              NSymbol {
+                name: "lock"
+                filled: true
+                size: 18
+                color: root.failed ? Colors.error : Colors.primary
+              }
+
+              NText {
+                text: "AUTHENTICATION REQUIRED"
+                tracking: true
+                size: NText.Size.Label
+                font.weight: Font.DemiBold
+                color: root.failed ? Colors.error : Colors.primary
+                Layout.fillWidth: true
+              }
+            }
+
+            NText {
+              text: root.message
+              size: NText.Size.Body
+              color: Colors.surfaceText
+              wrapMode: Text.WordWrap
               Layout.fillWidth: true
             }
 
-            NText {
-              text: "Cancel"
-              color: Colors.surfaceTextMuted
-              font.pixelSize: 12
-              MouseArea {
-                anchors.fill: parent
-                cursorShape: Qt.PointingHandCursor
-                onClicked: root.cancel()
-              }
+            NTextInput {
+              id: passwordField
+              Layout.fillWidth: true
+              implicitHeight: 32
+              echoMode: TextInput.Password
+              placeholderText: root.prompt.replace(/:\s*$/, "")
+              fillColor: Colors.surfaceContainer
+              enabled: root.dialogVisible && !root.submitted
+              onAccepted: root.submit()
             }
 
             NText {
-              text: root.submitted ? "Checking…" : "OK"
-              color: Colors.primary
-              font.pixelSize: 12
-              MouseArea {
-                anchors.fill: parent
-                cursorShape: Qt.PointingHandCursor
+              visible: root.failed
+              text: "Wrong password, try again"
+              size: NText.Size.BodySm
+              color: Colors.error
+              Layout.fillWidth: true
+            }
+
+            RowLayout {
+              Layout.fillWidth: true
+              spacing: Tokens.spaceMd
+
+              NText {
+                text: agent.flow ? agent.flow.actionId : ""
+                size: NText.Size.LabelXs
+                color: Colors.labelText
+                elide: Text.ElideRight
+                Layout.fillWidth: true
+              }
+
+              NButton {
+                text: "Cancel"
+                onClicked: root.cancel()
+              }
+
+              NButton {
+                text: root.submitted ? "Checking…" : "Authenticate"
+                variant: "accent"
+                invertChamfer: true
                 enabled: !root.submitted
                 onClicked: root.submit()
               }
