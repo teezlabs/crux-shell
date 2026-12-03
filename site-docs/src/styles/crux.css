@@ -1,0 +1,42 @@
+/* Matches site/style.css. The @font-face rules are in public/fonts.css, outside the build, since the fonts come from the landing page. */
+:root,
+:root[data-theme="dark"] {
+  --sl-font: "Mona Sans", system-ui, sans-serif;
+  --sl-font-mono: "Mona Sans Mono", ui-monospace, monospace;
+
+  --sl-color-accent-low: #3a2814;
+  --sl-color-accent: #e6a866;
+  --sl-color-accent-high: #f3d2ae;
+
+  --sl-color-white: #ededef;
+  --sl-color-gray-1: #d4d4d8;
+  --sl-color-gray-2: #b4b4bb;
+  --sl-color-gray-3: #8f8f98;
+  --sl-color-gray-4: #4a4a52;
+  --sl-color-gray-5: #232327;
+  --sl-color-gray-6: #111113;
+  --sl-color-black: #0a0a0b;
+}
+
+/* The site's chamfer: top-right and bottom-left corners cut. */
+.sl-markdown-content pre,
+.sl-markdown-content .expressive-code .frame,
+.sl-markdown-content table {
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+
+.site-title img {
+  height: 1rem;
+  width: auto;
+}
+
+.site-title {
+  color: var(--sl-color-white);
+  font-family: "Departure Mono", var(--sl-font-mono);
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+}
+
+h1, h2, h3 {
+  font-stretch: 110%;
+}

@@ -1,0 +1,19 @@
+/* Fonts from the landing page, deployed alongside these docs at /crux-shell/. */
+@font-face {
+  font-family: "Mona Sans";
+  src: url("/crux-shell/fonts/MonaSans.woff2") format("woff2");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Mona Sans Mono";
+  src: url("/crux-shell/fonts/MonaSansMono.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Departure Mono";
+  src: url("/crux-shell/fonts/DepartureMono-Regular.otf") format("opentype");
+  font-display: swap;
+}
