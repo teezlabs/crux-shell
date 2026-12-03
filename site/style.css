@@ -154,15 +154,15 @@ h1 {
 }
 .btn:hover { background: var(--bone); }
 
-/* Screen crops sit in a bezel: a 1px amber chamfered frame around a dark gap, so the cut never reaches the
-   screenshot (14px + 14px gap clears a 24px cut). The inner panel's cut is 0.586px shorter, 1px in from a 45-degree edge. */
+/* Screen crops sit in a bezel with crux's own 14px chamfer: a 1px amber frame around a dark gap, so the cut
+   never reaches the screenshot (8px + 8px clears 14px). The inner panel's cut is 0.586px shorter, 1px in from a 45-degree edge. */
 .frame {
-  --cut: 24px;
+  --cut: 14px;
   position: relative; isolation: isolate;
   width: fit-content;
   max-width: 100%;
   margin: 0;
-  padding: 14px;
+  padding: 8px;
   background: var(--amber-dim);
 }
 .frame::before {
