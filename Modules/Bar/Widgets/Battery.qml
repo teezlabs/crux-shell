@@ -91,49 +91,13 @@ Item {
       visible: root.vertical
       spacing: 4
 
-      // Upright cell whose fill tracks the charge level.
-      Item {
+      // Outline on battery, solid while charging; colour carries low/critical.
+      NSymbol {
         anchors.horizontalCenter: parent.horizontalCenter
-        width: 12
-        height: 19
-
-        Rectangle {
-          anchors.horizontalCenter: parent.horizontalCenter
-          width: 5
-          height: 2
-          radius: 1
-          color: root.statusColor
-        }
-
-        Rectangle {
-          id: cell
-          y: 2
-          width: parent.width
-          height: parent.height - 2
-          radius: 2
-          color: "transparent"
-          border.width: 1.5
-          border.color: root.statusColor
-
-          Rectangle {
-            anchors.bottom: parent.bottom
-            anchors.horizontalCenter: parent.horizontalCenter
-            anchors.bottomMargin: 3
-            width: parent.width - 6
-            height: Math.max(root.percent > 0 ? 1 : 0, (parent.height - 6) * root.percent / 100)
-            radius: 1
-            color: root.statusColor
-          }
-        }
-
-        NSymbol {
-          anchors.centerIn: cell
-          visible: root.charging
-          name: "bolt"
-          filled: true
-          size: 12
-          color: Colors.surfaceContainer
-        }
+        name: "bolt"
+        filled: root.charging || root.pluggedIn
+        size: 18
+        color: root.statusColor
       }
 
       NText {
