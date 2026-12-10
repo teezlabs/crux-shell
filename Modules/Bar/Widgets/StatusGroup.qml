@@ -111,6 +111,7 @@ Item {
         NText {
           tracking: true
           width: 24
+          fitWidth: true
           horizontalAlignment: Text.AlignHCenter
           text: root.netLabel
           color: Networking.wifiEnabled ? Colors.surfaceText : Colors.disabledText
@@ -119,6 +120,7 @@ Item {
         NText {
           tracking: true
           width: 24
+          fitWidth: true
           horizontalAlignment: Text.AlignHCenter
           text: "NET"
           color: Colors.labelText
@@ -138,6 +140,7 @@ Item {
         NText {
           tracking: true
           width: 24
+          fitWidth: true
           horizontalAlignment: Text.AlignHCenter
           text: root.muted ? "—" : String(Math.round(root.volume * 100))
           color: root.muted ? Colors.error : Colors.surfaceText
@@ -146,6 +149,7 @@ Item {
         NText {
           tracking: true
           width: 24
+          fitWidth: true
           horizontalAlignment: Text.AlignHCenter
           text: "VOL"
           color: Colors.labelText
@@ -167,6 +171,7 @@ Item {
         NText {
           tracking: true
           width: 24
+          fitWidth: true
           horizontalAlignment: Text.AlignHCenter
           text: String(root.batteryPercent)
           color: Colors.surfaceText
@@ -175,6 +180,7 @@ Item {
         NText {
           tracking: true
           width: 24
+          fitWidth: true
           horizontalAlignment: Text.AlignHCenter
           text: "BAT"
           color: Colors.labelText

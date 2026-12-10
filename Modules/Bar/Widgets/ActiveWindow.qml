@@ -54,6 +54,7 @@ Item {
       spacing: 8
       NText {
         width: 24
+        fitWidth: true
         horizontalAlignment: Text.AlignHCenter
         text: root.hasWindow ? (root.appName !== "" ? root.appName.charAt(0) : "•") : "—"
         color: root.hasWindow ? Colors.surfaceText : Colors.surfaceTextMuted

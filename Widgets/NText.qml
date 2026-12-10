@@ -21,6 +21,8 @@ Text {
   property bool mono: false
   // Opt-in: older layouts were measured without tracking and clip with it (docs/design-notes.md).
   property bool tracking: false
+  // Shrink to fit a fixed width instead of eliding (vertical bar labels at large font scales).
+  property bool fitWidth: false
 
   readonly property int tierSize: {
     switch (root.size) {
@@ -107,6 +109,8 @@ Text {
   font.pixelSize: root.tierSize
   font.weight: root.tierWeight
   font.letterSpacing: root.tracking ? root.tierSize * root.tierTracking : 0
+  fontSizeMode: root.fitWidth ? Text.HorizontalFit : Text.FixedSize
+  minimumPixelSize: 6
   elide: Text.ElideRight
   wrapMode: Text.NoWrap
   verticalAlignment: Text.AlignVCenter

@@ -138,6 +138,7 @@ Item {
         NText {
           tracking: true
           width: 24
+          fitWidth: true
           horizontalAlignment: Text.AlignHCenter
           text: root.percent + "%"
           color: Colors.surfaceText
@@ -146,6 +147,7 @@ Item {
         NText {
           tracking: true
           width: 24
+          fitWidth: true
           horizontalAlignment: Text.AlignHCenter
           text: "BRI"
           color: Colors.labelText

@@ -99,6 +99,7 @@ Item {
       spacing: 4
       NText {
         width: 24
+        fitWidth: true
         horizontalAlignment: Text.AlignHCenter
         text: root.icon !== "" ? root.icon : (root.displayText !== "" ? root.displayText.charAt(0) : "+")
         color: Colors.surfaceText

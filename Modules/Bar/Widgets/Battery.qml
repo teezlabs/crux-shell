@@ -96,6 +96,7 @@ Item {
         NText {
           tracking: true
           width: 24
+          fitWidth: true
           horizontalAlignment: Text.AlignHCenter
           text: root.percent + "%"
           color: root.statusColor
@@ -104,6 +105,7 @@ Item {
         NText {
           tracking: true
           width: 24
+          fitWidth: true
           horizontalAlignment: Text.AlignHCenter
           text: "BAT"
           color: Colors.labelText
