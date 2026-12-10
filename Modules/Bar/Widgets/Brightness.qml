@@ -39,7 +39,9 @@ Item {
     var clamped = root._clamp(value);
     root.brightness = clamped; // optimistic UI update
     root.queuedBrightness = clamped;
-    setDebounce.restart();
+    // Throttle, not debounce: a steady scroll must not keep pushing the write back.
+    if (!setDebounce.running && !setProc.running)
+      setDebounce.start();
   }
 
   function adjustBrightness(delta) {
@@ -89,7 +91,9 @@ Item {
         }
         root.backlightDevice = lines[0];
         root.maxBrightness = max;
-        root.brightness = current / max;
+        // Our own writes fire the watcher; don't snap back mid-scroll.
+        if (isNaN(root.queuedBrightness) && !setDebounce.running && !setProc.running)
+          root.brightness = current / max;
         root.available = true;
       }
     }
@@ -173,6 +177,9 @@ Item {
   WheelHandler {
     acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
     onWheel: function (event) {
+      // Touchpad scroll-end events carry a zero delta; treating them as "down" cost 5% on every lift.
+      if (event.angleDelta.y === 0)
+        return;
       var step = Settings.data.brightness.step / 100.0;
       root.adjustBrightness(event.angleDelta.y > 0 ? step : -step);
     }
