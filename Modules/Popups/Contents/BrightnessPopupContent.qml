@@ -29,7 +29,9 @@ ColumnLayout {
     var clamped = root._clamp(value);
     root.brightness = clamped; // optimistic UI update
     root.queuedBrightness = clamped;
-    setDebounce.restart();
+    // Throttle, not debounce: a steady scroll must not keep pushing the write back.
+    if (!setDebounce.running && !setProc.running)
+      setDebounce.start();
   }
 
   Timer {

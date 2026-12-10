@@ -39,7 +39,9 @@ Item {
     var clamped = root._clamp(value);
     root.brightness = clamped; // optimistic UI update
     root.queuedBrightness = clamped;
-    setDebounce.restart();
+    // Throttle, not debounce: a steady scroll must not keep pushing the write back.
+    if (!setDebounce.running && !setProc.running)
+      setDebounce.start();
   }
 
   function adjustBrightness(delta) {
@@ -89,7 +91,9 @@ Item {
         }
         root.backlightDevice = lines[0];
         root.maxBrightness = max;
-        root.brightness = current / max;
+        // Our own writes fire the watcher; don't snap back mid-scroll.
+        if (isNaN(root.queuedBrightness) && !setDebounce.running && !setProc.running)
+          root.brightness = current / max;
         root.available = true;
       }
     }
@@ -127,27 +131,23 @@ Item {
 
     Column {
       visible: root.vertical
-      spacing: 8
+      spacing: 4
 
-      Column {
+      NSymbol {
+        anchors.horizontalCenter: parent.horizontalCenter
+        name: "light_mode"
+        filled: true
+        size: 18
+        color: Colors.surfaceText
+      }
+
+      NText {
         width: 24
-        NText {
-          tracking: true
-          width: 24
-          horizontalAlignment: Text.AlignHCenter
-          text: root.percent + "%"
-          color: Colors.surfaceText
-          size: NText.Size.LabelXs
-        }
-        NText {
-          tracking: true
-          width: 24
-          horizontalAlignment: Text.AlignHCenter
-          text: "BRI"
-          color: Colors.labelText
-          font.pixelSize: Tokens.labelXsSize - 1
-          font.letterSpacing: Tokens.labelXsSize * Tokens.labelXsTracking
-        }
+        fitWidth: true
+        horizontalAlignment: Text.AlignHCenter
+        text: root.percent
+        color: Colors.surfaceText
+        size: NText.Size.LabelXs
       }
     }
   }
@@ -173,6 +173,9 @@ Item {
   WheelHandler {
     acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
     onWheel: function (event) {
+      // Touchpad scroll-end events carry a zero delta; treating them as "down" cost 5% on every lift.
+      if (event.angleDelta.y === 0)
+        return;
       var step = Settings.data.brightness.step / 100.0;
       root.adjustBrightness(event.angleDelta.y > 0 ? step : -step);
     }

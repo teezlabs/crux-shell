@@ -74,6 +74,7 @@ Item {
       NText {
         visible: root.showCaps && (!root.hideWhenOff || root.capsLockOn)
         width: 24
+        fitWidth: true
         horizontalAlignment: Text.AlignHCenter
         text: "C"
         size: NText.Size.LabelXs
@@ -83,6 +84,7 @@ Item {
       NText {
         visible: root.showNum && (!root.hideWhenOff || root.numLockOn)
         width: 24
+        fitWidth: true
         horizontalAlignment: Text.AlignHCenter
         text: "N"
         size: NText.Size.LabelXs
@@ -92,6 +94,7 @@ Item {
       NText {
         visible: root.showScroll && !root.hideWhenOff
         width: 24
+        fitWidth: true
         horizontalAlignment: Text.AlignHCenter
         text: "S"
         size: NText.Size.LabelXs

@@ -108,6 +108,7 @@ Item {
       NText {
         tracking: true
         width: 24
+        fitWidth: true
         horizontalAlignment: Text.AlignHCenter
         text: root.floating ? "FLT" : "TILE"
         color: Colors.labelText
@@ -116,6 +117,7 @@ Item {
       NText {
         tracking: true
         width: 24
+        fitWidth: true
         horizontalAlignment: Text.AlignHCenter
         text: root.layoutName
         color: Colors.labelText
