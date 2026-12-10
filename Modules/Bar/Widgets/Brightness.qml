@@ -131,29 +131,23 @@ Item {
 
     Column {
       visible: root.vertical
-      spacing: 8
+      spacing: 4
 
-      Column {
+      NSymbol {
+        anchors.horizontalCenter: parent.horizontalCenter
+        name: "light_mode"
+        filled: true
+        size: 18
+        color: Colors.surfaceText
+      }
+
+      NText {
         width: 24
-        NText {
-          tracking: true
-          width: 24
-          fitWidth: true
-          horizontalAlignment: Text.AlignHCenter
-          text: root.percent + "%"
-          color: Colors.surfaceText
-          size: NText.Size.LabelXs
-        }
-        NText {
-          tracking: true
-          width: 24
-          fitWidth: true
-          horizontalAlignment: Text.AlignHCenter
-          text: "BRI"
-          color: Colors.labelText
-          font.pixelSize: Tokens.labelXsSize - 1
-          font.letterSpacing: Tokens.labelXsSize * Tokens.labelXsTracking
-        }
+        fitWidth: true
+        horizontalAlignment: Text.AlignHCenter
+        text: root.percent
+        color: Colors.surfaceText
+        size: NText.Size.LabelXs
       }
     }
   }

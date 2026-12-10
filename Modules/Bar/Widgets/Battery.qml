@@ -89,29 +89,60 @@ Item {
 
     Column {
       visible: root.vertical
-      spacing: 8
+      spacing: 4
 
-      Column {
-        width: 24
-        NText {
-          tracking: true
-          width: 24
-          fitWidth: true
-          horizontalAlignment: Text.AlignHCenter
-          text: root.percent + "%"
+      // Upright cell whose fill tracks the charge level.
+      Item {
+        anchors.horizontalCenter: parent.horizontalCenter
+        width: 12
+        height: 19
+
+        Rectangle {
+          anchors.horizontalCenter: parent.horizontalCenter
+          width: 5
+          height: 2
+          radius: 1
           color: root.statusColor
-          size: NText.Size.LabelXs
         }
-        NText {
-          tracking: true
-          width: 24
-          fitWidth: true
-          horizontalAlignment: Text.AlignHCenter
-          text: "BAT"
-          color: Colors.labelText
-          font.pixelSize: Tokens.labelXsSize - 1
-          font.letterSpacing: Tokens.labelXsSize * Tokens.labelXsTracking
+
+        Rectangle {
+          id: cell
+          y: 2
+          width: parent.width
+          height: parent.height - 2
+          radius: 2
+          color: "transparent"
+          border.width: 1.5
+          border.color: root.statusColor
+
+          Rectangle {
+            anchors.bottom: parent.bottom
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.bottomMargin: 3
+            width: parent.width - 6
+            height: Math.max(root.percent > 0 ? 1 : 0, (parent.height - 6) * root.percent / 100)
+            radius: 1
+            color: root.statusColor
+          }
         }
+
+        NSymbol {
+          anchors.centerIn: cell
+          visible: root.charging
+          name: "bolt"
+          filled: true
+          size: 12
+          color: Colors.surfaceContainer
+        }
+      }
+
+      NText {
+        width: 24
+        fitWidth: true
+        horizontalAlignment: Text.AlignHCenter
+        text: root.percent
+        color: root.statusColor
+        size: NText.Size.LabelXs
       }
     }
   }
