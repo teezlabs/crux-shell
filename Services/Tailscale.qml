@@ -12,8 +12,6 @@ Singleton {
   property bool available: false
   property bool running: false
   property bool busy: false
-  property string ip: ""
-  property string exitNode: ""
   property int peersOnline: 0
   property int peersTotal: 0
 
@@ -51,13 +49,9 @@ Singleton {
         const d = JSON.parse(statusOut.text);
         root.available = true;
         root.running = d.BackendState === "Running";
-        root.ip = d.Self && d.Self.TailscaleIPs ? d.Self.TailscaleIPs[0] : "";
         const peers = Object.values(d.Peer || {});
         root.peersTotal = peers.length;
         root.peersOnline = peers.filter(p => p.Online).length;
-        const exitId = d.ExitNodeStatus ? d.ExitNodeStatus.ID : "";
-        const exit = exitId ? peers.find(p => p.ID === exitId) : null;
-        root.exitNode = exit ? exit.HostName : "";
       } catch (e) {
         root.available = false;
         root.running = false;

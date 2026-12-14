@@ -15,7 +15,7 @@ QtObject {
       "PowerProfile": "Power profile",
       "DoNotDisturb": "Do not disturb",
       "GameMode": "Game mode",
-      "Tailscale": "Tailscale"
+      "Tailscale": "VPN"
     })
 
   function has(id) {
