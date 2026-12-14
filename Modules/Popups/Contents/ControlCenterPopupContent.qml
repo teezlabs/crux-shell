@@ -153,6 +153,10 @@ Item {
       root.toggleRecording();
       return;
     }
+    if (id === "Vpn") {
+      Vpn.toggle();
+      return;
+    }
     root.requestClose();
     if (id === "Screenshot")
       Quickshell.execDetached(["sh", "-c", Settings.data.controlCenter.screenshotCommand]);
@@ -326,11 +330,12 @@ Item {
           delegate: CcIconButton {
             required property string modelData
             readonly property bool isRecord: modelData === "Record"
+            readonly property bool isVpn: modelData === "Vpn"
             Layout.fillWidth: true
-            symbol: CcShortcutRegistry.symbolFor(modelData)
-            tooltip: isRecord && recorder.running ? "Stop recording" : CcShortcutRegistry.labelFor(modelData)
-            tone: isRecord && recorder.running ? "error" : ""
-            available: modelData === "Record" ? root.hasRecorder : modelData === "ColorPicker" ? root.hasColorPicker : true
+            symbol: isVpn ? Vpn.symbol : CcShortcutRegistry.symbolFor(modelData)
+            tooltip: isRecord && recorder.running ? "Stop recording" : isVpn ? "VPN: " + Vpn.status : CcShortcutRegistry.labelFor(modelData)
+            tone: isRecord && recorder.running ? "error" : isVpn && Vpn.active ? "active" : ""
+            available: modelData === "Record" ? root.hasRecorder : modelData === "ColorPicker" ? root.hasColorPicker : isVpn ? Vpn.available : true
             onTapped: root.runShortcut(modelData)
           }
         }

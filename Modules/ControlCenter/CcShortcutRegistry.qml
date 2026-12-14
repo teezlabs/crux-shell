@@ -4,7 +4,7 @@ import QtQuick
 
 // Shortcut button ids Control Center may show. What each one does lives in ControlCenterPopupContent.runShortcut().
 QtObject {
-  readonly property var ids: ["Screenshot", "Record", "ColorPicker", "Clipboard", "Wallpaper", "Lock", "Launcher", "Notifications"]
+  readonly property var ids: ["Screenshot", "Record", "ColorPicker", "Clipboard", "Wallpaper", "Lock", "Launcher", "Notifications", "Vpn"]
 
   readonly property var labels: ({
       "Screenshot": "Screenshot",
@@ -14,7 +14,8 @@ QtObject {
       "Wallpaper": "Wallpaper",
       "Lock": "Lock",
       "Launcher": "Launcher",
-      "Notifications": "Notifications"
+      "Notifications": "Notifications",
+      "Vpn": "VPN"
     })
 
   readonly property var symbols: ({
@@ -25,7 +26,8 @@ QtObject {
       "Wallpaper": "wallpaper",
       "Lock": "lock",
       "Launcher": "search",
-      "Notifications": "notifications"
+      "Notifications": "notifications",
+      "Vpn": "vpn_lock"
     })
 
   function has(id) {
