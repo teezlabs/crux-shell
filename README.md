@@ -151,6 +151,10 @@ To preview it in a running session, run `qs -p /etc/xdg/quickshell/crux/greeter.
 
 If it doesn't come up after the reboot, press Ctrl+Alt+F3, log in on the TTY and switch back with `sudo systemctl disable greetd && sudo systemctl enable sddm`.
 
+## Contributing
+
+Bug reports and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
+
 <div align="center">
 
 <sub>made with ~~Claude~~ love</sub>

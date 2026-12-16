@@ -1,0 +1,45 @@
+name: Bug report
+description: Something in crux is broken
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: What you did, what happened, and what you expected. A screenshot helps for anything visual.
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How crux is installed
+      options:
+        - crux-shell (AUR)
+        - crux-shell-git (AUR)
+        - git clone
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions
+      description: |
+        Output of `pacman -Q | grep -E 'crux|quickshell|hyprland|qt6-base'`. For a git clone, add `git rev-parse --short HEAD`.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: |
+        Output of `qs -c crux log`, or `qs -p <path to the clone> log`. Remove anything private, such as IP addresses or network names.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Monitors and bar
+      description: For layout problems.
+      placeholder: two monitors, vertical bar on the left, scale 1.25
