@@ -89,27 +89,24 @@ Item {
 
     Column {
       visible: root.vertical
-      spacing: 8
+      spacing: 4
 
-      Column {
+      // Outline on battery, solid while charging; colour carries low/critical.
+      NSymbol {
+        anchors.horizontalCenter: parent.horizontalCenter
+        name: "bolt"
+        filled: root.charging || root.pluggedIn
+        size: 18
+        color: root.statusColor
+      }
+
+      NText {
         width: 24
-        NText {
-          tracking: true
-          width: 24
-          horizontalAlignment: Text.AlignHCenter
-          text: root.percent + "%"
-          color: root.statusColor
-          size: NText.Size.LabelXs
-        }
-        NText {
-          tracking: true
-          width: 24
-          horizontalAlignment: Text.AlignHCenter
-          text: "BAT"
-          color: Colors.labelText
-          font.pixelSize: Tokens.labelXsSize - 1
-          font.letterSpacing: Tokens.labelXsSize * Tokens.labelXsTracking
-        }
+        fitWidth: true
+        horizontalAlignment: Text.AlignHCenter
+        text: root.percent
+        color: root.statusColor
+        size: NText.Size.LabelXs
       }
     }
   }

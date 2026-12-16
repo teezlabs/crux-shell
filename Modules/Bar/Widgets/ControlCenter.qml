@@ -42,6 +42,7 @@ Item {
         NText {
           tracking: true
           width: 24
+          fitWidth: true
           horizontalAlignment: Text.AlignHCenter
           text: "00"
           opacity: 0
@@ -50,6 +51,7 @@ Item {
         NText {
           tracking: true
           width: 24
+          fitWidth: true
           horizontalAlignment: Text.AlignHCenter
           text: "VOL"
           opacity: 0

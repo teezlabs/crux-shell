@@ -63,6 +63,7 @@ Item {
         NText {
           tracking: true
           width: 24
+          fitWidth: true
           horizontalAlignment: Text.AlignHCenter
           text: root.muted ? "—" : String(Math.round(root.volume * 100))
           color: root.muted ? Colors.error : Colors.surfaceText
@@ -71,6 +72,7 @@ Item {
         NText {
           tracking: true
           width: 24
+          fitWidth: true
           horizontalAlignment: Text.AlignHCenter
           text: "MIC"
           color: Colors.labelText

@@ -49,6 +49,7 @@ Item {
         NText {
           tracking: true
           width: 24
+          fitWidth: true
           horizontalAlignment: Text.AlignHCenter
           text: root.currentLayout
           color: Colors.surfaceText
@@ -57,6 +58,7 @@ Item {
         NText {
           tracking: true
           width: 24
+          fitWidth: true
           horizontalAlignment: Text.AlignHCenter
           text: "KBD"
           color: Colors.labelText

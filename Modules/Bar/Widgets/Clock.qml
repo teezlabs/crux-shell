@@ -74,6 +74,7 @@ Item {
 
       NText {
         width: 30
+        fitWidth: true
         horizontalAlignment: Text.AlignHCenter
         text: Qt.formatDateTime(root.now, "HH")
         color: Colors.surfaceText
@@ -81,6 +82,7 @@ Item {
       }
       NText {
         width: 30
+        fitWidth: true
         horizontalAlignment: Text.AlignHCenter
         text: Qt.formatDateTime(root.now, "mm")
         color: Colors.surfaceText
@@ -88,6 +90,7 @@ Item {
       }
       NText {
         width: 30
+        fitWidth: true
         horizontalAlignment: Text.AlignHCenter
         text: Qt.formatDateTime(root.now, "MM/dd")
         color: Colors.labelText
