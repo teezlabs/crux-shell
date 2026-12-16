@@ -2,12 +2,15 @@ name: Release
 
 # When a raised pkgver reaches main (only for a release the user asks for), tag v<pkgver> on that commit and publish a
 # GitHub release whose notes list the PRs since the previous one. The README's 0ver badge reads this release.
+# Then publish that release to the AUR as crux-shell. (aur-publish.yml handles crux-shell-git.)
 
 on:
   push:
     branches: [main]
     paths:
       - packaging/PKGBUILD
+      - packaging/stable-pkgbuild.sh
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -30,3 +33,66 @@ jobs:
           fi
           gh release create "v$version" --target "$GITHUB_SHA" --title "crux $version" --generate-notes
           echo "Released v$version."
+
+  aur:
+    needs: release
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    permissions:
+      contents: read
+    env:
+      GIT_SSH_COMMAND: >-
+        ssh -i /tmp/aur-ssh/key
+        -o IdentitiesOnly=yes
+        -o UserKnownHostsFile=/tmp/aur-ssh/known_hosts
+        -o StrictHostKeyChecking=yes
+    steps:
+      - name: Install tooling
+        run: pacman -Syu --noconfirm --needed git openssh
+
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Configure SSH for the AUR
+        env:
+          AUR_SSH_KEY: ${{ secrets.AUR_SSH_KEY }}
+        run: |
+          set -eu
+          install -dm700 /tmp/aur-ssh
+          printf '%s\n' "$AUR_SSH_KEY" > /tmp/aur-ssh/key
+          chmod 600 /tmp/aur-ssh/key
+          ssh-keyscan aur.archlinux.org > /tmp/aur-ssh/known_hosts 2>/dev/null
+          test -s /tmp/aur-ssh/known_hosts
+
+      # The recipe comes from the tag, so it always matches the files in that release.
+      - name: Write and build the PKGBUILD
+        run: |
+          set -eu
+          git config --global --add safe.directory '*'
+          version=$(sed -n 's/^pkgver=//p' packaging/PKGBUILD)
+          curl -fsSL --retry 5 --retry-all-errors -o /tmp/crux.tar.gz \
+            "https://github.com/$GITHUB_REPOSITORY/archive/refs/tags/v$version.tar.gz"
+          sha256=$(sha256sum /tmp/crux.tar.gz | cut -d' ' -f1)
+          git show "v$version:packaging/PKGBUILD" > /tmp/PKGBUILD.git
+          # Cloning a package the AUR doesn't have yet gives an empty repo; the first push creates it.
+          git clone ssh://aur@aur.archlinux.org/crux-shell.git /tmp/aur
+          packaging/stable-pkgbuild.sh "$version" "$sha256" < /tmp/PKGBUILD.git > /tmp/aur/PKGBUILD
+          # makepkg refuses to run as root, and the container runs as root.
+          useradd -m builder
+          chown -R builder /tmp/aur
+          su builder -c 'cd /tmp/aur && makepkg -d && makepkg --printsrcinfo > .SRCINFO'
+
+      - name: Commit and push
+        run: |
+          set -eu
+          cd /tmp/aur
+          git add PKGBUILD .SRCINFO
+          if git diff --cached --quiet; then
+            echo "The AUR already has this release."
+            exit 0
+          fi
+          git config user.name "Teez"
+          git config user.email "dmedoro13@gmail.com"
+          git commit -m "crux $(sed -n 's/^pkgver=//p' PKGBUILD)"
+          git push origin HEAD:master
