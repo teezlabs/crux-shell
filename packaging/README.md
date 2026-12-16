@@ -1,6 +1,6 @@
 # Packaging
 
-`PKGBUILD` builds `crux-shell-git`, installing crux to
+`PKGBUILD` builds `crux-shell-git` (the stable `crux-shell` is derived from it, see below), installing crux to
 `/etc/xdg/quickshell/crux` so `qs -c crux` works for any user on the
 system (Quickshell resolves named configs from `$XDG_CONFIG_DIRS`, which
 defaults to including `/etc/xdg`).

@@ -43,3 +43,16 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("qs -c crux")
 end)
 ```
+
+Don't autostart another polkit agent, such as `hyprpolkitagent`, next to crux. Only one can run, and if the other starts first, crux's password prompt never shows.
+
+## Updating
+
+```sh
+yay -Syu            # crux-shell
+yay -Syu --devel    # crux-shell-git
+```
+
+Then restart crux, or log out and back in. Its hot reload can fail while the package is being replaced, which leaves the old version running.
+
+To switch between the two packages, install the other one and let yay remove the first. Your settings in `~/.config/crux` stay.
