@@ -2,7 +2,7 @@
 
 Bug reports, fixes and ideas are welcome. crux is one person's daily driver, so a change can be turned down because it doesn't fit, even when the code is good. For anything bigger than a fix, open an issue first so you don't build something that won't be merged.
 
-**License:** crux has no license right now, so the usual open-source permissions don't apply. If that matters for what you want to do, ask in an issue before you start.
+**License:** crux is [MIT](LICENSE), and anything you contribute will be too.
 
 ## Reporting a bug
 
