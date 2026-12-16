@@ -70,9 +70,11 @@ Optional:
 From the AUR:
 
 ```sh
-yay -S crux-shell-git
+yay -S crux-shell
 qs -c crux
 ```
+
+`crux-shell` is the latest release. `crux-shell-git` builds the newest code from `main` instead.
 
 Or by hand:
 

@@ -43,6 +43,10 @@ installed crux was assembled by a stale recipe and died at startup with
 `module "qs.Widgets" is not installed` — while reporting a version string
 from the commit that contained the fix.
 
+## The stable package
+
+`crux-shell` builds the latest tagged release instead of `main`. It has no PKGBUILD of its own here: `stable-pkgbuild.sh` derives it from the tag's `PKGBUILD`, so the two can't drift. The `aur` job in `.github/workflows/release.yml` runs it after each release, fills in the tarball's checksum, test-builds the package and pushes it to `ssh://aur@aur.archlinux.org/crux-shell.git`. A fix to the recipe itself reaches `crux-shell` with the next release. To retry a failed publish, run the Release workflow by hand.
+
 ## Not included here
 
 The SDDM login theme (`/usr/share/sddm/themes/crux/`) is a separate,
