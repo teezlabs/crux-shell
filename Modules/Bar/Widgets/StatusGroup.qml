@@ -206,10 +206,14 @@ Item {
   WheelHandler {
     acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
     onWheel: function (event) {
+      // Touchpad scroll-end events carry a zero delta; not a step down.
+      if (event.angleDelta.y === 0)
+        return;
       if (!root.sink || !root.sink.audio)
         return;
       var step = Settings.data.audio.step;
-      var next = Math.max(0, Math.min(1, root.volume + (event.angleDelta.y > 0 ? step : -step)));
+      var maxVolume = Settings.data.audio.volumeOverdrive ? 1.5 : 1;
+      var next = Math.max(0, Math.min(maxVolume, root.volume + (event.angleDelta.y > 0 ? step : -step)));
       root.sink.audio.volume = next;
       if (root.sink.audio.muted && next > 0)
         root.sink.audio.muted = false;

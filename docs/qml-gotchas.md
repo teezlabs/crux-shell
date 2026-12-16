@@ -6,6 +6,7 @@ Each of these has already cost a debugging session on this box (Qt 6.11–6.12, 
 
 - **`MouseArea` under a passive `TapHandler` gets nothing through.** With a `MouseArea` anywhere below, the ancestor `TapHandler` sees zero events. Use pointer handlers throughout bar widgets
 - **An always-mapped layer surface captures input everywhere.** `enabled: false` on a `MouseArea` doesn't change the Wayland input region. Use `mask: anyOpen ? null : emptyMask` with `Region { id: emptyMask }`. Skipping it locks the whole desktop
+- **A touchpad ends a scroll with a zero-delta wheel event.** `angleDelta.y > 0 ? up : down` counts it as one extra step down each time the fingers lift. Return early on a zero delta
 - **`TextInput.cursorVisible: false` doesn't hide the cursor.** Use an empty `cursorDelegate`. Blinking elements can be in their off phase in any one screenshot
 
 ## Sizing and layout
