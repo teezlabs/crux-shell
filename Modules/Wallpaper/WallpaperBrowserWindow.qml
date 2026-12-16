@@ -669,7 +669,12 @@ NPanelWindow {
         // A vertical wheel steps through the strip one slice per notch.
         WheelHandler {
           acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
-          onWheel: event => root._moveSelection(event.angleDelta.y > 0 || event.angleDelta.x > 0 ? -1 : 1)
+          onWheel: event => {
+            // Touchpad scroll-end events carry a zero delta; not a step forward.
+            if (event.angleDelta.y === 0 && event.angleDelta.x === 0)
+              return;
+            root._moveSelection(event.angleDelta.y > 0 || event.angleDelta.x > 0 ? -1 : 1);
+          }
         }
 
         NText {

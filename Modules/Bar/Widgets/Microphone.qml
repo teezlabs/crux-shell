@@ -103,6 +103,9 @@ Item {
   WheelHandler {
     acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
     onWheel: function (event) {
+      // Touchpad scroll-end events carry a zero delta; not a step down.
+      if (event.angleDelta.y === 0)
+        return;
       var step = Settings.data.audio.step;
       root._setVolume(root.volume + (event.angleDelta.y > 0 ? step : -step));
     }
