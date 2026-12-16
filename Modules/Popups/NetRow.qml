@@ -173,13 +173,14 @@ ColumnLayout {
     spacing: Tokens.spaceXs
 
     Repeater {
-      model: root.actions
+      // A count, so re-evaluating `actions` doesn't rebuild a button mid-press.
+      model: root.actions.length
 
       delegate: Item {
         id: act
-        required property var modelData
         required property int index
-        readonly property bool danger: act.modelData.tone === "error"
+        readonly property var action: root.actions[act.index] || ({})
+        readonly property bool danger: act.action.tone === "error"
         implicitWidth: actRow.implicitWidth + Tokens.spaceLg * 2
         implicitHeight: 26
 
@@ -197,13 +198,13 @@ ColumnLayout {
           anchors.centerIn: parent
           spacing: Tokens.spaceXs
           NSymbol {
-            visible: !!act.modelData.symbol
-            name: act.modelData.symbol || ""
+            visible: !!act.action.symbol
+            name: act.action.symbol || ""
             size: 14
             color: act.danger ? Colors.error : Colors.surfaceText
           }
           NText {
-            text: act.modelData.label.toUpperCase()
+            text: (act.action.label || "").toUpperCase()
             tracking: true
             size: NText.Size.LabelXs
             font.weight: Font.DemiBold

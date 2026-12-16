@@ -604,7 +604,11 @@ ColumnLayout {
         }
 
         Repeater {
-          model: Networking.wifiEnabled ? root.connectedRows : []
+          // Keyed by SSID so the refresh timer updates rows in place and an open ⋮ menu survives it.
+          model: ScriptModel {
+            values: Networking.wifiEnabled ? root.connectedRows : []
+            objectProp: "ssid"
+          }
 
           delegate: NetRow {
             required property var modelData
@@ -643,7 +647,10 @@ ColumnLayout {
         label: "NETWORKS"
 
         Repeater {
-          model: root.otherRows
+          model: ScriptModel {
+            values: root.otherRows
+            objectProp: "ssid"
+          }
 
           delegate: NetRow {
             required property var modelData
