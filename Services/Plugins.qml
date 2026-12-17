@@ -29,8 +29,9 @@ Singleton {
     return entries[id] !== undefined && !entries[id].error;
   }
 
+  // A bare path resolves to qs:/, where a plugin can't see the other .qml files in its folder.
   function widgetPath(id) {
-    return entries[id] ? entries[id].dir + "/Widget.qml" : "";
+    return entries[id] ? "file://" + entries[id].dir + "/Widget.qml" : "";
   }
 
   function rescan() {
