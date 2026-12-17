@@ -15,6 +15,16 @@ NScrollView {
   property string commitDate: "…"
   property string qsVersion: "…"
 
+  // Written by packaging/PKGBUILD: an installed crux has no .git to ask.
+  readonly property string packageVersion: versionFile.text().trim()
+
+  FileView {
+    id: versionFile
+    path: Quickshell.shellDir + "/version"
+    blockLoading: true
+    printErrors: false
+  }
+
   Process {
     id: hashProc
     command: ["git", "-C", Quickshell.shellDir, "rev-parse", "--short", "HEAD"]
@@ -43,9 +53,11 @@ NScrollView {
   }
 
   Component.onCompleted: {
+    versionProc.running = true;
+    if (packageVersion !== "")
+      return;
     hashProc.running = true;
     dateProc.running = true;
-    versionProc.running = true;
   }
 
   ColumnLayout {
@@ -65,13 +77,13 @@ NScrollView {
 
       NText {
         Layout.alignment: Qt.AlignTop
-        text: "Commit"
+        text: root.packageVersion !== "" ? "Version" : "Commit"
         color: Colors.labelText
         size: NText.Size.BodySm
       }
       NText {
         Layout.fillWidth: true
-        text: root.commitHash + " (" + root.commitDate + ")"
+        text: root.packageVersion || root.commitHash + " (" + root.commitDate + ")"
         color: Colors.surfaceText
         size: NText.Size.BodySm
         wrapMode: Text.WrapAnywhere

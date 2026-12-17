@@ -16,8 +16,8 @@ NScrollView {
   signal navigate(string tab, string subTab)
 
   readonly property string repoUrl: "https://github.com/teezlabs/crux-shell"
-  property string commit: "…"
-  property string version: ""
+  property string commit: packageVersion === "" ? "…" : ""
+  property string version: packageVersion
 
   readonly property string themeSource: {
     const preset = Settings.data.theme.colorScheme;
@@ -25,6 +25,16 @@ NScrollView {
     if (preset !== "")
       return preset + " preset, " + mode;
     return "From your wallpaper (" + Settings.data.wallpaper.matugenScheme.replace("scheme-", "") + "), " + mode;
+  }
+
+  // Written by packaging/PKGBUILD: an installed crux has no .git to ask.
+  readonly property string packageVersion: versionFile.text().trim()
+
+  FileView {
+    id: versionFile
+    path: Quickshell.shellDir + "/version"
+    blockLoading: true
+    printErrors: false
   }
 
   Process {
@@ -46,6 +56,8 @@ NScrollView {
   }
 
   Component.onCompleted: {
+    if (packageVersion !== "")
+      return;
     commitProc.running = true;
     versionProc.running = true;
   }
@@ -75,7 +87,7 @@ NScrollView {
         }
         NText {
           tracking: true
-          text: "SHARP BY DESIGN · " + (root.version !== "" ? root.version.toUpperCase() + " · " : "") + root.commit.toUpperCase()
+          text: ["SHARP BY DESIGN", root.version, root.commit].filter(s => s !== "").join(" · ").toUpperCase()
           size: NText.Size.LabelXs
           color: Colors.labelText
         }
