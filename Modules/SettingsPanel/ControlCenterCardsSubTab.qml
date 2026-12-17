@@ -2,9 +2,10 @@ import QtQuick
 import QtQuick.Layouts
 import qs.Commons
 import qs.Modules.SettingsPanel.Controls
+import qs.Services
 import qs.Widgets
 
-// The Control Center's weather and homelab cards.
+// The Control Center's weather, homelab and plugin cards.
 NScrollView {
   id: root
   contentHeight: col.implicitHeight
@@ -72,6 +73,31 @@ NScrollView {
         text: Settings.data.homelab.dashboardUrl
         placeholderText: "https://dashboard.lan"
         onEditingFinished: Settings.data.homelab.dashboardUrl = text.trim()
+      }
+    }
+  }
+
+  SettingsSection {
+    visible: Plugins.idsFor("controlCenter").length > 0
+    title: "Plugins"
+    description: "Cards from your plugins, shown above the notifications in the order you turn them on."
+
+    ColumnLayout {
+      Layout.fillWidth: true
+      spacing: 14
+
+      Repeater {
+        model: Plugins.idsFor("controlCenter")
+
+        delegate: SettingRow {
+          required property string modelData
+          label: Plugins.labelFor(modelData)
+          NToggle {
+            readonly property int at: Settings.data.controlCenter.plugins.indexOf(modelData)
+            checked: at !== -1
+            onToggled: checked => checked ? Settings.addCcItem("plugins", modelData) : Settings.removeCcItem("plugins", at)
+          }
+        }
       }
     }
   }

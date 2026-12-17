@@ -841,6 +841,33 @@ Item {
       }
     }
 
+    // ======== Plugin cards (ControlCenter.qml), usually a CcCard ========
+    Repeater {
+      model: Settings.data.controlCenter.plugins.filter(id => Plugins.has(id, "controlCenter"))
+
+      delegate: Loader {
+        id: pluginLoader
+        required property string modelData
+        Layout.fillWidth: true
+        visible: status === Loader.Ready && item.implicitHeight > 0
+        source: Plugins.path(modelData, "controlCenter")
+        onLoaded: {
+          if (item.screen !== undefined)
+            item.screen = Qt.binding(() => root.targetScreen);
+          if (item.active !== undefined)
+            item.active = Qt.binding(() => root.active && root.page === "");
+        }
+
+        Connections {
+          target: pluginLoader.item
+          ignoreUnknownSignals: true
+          function onRequestClose() {
+            root.requestClose();
+          }
+        }
+      }
+    }
+
     // ======== Recent notifications ========
     CcCard {
       spacing: Tokens.spaceSm

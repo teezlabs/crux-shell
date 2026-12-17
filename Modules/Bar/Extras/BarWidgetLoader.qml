@@ -27,7 +27,7 @@ Item {
 
   readonly property string _widgetsDir: Quickshell.shellDir + "/Modules/Bar/Widgets/"
   readonly property bool _isBuiltin: BarWidgetRegistry.hasWidget(root.widgetId)
-  readonly property bool _isPlugin: !_isBuiltin && Plugins.hasWidget(root.widgetId)
+  readonly property bool _isPlugin: !_isBuiltin && Plugins.has(root.widgetId, "bar")
 
   // No anchors.fill on the Loader: an explicit size forces the item to 0x0 before it loads and kills its hit area.
   implicitWidth: loader.item ? loader.item.implicitWidth : 0
@@ -38,7 +38,7 @@ Item {
   Loader {
     id: loader
     active: root._isBuiltin || root._isPlugin
-    source: root._isBuiltin ? root._widgetsDir + root.widgetId + ".qml" : (root._isPlugin ? Plugins.widgetPath(root.widgetId) : "")
+    source: root._isBuiltin ? root._widgetsDir + root.widgetId + ".qml" : (root._isPlugin ? Plugins.path(root.widgetId, "bar") : "")
 
     onLoaded: {
       item.screen = root.widgetScreen;

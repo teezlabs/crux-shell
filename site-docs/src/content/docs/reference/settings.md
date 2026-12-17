@@ -73,11 +73,22 @@ Example: `notify-send "new wallpaper" "$1 on $2"`
 
 ## Plugins
 
-A plugin is a bar widget you write yourself. Make a directory `~/.config/crux/plugins/<name>/` with:
+A plugin adds your own widgets to crux. Make a directory `~/.config/crux/plugins/<name>/` with:
 
 - `manifest.json`: at least `{"id": "my-widget", "label": "My widget"}`
-- `Widget.qml`: the widget, loaded like a built-in one. It can use other `.qml` files in the same folder
+- at least one of the files below. They can use other `.qml` files in the same folder
 
-It then shows up in Plugins → Installed and in the bar's widget picker.
+| File | Where it goes | Turn it on in |
+| --- | --- | --- |
+| `Widget.qml` | The bar, loaded like a built-in widget | Bar → Widgets |
+| `ControlCenter.qml` | A card in the Control Center, above the notifications | Control Center → Cards |
+| `Desktop.qml` | A card on the desktop that moves and resizes like the built-in ones | Desktop Widgets → General |
+
+It then shows up in Plugins → Installed. Press Rescan there after adding a file.
+
+Crux fills in these properties if the file's root item declares them:
+
+- `ControlCenter.qml`: `property var screen`, and `property bool active`, true while the card is on screen. Only poll while it's true. A `signal requestClose` closes the Control Center. Use a `CcCard` (from `qs.Modules.ControlCenter`) as the root to match the other cards, and set its `implicitHeight` to 0 to hide it
+- `Desktop.qml`: `property var screen`, and `property bool covered`, true while windows hide the desktop. Crux draws the card around it, so the root only needs an `implicitWidth` and `implicitHeight`
 
 Plugins → Sources takes git repos to browse in Plugins → Available. A source needs a `registry.json` at its root, `{"plugins": [{"id": "...", "label": "...", "description": "..."}]}`, with each plugin in a subdirectory named after its id.

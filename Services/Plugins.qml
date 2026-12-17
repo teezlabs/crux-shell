@@ -13,9 +13,16 @@ Singleton {
   readonly property string pluginsDir: (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/crux/plugins"
   readonly property string _tmpBase: (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/crux-plugin-fetch"
 
-  // {id: {label, dir, error}}
+  // The file that fills each slot; a plugin has one or more.
+  readonly property var slotFiles: ({
+      "bar": "Widget.qml",
+      "controlCenter": "ControlCenter.qml",
+      "desktop": "Desktop.qml"
+    })
+
+  // {id: {label, dir, slots, error}}
   property var entries: ({})
-  readonly property var ids: Object.keys(entries).filter(id => !entries[id].error)
+  readonly property var ids: idsFor("bar")
   property string lastScanError: ""
 
   // Marketplace state
@@ -25,13 +32,25 @@ Singleton {
   property var installing: ({}) // {pluginId: true}
   property string lastInstallError: ""
 
-  function hasWidget(id) {
+  function isInstalled(id) {
     return entries[id] !== undefined && !entries[id].error;
   }
 
+  function has(id, slot) {
+    return isInstalled(id) && entries[id].slots.indexOf(slot) !== -1;
+  }
+
+  function idsFor(slot) {
+    return Object.keys(entries).filter(id => has(id, slot));
+  }
+
+  function labelFor(id) {
+    return entries[id] ? entries[id].label : id;
+  }
+
   // A bare path resolves to qs:/, where a plugin can't see the other .qml files in its folder.
-  function widgetPath(id) {
-    return entries[id] ? "file://" + entries[id].dir + "/Widget.qml" : "";
+  function path(id, slot) {
+    return has(id, slot) ? "file://" + entries[id].dir + "/" + slotFiles[slot] : "";
   }
 
   function rescan() {
@@ -47,10 +66,10 @@ Singleton {
 
   Component.onCompleted: rescan()
 
-  // Emits {id, label, dir} or {dir, error} per plugin directory, one JSON object per line.
+  // Emits {id, label, dir, slots} or {dir, error} per plugin directory, one JSON object per line.
   Process {
     id: scanProc
-    command: ["python3", "-c", "\nimport json, os, sys\nroot = sys.argv[1]\nif not os.path.isdir(root):\n    sys.exit(0)\nfor name in sorted(os.listdir(root)):\n    d = os.path.join(root, name)\n    if not os.path.isdir(d):\n        continue\n    manifest = os.path.join(d, 'manifest.json')\n    widget = os.path.join(d, 'Widget.qml')\n    if not os.path.isfile(manifest):\n        continue\n    try:\n        with open(manifest) as f:\n            m = json.load(f)\n        wid = m['id']\n        label = m.get('label', wid)\n        if not os.path.isfile(widget):\n            print(json.dumps({'id': wid, 'error': 'no Widget.qml', 'dir': d}))\n            continue\n        print(json.dumps({'id': wid, 'label': label, 'dir': d}))\n    except Exception as e:\n        print(json.dumps({'id': name, 'error': str(e), 'dir': d}))\n", root.pluginsDir]
+    command: ["python3", "-c", "\nimport json, os, sys\nroot = sys.argv[1]\nfiles = json.loads(sys.argv[2])\nif not os.path.isdir(root):\n    sys.exit(0)\nfor name in sorted(os.listdir(root)):\n    d = os.path.join(root, name)\n    if not os.path.isdir(d):\n        continue\n    manifest = os.path.join(d, 'manifest.json')\n    if not os.path.isfile(manifest):\n        continue\n    try:\n        with open(manifest) as f:\n            m = json.load(f)\n        wid = m['id']\n        label = m.get('label', wid)\n        slots = [s for s, f in files.items() if os.path.isfile(os.path.join(d, f))]\n        if not slots:\n            print(json.dumps({'id': wid, 'error': 'needs one of ' + ', '.join(files.values()), 'dir': d}))\n            continue\n        print(json.dumps({'id': wid, 'label': label, 'dir': d, 'slots': slots}))\n    except Exception as e:\n        print(json.dumps({'id': name, 'error': str(e), 'dir': d}))\n", root.pluginsDir, JSON.stringify(root.slotFiles)]
     stdout: StdioCollector {
       id: scanCollector
       waitForEnd: true
@@ -116,7 +135,7 @@ Singleton {
               "url": source.url,
               "name": source.name || source.url
             };
-            p.installed = root.hasWidget(root._safeId(p.id));
+            p.installed = root.isInstalled(root._safeId(p.id));
             root.availablePlugins.push(p);
           }
           root.availablePluginsChanged();

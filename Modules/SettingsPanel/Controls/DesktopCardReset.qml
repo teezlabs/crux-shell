@@ -6,6 +6,7 @@ import qs.Widgets
 Item {
   id: reset
   required property string key
+  property bool isPlugin: false
   width: resetLabel.implicitWidth + 24
   height: 28
 
@@ -31,9 +32,9 @@ Item {
   }
   TapHandler {
     onTapped: {
-      Settings.data.desktopWidgets[reset.key + "X"] = -1;
-      Settings.data.desktopWidgets[reset.key + "Y"] = -1;
-      Settings.data.desktopWidgets[reset.key + "Scale"] = 1;
+      DesktopEdit.write(reset.key, reset.isPlugin, "X", -1);
+      DesktopEdit.write(reset.key, reset.isPlugin, "Y", -1);
+      DesktopEdit.write(reset.key, reset.isPlugin, "Scale", 1);
     }
   }
 }
