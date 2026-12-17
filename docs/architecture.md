@@ -53,7 +53,7 @@ A `Commons` singleton importing `Modules` or `Widgets` is a bug.
 - **Owns hardware, a process or DBus:** `Services/`
 - **Reused by two or more modules:** `Widgets/`
 - **A design value (color, size, duration):** `Commons/Tokens.qml` or `Commons/Colors.qml`
-- **User plugins:** `~/.config/crux/plugins/<name>/` with `manifest.json` + `Widget.qml`, loaded by `Services/Plugins.qml`
+- **User plugins:** `~/.config/crux/plugins/<name>/` with `manifest.json` and one file per slot (`Widget.qml`, `ControlCenter.qml`, `Desktop.qml`), found by `Services/Plugins.qml`
 
 ## Still open
 

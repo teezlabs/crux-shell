@@ -3,13 +3,14 @@ import Quickshell
 import qs.Commons
 import qs.Widgets
 
-// A desktop widget's frame: placement and background from Settings.data.desktopWidgets[<key>X/Y/Scale/Card], and in edit mode an
+// A desktop widget's frame: placement and background from settings (DesktopEdit.read), and in edit mode an
 // outline, a move drag and a corner resize handle, both snapping to the grid.
 Item {
   id: root
 
-  // Settings prefix: "weather" reads weatherX, weatherY, weatherScale.
+  // Settings prefix: "weather" reads weatherX, weatherY, weatherScale. For a plugin's card, the plugin id.
   required property string key
+  property bool isPlugin: false
   property string label: ""
   // The full-screen item the card is clamped to.
   required property Item area
@@ -27,15 +28,14 @@ Item {
 
   default property alias content: body.data
 
-  readonly property var store: Settings.data.desktopWidgets
-  readonly property real savedX: root.store[root.key + "X"]
-  readonly property real savedY: root.store[root.key + "Y"]
-  readonly property real savedScale: root.store[root.key + "Scale"] > 0 ? root.store[root.key + "Scale"] : 1
+  readonly property real savedX: DesktopEdit.read(root.key, root.isPlugin, "X", -1)
+  readonly property real savedY: DesktopEdit.read(root.key, root.isPlugin, "Y", -1)
+  readonly property real savedScale: Math.max(0, DesktopEdit.read(root.key, root.isPlugin, "Scale", 1)) || 1
   readonly property real cardScale: resize.active ? resize.liveScale : root.savedScale
   readonly property bool snapping: Settings.data.desktopWidgets.gridSnap
-  readonly property bool background: root.store[root.key + "Card"] !== false
+  readonly property bool background: DesktopEdit.read(root.key, root.isPlugin, "Card", true)
   // The output this card belongs to; the card exists once, on that screen only.
-  readonly property string screenName: root.store[root.key + "Screen"] || (Quickshell.screens.length > 0 ? Quickshell.screens[0].name : "")
+  readonly property string screenName: DesktopEdit.read(root.key, root.isPlugin, "Screen", "") || (Quickshell.screens.length > 0 ? Quickshell.screens[0].name : "")
   property var screen: null
   readonly property bool onThisScreen: !!root.screen && root.screen.name === root.screenName
 
@@ -136,8 +136,10 @@ Item {
           last = Qt.point(0, 0);
           return;
         }
-        root.store[root.key + "X"] = root.clampX(root.snap(startX + last.x));
-        root.store[root.key + "Y"] = root.clampY(root.snap(startY + last.y));
+        const newX = root.clampX(root.snap(startX + last.x));
+        const newY = root.clampY(root.snap(startY + last.y));
+        DesktopEdit.write(root.key, root.isPlugin, "X", newX);
+        DesktopEdit.write(root.key, root.isPlugin, "Y", newY);
       }
     }
 
@@ -179,7 +181,7 @@ Item {
             const cells = Math.max(1, Math.round(frame.width * s / root.gridSize));
             s = Math.max(0.5, Math.min(4, cells * root.gridSize / frame.width));
           }
-          root.store[root.key + "Scale"] = Math.round(s * 1000) / 1000;
+          DesktopEdit.write(root.key, root.isPlugin, "Scale", Math.round(s * 1000) / 1000);
         }
       }
     }

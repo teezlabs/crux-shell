@@ -35,4 +35,7 @@ JsonObject {
   property real weatherScale: 1
   property real mediaScale: 1
   property real clockScale: 1
+
+  // Plugin cards by id, with the same fields as above: {"my-plugin": {"enabled": true, "screen": "", "card": true, "x": -1, "y": -1, "scale": 1}}
+  property var plugins: ({})
 }

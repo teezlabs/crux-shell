@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import qs.Commons
 import qs.Modules.SettingsPanel.Controls
+import qs.Services
 import qs.Widgets
 
 // Master switch, layout editing and grid snapping for the desktop cards.
@@ -46,6 +47,47 @@ NScrollView {
         NToggle {
           checked: Settings.data.desktopWidgets.gridSnap
           onToggled: checked => Settings.data.desktopWidgets.gridSnap = checked
+        }
+      }
+    }
+
+    Repeater {
+      model: Plugins.idsFor("desktop")
+
+      delegate: SettingsSection {
+        id: pluginSection
+        required property string modelData
+        title: Plugins.labelFor(modelData)
+        description: "A desktop card from the " + modelData + " plugin."
+
+        SettingRow {
+          label: "Show"
+          NToggle {
+            checked: DesktopEdit.read(pluginSection.modelData, true, "Enabled", false)
+            onToggled: checked => DesktopEdit.write(pluginSection.modelData, true, "Enabled", checked)
+          }
+        }
+        SettingRow {
+          label: "Card background"
+          description: "Off draws it straight on the wallpaper"
+          NToggle {
+            checked: DesktopEdit.read(pluginSection.modelData, true, "Card", true)
+            onToggled: checked => DesktopEdit.write(pluginSection.modelData, true, "Card", checked)
+          }
+        }
+        SettingRow {
+          label: "Monitor"
+          DesktopCardScreenPicker {
+            key: pluginSection.modelData
+            isPlugin: true
+          }
+        }
+        SettingRow {
+          label: "Position"
+          DesktopCardReset {
+            key: pluginSection.modelData
+            isPlugin: true
+          }
         }
       }
     }

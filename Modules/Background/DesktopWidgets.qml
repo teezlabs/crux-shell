@@ -35,7 +35,7 @@ Variants {
     // Only the cards take clicks; in edit mode the whole screen does, for the grid and toolbar.
     mask: Region {
       item: DesktopEdit.active ? fullArea : null
-      regions: DesktopEdit.active ? [] : [weatherRegion, mediaRegion, clockRegion]
+      regions: DesktopEdit.active ? [] : [weatherRegion, mediaRegion, clockRegion].concat(window.pluginCards.map(c => c.clickRegion))
     }
 
     Item {
@@ -439,6 +439,49 @@ Variants {
           tracking: true
           size: NText.Size.BodyLg
           color: Colors.labelText
+        }
+      }
+    }
+
+    // --- Plugin cards (Desktop.qml), screen centre by default. The card follows the plugin's implicit size ---
+    // Joined into a string so that saving a position, which changes the same settings entry, doesn't rebuild every card.
+    readonly property string pluginIds: Plugins.idsFor("desktop").filter(id => DesktopEdit.read(id, true, "Enabled", false)).join("\n")
+    property var pluginCards: []
+    Repeater {
+      model: window.pluginIds === "" ? [] : window.pluginIds.split("\n")
+      onItemAdded: (index, item) => window.pluginCards = window.pluginCards.concat([item])
+      onItemRemoved: (index, item) => window.pluginCards = window.pluginCards.filter(c => c !== item)
+
+      delegate: DesktopCard {
+        id: pluginCard
+        required property string modelData
+        readonly property Region clickRegion: Region {
+          item: pluginCard.visible ? pluginCard : null
+        }
+        key: modelData
+        isPlugin: true
+        label: Plugins.labelFor(modelData).toUpperCase()
+        area: fullArea
+        gridSize: window.gridSize
+        screen: window.screen
+        visible: onThisScreen && pluginLoader.status === Loader.Ready
+        contentWidth: pluginLoader.implicitWidth
+        contentHeight: pluginLoader.implicitHeight
+        defaultX: (window.width - width) / 2
+        defaultY: (window.height - height) / 2
+
+        Loader {
+          id: pluginLoader
+          active: pluginCard.onThisScreen
+          source: Plugins.path(pluginCard.modelData, "desktop")
+          // Keeps the plugin's own buttons from reacting while the card is being dragged.
+          enabled: !DesktopEdit.active
+          onLoaded: {
+            if (item.screen !== undefined)
+              item.screen = Qt.binding(() => window.screen);
+            if (item.covered !== undefined)
+              item.covered = Qt.binding(() => window.covered);
+          }
         }
       }
     }

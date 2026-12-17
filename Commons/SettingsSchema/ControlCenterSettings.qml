@@ -9,4 +9,6 @@ JsonObject {
     property list<string> shortcuts: ["Screenshot", "Record", "ColorPicker", "Clipboard", "Wallpaper", "Lock"]
     // Toggle tiles under the shortcut buttons, in reading order. Ids from Modules/ControlCenter/CcToggleRegistry.qml.
     property list<string> toggles: ["Wifi", "Bluetooth", "Microphone", "NightLight"]
+    // Plugin cards above the notifications, in order. Ids of plugins with a ControlCenter.qml.
+    property list<string> plugins: []
 }
