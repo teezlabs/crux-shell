@@ -37,6 +37,23 @@ Singleton {
     settingsFileView.writeAdapter();
   }
 
+  function finishLoading() {
+    // One-time: module opacity used to follow theme.barOpacity unless overridden; it lives in bar.backgroundOpacity now.
+    if (!adapter.bar.useSeparateOpacity) {
+      adapter.bar.backgroundOpacity = adapter.theme.barOpacity;
+      adapter.bar.useSeparateOpacity = true;
+    }
+    // One-time: text-on-fill colors used to live in the legacy mOnPrimary/mOnError roles.
+    if (adapter.theme.primaryText === "")
+      adapter.theme.primaryText = adapter.theme.mOnPrimary || adapter.theme.surface;
+    if (adapter.theme.errorText === "")
+      adapter.theme.errorText = adapter.theme.mOnError || adapter.theme.surface;
+    if (!root.isLoaded) {
+      root.isLoaded = true;
+      root.settingsLoaded();
+    }
+  }
+
   FileView {
     id: settingsFileView
     path: root.directoriesCreated ? root.settingsFile : undefined
@@ -46,25 +63,11 @@ Singleton {
 
     onPathChanged: if (path !== undefined) reload()
 
-    onLoaded: {
-      // One-time: module opacity used to follow theme.barOpacity unless overridden; it lives in bar.backgroundOpacity now.
-      if (!adapter.bar.useSeparateOpacity) {
-        adapter.bar.backgroundOpacity = adapter.theme.barOpacity;
-        adapter.bar.useSeparateOpacity = true;
-      }
-      // One-time: text-on-fill colors used to live in the legacy mOnPrimary/mOnError roles.
-      if (adapter.theme.primaryText === "")
-        adapter.theme.primaryText = adapter.theme.mOnPrimary || adapter.theme.surface;
-      if (adapter.theme.errorText === "")
-        adapter.theme.errorText = adapter.theme.mOnError || adapter.theme.surface;
-      if (!root.isLoaded) {
-        root.isLoaded = true;
-        root.settingsLoaded();
-      }
-    }
+    onLoaded: root.finishLoading()
     onLoadFailed: function (error) {
       if (error.toString().includes("No such file") || error === 2) {
-        // Fresh install: write current (default) adapter values as the file.
+        // Fresh install: the defaults are the settings. Write them as the file; that never triggers onLoaded.
+        root.finishLoading();
         writeAdapter();
       }
     }
