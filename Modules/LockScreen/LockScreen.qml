@@ -327,7 +327,7 @@ Loader {
             }
           }
 
-          // Suspend, reboot and shutdown, arm-then-confirm like the power menu.
+          // Suspend, reboot and shutdown, arm-then-confirm like the power menu and under the same names. Custom actions stay off: anyone can reach this screen.
           property string armedPowerAction: ""
           Timer {
             id: powerArmTimer
@@ -347,19 +347,19 @@ Loader {
               model: [
                 {
                   "id": "suspend",
-                  "label": "SUSPEND",
+                  "label": Settings.data.sessionMenu.actionNames.Suspend || "Suspend",
                   "confirm": false,
                   "run": ["sh", "-c", "systemctl suspend || loginctl suspend"]
                 },
                 {
                   "id": "reboot",
-                  "label": "RESTART",
+                  "label": Settings.data.sessionMenu.actionNames.Reboot || "Restart",
                   "confirm": true,
                   "run": ["sh", "-c", "systemctl reboot || loginctl reboot"]
                 },
                 {
                   "id": "power",
-                  "label": "SHUT DOWN",
+                  "label": Settings.data.sessionMenu.actionNames.Shutdown || "Shut down",
                   "confirm": true,
                   "run": ["sh", "-c", "systemctl poweroff || loginctl poweroff"]
                 }
@@ -459,7 +459,7 @@ Loader {
                 NText {
                   tracking: true
                   anchors.horizontalCenter: parent.horizontalCenter
-                  text: powerBtn.armed ? "CONFIRM?" : powerBtn.modelData.label
+                  text: powerBtn.armed ? "CONFIRM?" : powerBtn.modelData.label.toUpperCase()
                   color: Colors.labelText
                   font.pixelSize: Tokens.labelXsSize - 2
                   font.letterSpacing: Tokens.labelXsSize * Tokens.labelXsTracking

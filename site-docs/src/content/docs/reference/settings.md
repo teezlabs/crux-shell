@@ -67,9 +67,19 @@ Hooks → Hooks runs your own shell commands (through `sh -lc`) when something h
 | Color generation | matugen regenerates colors | `$1` `dark` or `light` |
 | Dark mode | Light/dark switches | `$1` `true` or `false` |
 | Lock / unlock | The screen locks or unlocks | `$1` `lock` or `unlock` |
-| Session | Before a session menu action | the action name is added as an argument |
+| Session | Before a session menu action | the action name is added as an argument. A custom action's name is lowercased, with `-` for anything but letters and digits |
 
 Example: `notify-send "new wallpaper" "$1 on $2"`
+
+## Session menu
+
+Session Menu renames the built-in actions (the lock screen's buttons follow) and adds your own. A custom action has a name, an optional one-character key and a shell command, run with `sh -c`. It's shown before Reboot, and never on the lock screen. For example, to boot into Windows once on a UEFI dual boot, with `0000` being the Windows entry in `efibootmgr`:
+
+```
+sudo -n efibootmgr --bootnext 0000 && systemctl reboot
+```
+
+`sudo -n` needs a sudoers rule that allows that exact command.
 
 ## Plugins
 

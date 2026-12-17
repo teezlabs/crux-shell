@@ -8,7 +8,7 @@ import qs.Commons
 import qs.Services
 import qs.Widgets
 
-// Power menu: L/S/E/R/P select, arrows move, Enter confirms; actions in confirmActions need a second press.
+// Power menu: L/S/E/R/P select, arrows move, Enter confirms; actions set to confirm need a second press.
 NPanelWindow {
   id: root
 
@@ -17,10 +17,10 @@ NPanelWindow {
   // No scrim: the tiles float over the blurred desktop.
   color: "transparent"
 
-  readonly property var actions: [
+  readonly property var builtinActions: [
     {
       "label": "Lock",
-      "display": "LOCK",
+      "display": "Lock",
       "key": "L",
       "tint": "primary",
       // loginctl lock-session needs a listening client, so call crux's lock screen directly.
@@ -28,63 +28,96 @@ NPanelWindow {
     },
     {
       "label": "Suspend",
-      "display": "SUSPEND",
+      "display": "Suspend",
       "key": "S",
       "tint": "",
       "run": ["sh", "-c", "systemctl suspend || loginctl suspend"]
     },
     {
       "label": "Logout",
-      "display": "LOG OUT",
+      "display": "Log out",
       "key": "E",
       "tint": "",
       "run": ["sh", "-c", "hyprctl dispatch hl.dsp.exit()"]
     },
     {
       "label": "Reboot",
-      "display": "REBOOT",
+      "display": "Reboot",
       "key": "R",
       "tint": "tertiary",
       "run": ["sh", "-c", "systemctl reboot || loginctl reboot"]
     },
     {
       "label": "Shutdown",
-      "display": "SHUTDOWN",
+      "display": "Shutdown",
       "key": "P",
       "tint": "error",
       "run": ["sh", "-c", "systemctl poweroff || loginctl poweroff"]
     }
   ]
 
-  readonly property var visibleActions: actions.filter(a => Settings.data.sessionMenu.enabledActions.indexOf(a.label) !== -1)
+  // The shown built-ins, with the user's own actions ahead of Reboot and Shutdown. `id` tells tiles apart, `hook` is the session hook's argument.
+  readonly property var visibleActions: {
+    const menu = Settings.data.sessionMenu;
+    const builtins = root.builtinActions.filter(a => menu.enabledActions.indexOf(a.label) !== -1).map(a => Object.assign({}, a, {
+        "id": a.label,
+        "hook": a.label.toLowerCase(),
+        "display": menu.actionNames[a.label] || a.display,
+        "confirm": menu.confirmActions.indexOf(a.label) !== -1
+      }));
+    // Two shortcuts on one key cancel each other out, so a key that's taken is dropped.
+    const taken = builtins.map(a => a.key);
+    const custom = [];
+    for (let i = 0; i < menu.customActions.length; i++) {
+      const c = menu.customActions[i];
+      if (!c.label || !c.command)
+        continue;
+      let key = (c.key || "").toUpperCase();
+      if (taken.indexOf(key) !== -1)
+        key = "";
+      taken.push(key);
+      custom.push({
+        "id": "custom" + i,
+        // The hook's argument lands in a shell command line, so only plain characters get through.
+        "hook": c.label.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+        "display": c.label,
+        "key": key,
+        "tint": "",
+        "confirm": c.confirm === true,
+        "run": ["sh", "-c", c.command]
+      });
+    }
+    const split = builtins.findIndex(a => a.id === "Reboot" || a.id === "Shutdown");
+    const at = split === -1 ? builtins.length : split;
+    return builtins.slice(0, at).concat(custom, builtins.slice(at));
+  }
 
   property int selectedIndex: 0
-  property string armedLabel: ""
+  property string armedId: ""
 
   Timer {
     id: armTimer
     interval: Settings.data.sessionMenu.confirmWindowMs
-    onTriggered: root.armedLabel = ""
+    onTriggered: root.armedId = ""
   }
 
   function activate(action) {
     if (!action)
       return;
-    var needsConfirm = Settings.data.sessionMenu.confirmActions.indexOf(action.label) !== -1;
-    if (needsConfirm && root.armedLabel !== action.label) {
-      root.armedLabel = action.label;
+    if (action.confirm && root.armedId !== action.id) {
+      root.armedId = action.id;
       armTimer.restart();
       return;
     }
     root.visible = false;
-    Hooks.runSessionHook(action.label.toLowerCase(), () => Quickshell.execDetached(action.run));
+    Hooks.runSessionHook(action.hook, () => Quickshell.execDetached(action.run));
   }
 
   onVisibleChanged: {
     if (!visible) {
-      armedLabel = "";
+      armedId = "";
     } else {
-      selectedIndex = Math.max(0, visibleActions.findIndex(a => a.label === "Lock"));
+      selectedIndex = Math.max(0, visibleActions.findIndex(a => a.id === "Lock"));
     }
   }
 
@@ -104,14 +137,13 @@ NPanelWindow {
     onActivated: root.activate(root.visibleActions[root.selectedIndex])
   }
   Instantiator {
-    model: root.visibleActions
+    model: root.visibleActions.filter(a => a.key !== "")
     Shortcut {
       required property var modelData
-      required property int index
       sequence: modelData.key
       enabled: root.visible
       onActivated: {
-        root.selectedIndex = index;
+        root.selectedIndex = root.visibleActions.findIndex(a => a.id === modelData.id);
         root.activate(modelData);
       }
     }
@@ -151,7 +183,7 @@ NPanelWindow {
           required property var modelData
           required property int index
           readonly property bool selected: index === root.selectedIndex
-          readonly property bool armed: root.armedLabel === modelData.label
+          readonly property bool armed: root.armedId === modelData.id
           // Only REBOOT/SHUTDOWN carry a permanent tint; others (incl. LOCK) are neutral until selected.
           readonly property bool hasPermanentTint: modelData.tint === "error" || modelData.tint === "tertiary"
           readonly property color permanentTint: modelData.tint === "error" ? Colors.error : Colors.tertiary
@@ -193,7 +225,8 @@ NPanelWindow {
             NText {
               tracking: true
               anchors.horizontalCenter: parent.horizontalCenter
-              text: tile.armed ? "CONFIRM?" : tile.modelData.display
+              width: Math.min(implicitWidth, tile.width - Tokens.spaceLg)
+              text: tile.armed ? "CONFIRM?" : tile.modelData.display.toUpperCase()
               color: tile.armed ? Colors.error : (tile.modelData.tint === "error" ? Colors.error : (tile.selected ? Colors.primary : Colors.surfaceText))
               size: NText.Size.Label
               font.weight: Font.DemiBold
@@ -201,7 +234,8 @@ NPanelWindow {
 
             NText {
               anchors.horizontalCenter: parent.horizontalCenter
-              text: tile.modelData.key
+              // A blank keeps tiles without a key lined up with the rest.
+              text: tile.modelData.key || " "
               color: Colors.labelText
               size: NText.Size.LabelXs
             }
