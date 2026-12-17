@@ -76,7 +76,7 @@ Example: `notify-send "new wallpaper" "$1 on $2"`
 A plugin is a bar widget you write yourself. Make a directory `~/.config/crux/plugins/<name>/` with:
 
 - `manifest.json`: at least `{"id": "my-widget", "label": "My widget"}`
-- `Widget.qml`: the widget, loaded like a built-in one
+- `Widget.qml`: the widget, loaded like a built-in one. It can use other `.qml` files in the same folder
 
 It then shows up in Plugins → Installed and in the bar's widget picker.
 
