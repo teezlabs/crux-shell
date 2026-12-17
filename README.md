@@ -54,7 +54,7 @@
 
 - [Hyprland](https://hyprland.org) with a **Lua config** (`hyprland.lua`). crux dispatches in Lua syntax, so with a classic `hyprland.conf` the bar can't switch workspaces
 - [Quickshell](https://quickshell.org)
-- `matugen`, `brightnessctl`, `wlsunset`, `cliphist`, `wl-clipboard`, `playerctl`, `networkmanager`, `bluez`, `python`, `git`
+- `matugen`, `brightnessctl`, `wlsunset`, `cliphist`, `wl-clipboard`, `playerctl`, `networkmanager`, `bluez`, `python`, `git`, `rtkit`
 
 Optional:
 
