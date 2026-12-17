@@ -117,7 +117,7 @@ Item {
     { "label": "Volume OSD", "description": "Volume overlay — enabled, position, duration", "tab": "osd", "subTab": "", "keywords": "overlay popup" },
 
     // ---- Session Menu ----
-    { "label": "Session menu actions", "description": "Which power actions show and which need a confirm tap", "tab": "sessionMenu", "subTab": "", "keywords": "power lock suspend logout reboot shutdown confirm" },
+    { "label": "Session menu actions", "description": "Which power actions show, their names, your own actions, and which need a confirm tap", "tab": "sessionMenu", "subTab": "", "keywords": "power lock suspend logout reboot shutdown confirm custom command rename" },
 
     // ---- Plugins ----
     { "label": "Plugins", "description": "Discovered and enabled local plugins", "tab": "plugins", "subTab": "", "keywords": "extensions add" },
