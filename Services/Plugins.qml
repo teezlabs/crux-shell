@@ -5,22 +5,25 @@ import Quickshell
 import Quickshell.Io
 import qs.Commons
 
-// Local plugins (~/.config/crux/plugins/<name>/) plus a git-registry marketplace (docs/design-notes.md, "Plugin marketplace").
+// Plugins: the ones included with crux (plugins/, off until turned on), local ones (~/.config/crux/plugins/<name>/), and a git-registry marketplace (docs/design-notes.md, "Plugin marketplace").
 // Registry-supplied values only ever travel as argv entries, never inside a shell string.
 Singleton {
   id: root
 
   readonly property string pluginsDir: (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/crux/plugins"
+  readonly property string includedDir: Quickshell.shellDir + "/plugins"
   readonly property string _tmpBase: (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/crux-plugin-fetch"
 
   // The file that fills each slot; a plugin has one or more.
   readonly property var slotFiles: ({
       "bar": "Widget.qml",
       "controlCenter": "ControlCenter.qml",
-      "desktop": "Desktop.qml"
+      "desktop": "Desktop.qml",
+      "popup": "BarPopup.qml",
+      "settings": "SettingsPage.qml"
     })
 
-  // {id: {label, dir, slots, error}}
+  // {id: {label, description, symbol, dir, slots, included, error}}
   property var entries: ({})
   readonly property var ids: idsFor("bar")
   property string lastScanError: ""
@@ -37,7 +40,71 @@ Singleton {
   }
 
   function has(id, slot) {
-    return isInstalled(id) && entries[id].slots.indexOf(slot) !== -1;
+    return isInstalled(id) && entries[id].slots.indexOf(slot) !== -1 && (!entries[id].included || isEnabled(id));
+  }
+
+  // Only included plugins have a switch; installing a plugin is what turns the others on.
+  function isEnabled(id) {
+    return Settings.data.plugins.enabled.indexOf(id) !== -1;
+  }
+
+  function setEnabled(id, on) {
+    const rest = Array.from(Settings.data.plugins.enabled).filter(e => e !== id);
+    Settings.data.plugins.enabled = on ? rest.concat([id]) : rest;
+    // Its Control Center card follows the switch, or turning it on would look like it did nothing.
+    if (entries[id] && entries[id].slots.indexOf("controlCenter") !== -1) {
+      const at = Settings.data.controlCenter.plugins.indexOf(id);
+      if (on)
+        Settings.addCcItem("plugins", id);
+      else
+        Settings.removeCcItem("plugins", at);
+    }
+  }
+
+  // What a plugin saved. Bind to it; save() merges a patch and notifies.
+  function config(id) {
+    return Settings.data.plugins.config[id] || {};
+  }
+
+  function save(id, patch) {
+    const all = JSON.parse(JSON.stringify(Settings.data.plugins.config || {}));
+    all[id] = Object.assign(all[id] || {}, patch);
+    Settings.data.plugins.config = all;
+  }
+
+  // The Popups name and IPC target of a plugin's BarPopup.qml.
+  function popupName(id) {
+    return id.charAt(0).toLowerCase() + id.slice(1);
+  }
+
+  // One-time: Hue and Homelab were built in, so whoever used them keeps them, settings included.
+  function adoptIncluded() {
+    const p = Settings.data.plugins;
+    if (p.adopted)
+      return;
+    p.adopted = true;
+    const hue = Settings.data.hue;
+    const lab = Settings.data.homelab;
+    if (hue.username !== "" || JSON.stringify([p.config, Settings.data.bar.widgets.left, Settings.data.bar.widgets.center, Settings.data.bar.widgets.right, Settings.data.bar.screenOverrides]).indexOf('"id":"Hue"') !== -1) {
+      root.save("Hue", {
+                  "bridgeIp": hue.bridgeIp,
+                  "username": hue.username,
+                  "selectedGroupId": hue.selectedGroupId,
+                  "selectedGroupName": hue.selectedGroupName
+                });
+      p.enabled = Array.from(p.enabled).concat(["Hue"]);
+    }
+    if (lab.hosts.length > 0) {
+      root.save("Homelab", {
+                  "hosts": Array.from(lab.hosts),
+                  "dashboardUrl": lab.dashboardUrl
+                });
+      p.enabled = Array.from(p.enabled).concat(["Homelab"]);
+      const cc = Settings.data.controlCenter;
+      cc.cardOrder = Array.from(cc.cardOrder).map(id => id === "homelab" ? "plugin:Homelab" : id);
+      if (cc.hiddenCards.indexOf("homelab") === -1)
+        Settings.addCcItem("plugins", "Homelab");
+    }
   }
 
   function idsFor(slot) {
@@ -64,12 +131,23 @@ Singleton {
     return cleaned;
   }
 
-  Component.onCompleted: rescan()
+  Component.onCompleted: {
+    rescan();
+    if (Settings.isLoaded)
+      adoptIncluded();
+  }
 
-  // Emits {id, label, dir, slots} or {dir, error} per plugin directory, one JSON object per line.
+  Connections {
+    target: Settings
+    function onSettingsLoaded() {
+      root.adoptIncluded();
+    }
+  }
+
+  // One JSON object per plugin directory. Local ones come last, so they win over an included one with the same id.
   Process {
     id: scanProc
-    command: ["python3", "-c", "\nimport json, os, sys\nroot = sys.argv[1]\nfiles = json.loads(sys.argv[2])\nif not os.path.isdir(root):\n    sys.exit(0)\nfor name in sorted(os.listdir(root)):\n    d = os.path.join(root, name)\n    if not os.path.isdir(d):\n        continue\n    manifest = os.path.join(d, 'manifest.json')\n    if not os.path.isfile(manifest):\n        continue\n    try:\n        with open(manifest) as f:\n            m = json.load(f)\n        wid = m['id']\n        label = m.get('label', wid)\n        slots = [s for s, f in files.items() if os.path.isfile(os.path.join(d, f))]\n        if not slots:\n            print(json.dumps({'id': wid, 'error': 'needs one of ' + ', '.join(files.values()), 'dir': d}))\n            continue\n        print(json.dumps({'id': wid, 'label': label, 'dir': d, 'slots': slots}))\n    except Exception as e:\n        print(json.dumps({'id': name, 'error': str(e), 'dir': d}))\n", root.pluginsDir, JSON.stringify(root.slotFiles)]
+    command: ["python3", "-c", "\nimport json, os, sys\nfiles = json.loads(sys.argv[1])\nfor included, root in ((True, sys.argv[2]), (False, sys.argv[3])):\n    if not os.path.isdir(root):\n        continue\n    for name in sorted(os.listdir(root)):\n        d = os.path.join(root, name)\n        manifest = os.path.join(d, 'manifest.json')\n        if not os.path.isfile(manifest):\n            continue\n        out = {'id': name, 'dir': d, 'included': included}\n        try:\n            with open(manifest) as f:\n                m = json.load(f)\n            out['id'] = m['id']\n            out['label'] = m.get('label', m['id'])\n            out['description'] = m.get('description', '')\n            out['symbol'] = m.get('symbol', '')\n            out['slots'] = [s for s, f in files.items() if os.path.isfile(os.path.join(d, f))]\n            if not out['slots']:\n                out['error'] = 'needs one of ' + ', '.join(files.values())\n        except Exception as e:\n            out['error'] = str(e)\n        print(json.dumps(out))\n", JSON.stringify(root.slotFiles), root.includedDir, root.pluginsDir]
     stdout: StdioCollector {
       id: scanCollector
       waitForEnd: true

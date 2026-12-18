@@ -3,13 +3,13 @@ import QtQuick.Layouts
 import qs.Commons
 import qs.Modules.SettingsPanel.Controls
 import qs.Widgets
-import qs.Services
+import "."
 
 NScrollView {
   id: root
   contentHeight: col.implicitHeight
 
-  property string ipField: Settings.data.hue.bridgeIp
+  property string ipField: HueBridge.bridgeIp
 
   ColumnLayout {
     id: col
@@ -18,12 +18,12 @@ NScrollView {
 
   SettingsSection {
     title: "Bridge"
-    description: Hue.paired ? "Paired with bridge at " + Settings.data.hue.bridgeIp + "." : "Not paired yet."
+    description: HueBridge.paired ? "Paired with bridge at " + HueBridge.bridgeIp + "." : "Not paired yet."
 
     SettingRow {
       Layout.fillWidth: true
       label: "Bridge IP"
-      visible: !Hue.paired
+      visible: !HueBridge.paired
 
       FlatTextInput {
         id: ipInput
@@ -41,26 +41,26 @@ NScrollView {
         NText {
           id: discoverLabel
           anchors.centerIn: parent
-          text: Hue.discovering ? "…" : "Discover"
-          color: (Hue.discovering || Hue.pairing) ? Colors.disabledText : Colors.surfaceText
+          text: HueBridge.discovering ? "…" : "Discover"
+          color: (HueBridge.discovering || HueBridge.pairing) ? Colors.disabledText : Colors.surfaceText
           size: NText.Size.BodyLg
         }
 
         HoverHandler {
-          enabled: !Hue.discovering && !Hue.pairing
+          enabled: !HueBridge.discovering && !HueBridge.pairing
           cursorShape: Qt.PointingHandCursor
         }
         TapHandler {
-          enabled: !Hue.discovering && !Hue.pairing
-          onTapped: Hue.discoverBridge()
+          enabled: !HueBridge.discovering && !HueBridge.pairing
+          onTapped: HueBridge.discoverBridge()
         }
       }
     }
 
     NText {
       Layout.fillWidth: true
-      visible: Hue.discoveryError !== ""
-      text: Hue.discoveryError
+      visible: HueBridge.discoveryError !== ""
+      text: HueBridge.discoveryError
       color: Colors.error
       size: NText.Size.BodyLg
       wrapMode: Text.WordWrap
@@ -69,7 +69,7 @@ NScrollView {
     RowLayout {
       Layout.fillWidth: true
       spacing: 10
-      visible: !Hue.paired && !Hue.pairing
+      visible: !HueBridge.paired && !HueBridge.pairing
 
       Item {
         Layout.fillWidth: true
@@ -94,7 +94,7 @@ NScrollView {
         }
         TapHandler {
           enabled: root.ipField.trim() !== ""
-          onTapped: Hue.startPairing(root.ipField)
+          onTapped: HueBridge.startPairing(root.ipField)
         }
       }
     }
@@ -102,11 +102,11 @@ NScrollView {
     RowLayout {
       Layout.fillWidth: true
       spacing: 10
-      visible: Hue.pairing
+      visible: HueBridge.pairing
 
       NText {
         Layout.fillWidth: true
-        text: "Press the bridge's link button… (" + Hue.pairingSecondsLeft + "s)"
+        text: "Press the bridge's link button… (" + HueBridge.pairingSecondsLeft + "s)"
         color: Colors.hintText
         size: NText.Size.BodyLg
         wrapMode: Text.WordWrap
@@ -122,15 +122,15 @@ NScrollView {
           cursorShape: Qt.PointingHandCursor
         }
         TapHandler {
-          onTapped: Hue.cancelPairing()
+          onTapped: HueBridge.cancelPairing()
         }
       }
     }
 
     NText {
       Layout.fillWidth: true
-      visible: Hue.pairingError !== ""
-      text: Hue.pairingError
+      visible: HueBridge.pairingError !== ""
+      text: HueBridge.pairingError
       color: Colors.error
       size: NText.Size.BodyLg
       wrapMode: Text.WordWrap
@@ -139,7 +139,7 @@ NScrollView {
     RowLayout {
       Layout.fillWidth: true
       spacing: 10
-      visible: Hue.paired
+      visible: HueBridge.paired
 
       Item {
         Layout.fillWidth: true
@@ -155,7 +155,7 @@ NScrollView {
           cursorShape: Qt.PointingHandCursor
         }
         TapHandler {
-          onTapped: Hue.forget()
+          onTapped: HueBridge.forget()
         }
       }
     }
@@ -164,21 +164,21 @@ NScrollView {
   SettingsSection {
     title: "Rooms & zones"
     description: "The one the bar widget controls."
-    visible: Hue.paired
+    visible: HueBridge.paired
 
     ColumnLayout {
       Layout.fillWidth: true
       spacing: 4
 
       Repeater {
-        model: Hue.groups
+        model: HueBridge.groups
 
         delegate: Rectangle {
           id: groupRow
           required property var modelData
           Layout.fillWidth: true
           height: 34
-          readonly property bool isSelected: Settings.data.hue.selectedGroupId === modelData.groupId
+          readonly property bool isSelected: HueBridge.selectedGroupId === modelData.groupId
           color: groupRow.isSelected ? "transparent" : (hoverGroup.hovered ? Colors.flatFill : "transparent")
 
           RowLayout {
@@ -206,13 +206,13 @@ NScrollView {
             cursorShape: Qt.PointingHandCursor
           }
           TapHandler {
-            onTapped: Hue.selectGroup(groupRow.modelData.groupId, groupRow.modelData.name)
+            onTapped: HueBridge.selectGroup(groupRow.modelData.groupId, groupRow.modelData.name)
           }
         }
       }
 
       NText {
-        visible: Hue.groups.length === 0
+        visible: HueBridge.groups.length === 0
         text: "No rooms/zones found."
         color: Colors.hintText
         size: NText.Size.BodyLg
@@ -228,25 +228,25 @@ NScrollView {
 
       NText {
         tracking: true
-        text: Hue.fetchingGroups ? "Refreshing…" : "Refresh"
-        color: Hue.fetchingGroups ? Colors.disabledText : Colors.primary
+        text: HueBridge.fetchingGroups ? "Refreshing…" : "Refresh"
+        color: HueBridge.fetchingGroups ? Colors.disabledText : Colors.primary
         size: NText.Size.Caption
 
         HoverHandler {
-          enabled: !Hue.fetchingGroups
+          enabled: !HueBridge.fetchingGroups
           cursorShape: Qt.PointingHandCursor
         }
         TapHandler {
-          enabled: !Hue.fetchingGroups
-          onTapped: Hue.fetchGroups()
+          enabled: !HueBridge.fetchingGroups
+          onTapped: HueBridge.fetchGroups()
         }
       }
     }
 
     NText {
       Layout.fillWidth: true
-      visible: Hue.groupsError !== ""
-      text: Hue.groupsError
+      visible: HueBridge.groupsError !== ""
+      text: HueBridge.groupsError
       color: Colors.error
       size: NText.Size.BodyLg
       wrapMode: Text.WordWrap

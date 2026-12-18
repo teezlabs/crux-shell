@@ -7,6 +7,7 @@ import Quickshell.Hyprland
 import qs.Commons
 import qs.Modules.ControlCenter
 import qs.Modules.SettingsPanel.Controls
+import qs.Services
 import qs.Widgets
 
 // Settings panel; new pages go in the `tabs` model below and in SettingsContent.
@@ -154,7 +155,6 @@ NPanelWindow {
         { "id": "wifi", "label": "Wi-Fi" },
         { "id": "bluetooth", "label": "Bluetooth" },
         { "id": "vpn", "label": "VPN" },
-        { "id": "hue", "label": "Hue lights" },
         { "id": "keyboard", "label": "Keyboard & scrolling" }
       ]
     },
@@ -183,11 +183,19 @@ NPanelWindow {
         { "id": "stats", "label": "System stats" },
         { "id": "updates", "label": "Updates" },
         { "id": "hooks", "label": "Hooks" },
-        { "id": "hookCommands", "label": "Hook commands" },
-        { "id": "plugins", "label": "Plugins" },
-        { "id": "pluginsAvailable", "label": "Get plugins" },
-        { "id": "pluginSources", "label": "Plugin sources" }
+        { "id": "hookCommands", "label": "Hook commands" }
       ]
+    },
+    {
+      "id": "plugins",
+      "label": "Plugins",
+      "section": "System",
+      "icon": "plugins",
+      "pages": [
+        { "id": "installed", "label": "Installed", "title": "Plugins" },
+        { "id": "available", "label": "Get plugins" },
+        { "id": "sources", "label": "Sources", "title": "Plugin sources" }
+      ].concat(Plugins.idsFor("settings").map(id => ({ "id": "plugin:" + id, "label": Plugins.labelFor(id) })))
     },
     {
       "id": "about",
@@ -213,13 +221,13 @@ NPanelWindow {
     "lockScreen": ["lockPower", "lockScreen"],
     "idle": ["lockPower", "idle"],
     "sessionMenu": ["lockPower", "powerMenu"],
-    "hooks": ["advanced", "hooks"],
-    "plugins": ["advanced", "plugins"]
+    "hooks": ["advanced", "hooks"]
   })
 
   // NPanelWindow's IPC target and Popups.openTab both forward here.
+  // Takes a group id, "group/page", or an alias.
   function openTab(tab) {
-    const target = tabAliases[tab] || [tab, ""];
+    const target = tabAliases[tab] || tab.split("/");
     goTo(target[0], target[1]);
     visible = true;
   }

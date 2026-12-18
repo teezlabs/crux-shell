@@ -17,6 +17,7 @@ Read this before adding a setting or touching the settings panel.
 - A new page is one entry there plus a component in `SettingsContent.qml`, shown with `visible: panel.path === "<group>/<page>"`. Group `icon` is a symbolic icon name that resolves through pixora-dark → breeze-dark (not Adwaita)
 - `openTab` callers and `SettingsSearchIndex.qml` use ids, not labels (`subTab` in the index is the page id). Moving a setting means updating its search entry too
 - `tabAliases` in `SettingsWindow.qml` maps ids that used to be groups to their page. Renaming or merging a group means adding its old id there
+- A plugin's page comes from its `SettingsPage.qml`, at `plugins/plugin:<id>`. It's the one kind of page built only while open
 - Every page is built eagerly, so a clean boot log covers every page's bindings, not just the one on screen
 - Add a page once a feature has a real setting rather than a hardcoded constant
 

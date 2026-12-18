@@ -1,6 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
+import Quickshell
 import qs.Commons
+import qs.Services
 import qs.Widgets
 
 // Every page binds eagerly and is shown by visible, so a warning-free boot covers all of them.
@@ -183,6 +185,7 @@ ColumnLayout {
     ControlCenterCardsSubTab {
       anchors.fill: parent
       visible: panel.path === "controlCenter/cards"
+      onNavigate: (tab, page) => panel.navigate(tab, page)
     }
 
     LauncherTab {
@@ -248,11 +251,6 @@ ColumnLayout {
     DevicesVpnSubTab {
       anchors.fill: parent
       visible: panel.path === "devices/vpn"
-    }
-
-    ConnectionsHueSubTab {
-      anchors.fill: parent
-      visible: panel.path === "devices/hue"
     }
 
     DevicesKeyboardSubTab {
@@ -323,17 +321,33 @@ ColumnLayout {
 
     PluginsInstalledSubTab {
       anchors.fill: parent
-      visible: panel.path === "advanced/plugins"
+      visible: panel.path === "plugins/installed"
+      onNavigate: (tab, page) => panel.navigate(tab, page)
     }
 
     PluginsAvailableSubTab {
       anchors.fill: parent
-      visible: panel.path === "advanced/pluginsAvailable"
+      visible: panel.path === "plugins/available"
     }
 
     PluginsSourcesSubTab {
       anchors.fill: parent
-      visible: panel.path === "advanced/pluginSources"
+      visible: panel.path === "plugins/sources"
+    }
+
+    // Plugins' own pages. Loaded only while open, so a plugin's code never runs unasked.
+    Repeater {
+      model: ScriptModel {
+        values: Plugins.idsFor("settings")
+      }
+
+      delegate: Loader {
+        required property string modelData
+        anchors.fill: parent
+        active: panel.path === "plugins/plugin:" + modelData
+        visible: active
+        source: Plugins.path(modelData, "settings")
+      }
     }
 
     AboutTab {

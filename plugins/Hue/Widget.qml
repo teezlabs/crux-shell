@@ -3,9 +3,9 @@ import Quickshell
 import qs.Commons
 import qs.Modules.Popups
 import qs.Modules.Bar.Extras
-import qs.Services
+import "."
 
-// Hue bulb icon; control lives in the hue popup, pairing in Settings > Network & Devices > Hue.
+// Hue bulb icon; control lives in the hue popup, pairing in Settings > Plugins > Philips Hue.
 Item {
   id: root
 
@@ -14,8 +14,8 @@ Item {
   property int sectionWidgetIndex: -1
   property bool invertChamfer: false
 
-  readonly property var group: Hue.selectedGroup
-  readonly property bool lit: Hue.paired && group && group.on
+  readonly property var group: HueBridge.selectedGroup
+  readonly property bool lit: HueBridge.paired && group && group.on
 
   implicitWidth: btn.implicitWidth
   implicitHeight: btn.implicitHeight
@@ -30,7 +30,7 @@ Item {
       Popups.openFrom("hue", root.screen, pos.x, pos.y, root.width, root.height);
     }
     onSecondaryTapped: {
-      if (Hue.paired && root.group)
+      if (HueBridge.paired && root.group)
         root.group.setOn(!root.group.on);
     }
 
@@ -39,7 +39,7 @@ Item {
       anchors.centerIn: parent
       width: 12
       height: 14
-      readonly property color drawColor: !Hue.paired ? Colors.disabledText : (root.lit ? Colors.primary : Colors.surfaceTextMuted)
+      readonly property color drawColor: !HueBridge.paired ? Colors.disabledText : (root.lit ? Colors.primary : Colors.surfaceTextMuted)
       onDrawColorChanged: requestPaint()
       onPaint: {
         var ctx = getContext("2d");

@@ -55,10 +55,6 @@ Item {
     { "label": "Night light schedule", "description": "Manual sunrise and sunset times", "tab": "soundDisplay", "subTab": "nightLight", "keywords": "sunrise sunset schedule" },
     { "label": "Use my location", "description": "Real sunrise/sunset for night light via IP geolocation", "tab": "soundDisplay", "subTab": "nightLight", "keywords": "location geolocation auto automatic" },
 
-    // ---- Hue ----
-    { "label": "Hue bridge", "description": "Philips Hue bridge IP and authentication", "tab": "devices", "subTab": "hue", "keywords": "philips lights" },
-    { "label": "Hue rooms & zones", "description": "Pick which Hue group the bar widget controls", "tab": "devices", "subTab": "hue", "keywords": "group light" },
-
     // ---- System Monitor ----
     { "label": "System monitor sampling", "description": "How often system stats refresh", "tab": "advanced", "subTab": "stats", "keywords": "refresh interval cpu ram" },
     { "label": "System monitor warn threshold", "description": "% at which CPU/RAM reads as warning-colored", "tab": "advanced", "subTab": "stats", "keywords": "warning" },
@@ -82,8 +78,6 @@ Item {
     { "label": "Shortcut buttons", "description": "Choose and order the Control Center's shortcut buttons", "tab": "controlCenter", "subTab": "buttons", "keywords": "control center shortcuts buttons actions record lock clipboard" },
     { "label": "Toggle tiles", "description": "Choose and order the Control Center's toggle tiles", "tab": "controlCenter", "subTab": "buttons", "keywords": "control center quick toggles tiles wifi bluetooth" },
     { "label": "Screenshot command", "description": "Command run by the screenshot shortcut", "tab": "controlCenter", "subTab": "buttons", "keywords": "capture rishot screenshot" },
-    { "label": "Homelab hosts", "description": "Hosts the Control Center pings while open", "tab": "controlCenter", "subTab": "cards", "keywords": "server ping status lab homelab proxmox" },
-    { "label": "Homelab dashboard", "description": "Link opened from the Control Center's homelab card", "tab": "controlCenter", "subTab": "cards", "keywords": "dashboard url homelab" },
 
     // ---- Launcher ----
     { "label": "Fuzzy matching", "description": "Fuzzy vs plain substring app search", "tab": "launcher", "subTab": "", "keywords": "launcher apps search fuzzysort" },
@@ -120,7 +114,7 @@ Item {
     { "label": "Session menu actions", "description": "Which power actions show, their names, your own actions, and which need a confirm tap", "tab": "lockPower", "subTab": "powerMenu", "keywords": "power lock suspend logout reboot shutdown confirm custom command rename" },
 
     // ---- Plugins ----
-    { "label": "Plugins", "description": "Discovered and enabled local plugins", "tab": "advanced", "subTab": "plugins", "keywords": "extensions add" },
+    { "label": "Plugins", "description": "Discovered and enabled local plugins", "tab": "plugins", "subTab": "installed", "keywords": "extensions add hue philips lights homelab servers ping" },
 
     // ---- About ----
     { "label": "About crux", "description": "Version, config paths, restart the shell", "tab": "about", "subTab": "", "keywords": "version info restart reload" },

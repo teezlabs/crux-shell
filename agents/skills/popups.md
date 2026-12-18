@@ -19,6 +19,8 @@ Read this before adding or changing a popup, panel or full-screen surface.
 4. Add the screen-agnostic alias in `PopupAliases.qml` (it lives once in `shell.qml`, never per monitor)
 5. Give it the shared `PopupHeader` and `PopupRowBackground` so it matches the others
 
+A plugin's `BarPopup.qml` gets its card, alias and IPC from `PopupHost` and `PopupAliases` with no edits there.
+
 ## Adding a full-screen panel
 
 - Set `popupName`, and `surfaceNamespace` if the layer name isn't `"crux-" + popupName`

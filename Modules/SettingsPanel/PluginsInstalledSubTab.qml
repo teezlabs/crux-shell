@@ -5,10 +5,16 @@ import qs.Modules.SettingsPanel.Controls
 import qs.Widgets
 import qs.Services
 
-// Plugins found in pluginsDir, with load errors, so a bad manifest doesn't fail silently.
+// The included plugins with their switches, then those found in pluginsDir, with load errors, so a bad manifest doesn't fail silently.
 NScrollView {
   id: root
   contentHeight: col.implicitHeight
+
+  signal navigate(string tab, string page)
+
+  function ids(included: bool): var {
+    return Object.keys(Plugins.entries).filter(id => !!Plugins.entries[id].included === included);
+  }
 
   ColumnLayout {
     id: col
@@ -16,8 +22,33 @@ NScrollView {
     spacing: Tokens.spaceXl * 2
 
   SettingsSection {
+    title: "Included with crux"
+
+    Repeater {
+      model: root.ids(true)
+
+      delegate: SettingRow {
+        required property string modelData
+        readonly property var entry: Plugins.entries[modelData]
+        label: entry.label
+        description: entry.description
+
+        FlatButton {
+          visible: Plugins.has(modelData, "settings")
+          text: "Settings"
+          onClicked: root.navigate("plugins", "plugin:" + modelData)
+        }
+        FlatToggle {
+          checked: Plugins.isEnabled(modelData)
+          onToggled: checked => Plugins.setEnabled(modelData, checked)
+        }
+      }
+    }
+  }
+
+  SettingsSection {
     title: "Plugin folder"
-    description: "Drop a directory containing manifest.json ({\"id\": \"...\", \"label\": \"...\"}) and at least one of these under the path below: Widget.qml (add it in Bar → Widgets), ControlCenter.qml (turn it on in Control Center → Cards) or Desktop.qml (turn it on in Desktop → Widgets)."
+    description: "For plugins you make or copy in yourself. The docs explain what goes in one."
 
     RowLayout {
       Layout.fillWidth: true
@@ -40,14 +71,14 @@ NScrollView {
   }
 
   SettingsSection {
-    title: "Found"
+    title: "Your plugins"
 
     ColumnLayout {
       Layout.fillWidth: true
       spacing: 4
 
       Repeater {
-        model: Object.keys(Plugins.entries)
+        model: root.ids(false)
 
         delegate: Item {
           id: row
@@ -96,7 +127,7 @@ NScrollView {
       }
 
       NText {
-        visible: Object.keys(Plugins.entries).length === 0
+        visible: root.ids(false).length === 0
         text: "No plugins found."
         color: Colors.hintText
         size: NText.Size.BodyLg

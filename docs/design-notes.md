@@ -913,6 +913,14 @@ A plugin is a directory under `~/.config/crux/plugins/<name>/` with a `manifest.
 Only the source URL, which the user typed in themselves, is ever interpolated into a shell string. Everything that comes back from a registry, the plugin id in particular, travels as its own argv entry to `git`, `mkdir` and `cp`, because a compromised source could otherwise put shell metacharacters in an id and have them run. Ids also become directory names, so `_safeId` keeps only `[a-zA-Z0-9_-]` and rejects an empty result, which is the guard against an id like `../../..` escaping the plugins directory.
 
 
+### Included plugins
+
+Hue and Homelab became plugins on 2026-12-18, since most people have neither. They ship in crux's own `plugins/` directory rather than a separate repo, so they always match the internals they import, and they're off until `Settings.data.plugins.enabled` lists them. A local plugin with the same id wins.
+
+They needed three things plugins didn't have. `BarPopup.qml` becomes a `SlideCard` in `PopupHost`, and `SettingsPage.qml` a page under Plugins; both load only while opened, which keeps the rule that installing a plugin runs none of its code. `Plugins.config()` and `Plugins.save()` store settings in one `var` map, since a `JsonObject` can't grow a property per plugin. Open plugin popups are counted in `PopupHost.pluginsOpen`, changed by each card as it opens, closes or is destroyed, because `anyOpen` drives the input mask and can't name a `Repeater`'s items.
+
+`Plugins.adoptIncluded()` runs once. It turns the plugins on for anyone who had a paired bridge, a Hue widget or homelab hosts, and copies their settings. The old `hue` and `homelab` settings stay in the file, so going back to an older crux still works.
+
 ## The greetd greeter
 
 `greeter.qml` is a second entry point in the crux root, so `qs -p <crux>/greeter.qml` resolves `qs.Commons` and `qs.Widgets` and the login screen is drawn with the same components as the shell, not a copy the way the SDDM theme is. It runs as the `greeter` user, which can't read `/home`, so it takes its settings from `$XDG_CONFIG_HOME/crux/settings.json` in a greeter-owned directory, and the wallpaper path in that copy points at a world-readable file. `Modules/Greeter/GreeterContext.qml` drives Quickshell's `Greetd` service: Enter starts a session for the selected user and answers the first secret prompt with the typed text, and any further prompt (a second factor) hands the field back to the user. `Greetd.launch(..., true)` quits the greeter once the session starts.

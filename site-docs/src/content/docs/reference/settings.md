@@ -9,7 +9,7 @@ The panel saves to `~/.config/crux/settings.json` as you change things. You shou
 
 ## Page ids
 
-`qs ipc -c crux call settings openTab <id>` opens the panel on a group's first page. The sidebar lists the rest once a group is open.
+`qs ipc -c crux call settings openTab <id>` opens the panel on a group's first page, or on one page with `<group>/<page>` (`plugins/plugin:Hue`). The sidebar lists the rest once a group is open.
 
 | Group | Id | Pages |
 | --- | --- | --- |
@@ -21,12 +21,13 @@ The panel saves to `~/.config/crux/settings.json` as you change things. You shou
 | Launcher & Clipboard | `launcher` | |
 | Notifications | `notifications` | Popups, Duration, History, Volume overlay |
 | Sound & Display | `soundDisplay` | Volume, Audio devices, Media player, Brightness, Night light |
-| Network & Devices | `devices` | Wi-Fi, Bluetooth, VPN, Hue lights, Keyboard & scrolling |
+| Network & Devices | `devices` | Wi-Fi, Bluetooth, VPN, Keyboard & scrolling |
 | Lock & Power | `lockPower` | Lock screen, Unlocking, Lock monitors, Idle, Idle commands, Power menu |
-| Advanced | `advanced` | Region & units, Keybinds, System stats, Updates, Hooks, Hook commands, Plugins, Get plugins, Plugin sources |
+| Advanced | `advanced` | Region & units, Keybinds, System stats, Updates, Hooks, Hook commands |
+| Plugins | `plugins` | Installed, Get plugins, Sources, and a page per plugin that has one |
 | About | `about` | |
 
-These ids open a page inside a group: `general`, `appearance`, `wallpaper`, `osd`, `audio`, `display`, `connections`, `peripherals`, `systemMonitor`, `updates`, `lockScreen`, `idle`, `sessionMenu`, `hooks` and `plugins`. They were groups of their own in 0.5.2 and earlier.
+These ids open a page inside a group: `general`, `appearance`, `wallpaper`, `osd`, `audio`, `display`, `connections`, `peripherals`, `systemMonitor`, `updates`, `lockScreen`, `idle`, `sessionMenu` and `hooks`. They were groups of their own in 0.5.2 and earlier.
 
 ## Launcher prefixes
 
@@ -75,6 +76,11 @@ sudo -n efibootmgr --bootnext 0000 && systemctl reboot
 
 ## Plugins
 
+Crux includes two plugins. Turn them on in Plugins → Installed:
+
+- **Philips Hue:** a bar button and popup for a room's lights. Pair the bridge on its page, then add it in Bar → Widgets
+- **Homelab:** a Control Center card that shows which of your servers are online
+
 A plugin adds your own widgets to crux. Make a directory `~/.config/crux/plugins/<name>/` with:
 
 - `manifest.json`: at least `{"id": "my-widget", "label": "My widget"}`
@@ -85,12 +91,17 @@ A plugin adds your own widgets to crux. Make a directory `~/.config/crux/plugins
 | `Widget.qml` | The bar, loaded like a built-in widget | Bar → Widgets |
 | `ControlCenter.qml` | A card in the Control Center, above the notifications | Control Center → Cards |
 | `Desktop.qml` | A card on the desktop that moves and resizes like the built-in ones | Desktop → Widgets |
+| `BarPopup.qml` | A popup that opens from the bar | Nothing to turn on; your widget opens it |
+| `SettingsPage.qml` | A page under Plugins in the settings panel | Nothing to turn on |
 
-It then shows up in Advanced → Plugins. Press Rescan there after adding a file.
+It then shows up in Plugins → Installed. Press Rescan there after adding a file.
 
 Crux fills in these properties if the file's root item declares them:
 
 - `ControlCenter.qml`: `property var screen`, and `property bool active`, true while the card is on screen. Only poll while it's true. A `signal requestClose` closes the Control Center. Use a `CcCard` (from `qs.Modules.ControlCenter`) as the root to match the other cards, and set its `implicitHeight` to 0 to hide it
 - `Desktop.qml`: `property var screen`, and `property bool covered`, true while windows hide the desktop. Crux draws the card around it, so the root only needs an `implicitWidth` and `implicitHeight`
+- `BarPopup.qml`: `property bool active`, true while it's open, `property var screen`, `property real cardWidth` (300 by default) and `signal requestClose`. Its name is the plugin id with a lowercase first letter: open it with `Popups.openFrom("myWidget", screen, x, y, width, height)`, or from a keybind with `qs ipc -c crux call myWidget toggle`
 
-Advanced → Plugin sources takes git repos to browse in Advanced → Get plugins. A source needs a `registry.json` at its root, `{"plugins": [{"id": "...", "label": "...", "description": "..."}]}`, with each plugin in a subdirectory named after its id.
+To save settings, call `Plugins.save("my-widget", {"key": value})` (from `qs.Services`) and bind to `Plugins.config("my-widget").key`. For state the files share, add a `qmldir` with `singleton MyState 1.0 MyState.qml` and `import "."`. The included plugins in crux's `plugins/` directory are working examples.
+
+Plugins → Sources takes git repos to browse in Plugins → Get plugins. A source needs a `registry.json` at its root, `{"plugins": [{"id": "...", "label": "...", "description": "..."}]}`, with each plugin in a subdirectory named after its id.

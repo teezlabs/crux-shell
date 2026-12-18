@@ -23,19 +23,20 @@
 
 **Bar**
 - Sits on any edge, per monitor, as a docked strip or a floating outlined pill
-- 37 widgets: workspaces, clock, media, tray, audio, network, Bluetooth, battery, system stats, updates and more
+- 36 widgets: workspaces, clock, media, tray, audio, network, Bluetooth, battery, system stats, updates and more
 - Long-press and drag to reorder widgets, including between sections
 - Widget drawers open joined to the bar's outline, or unfold straight out of the widget on a floating bar
 - A wallpaper backdrop hides windows that a scrolling layout parks off-screen
 
 **Desktop**
-- Control Center: toggle tiles, a VPN switch (NetworkManager or Tailscale), quick actions (screenshot, recording, color picker, clipboard), audio and brightness, media, weather, system gauges, a homelab status card and recent notifications
+- Control Center: toggle tiles, a VPN switch (NetworkManager or Tailscale), quick actions (screenshot, recording, color picker, clipboard), audio and brightness, media, weather, system gauges and recent notifications
 - Weather popup with a 24-hour temperature curve and the week ahead, from Open-Meteo with no API key
 - Game mode: turns off Hyprland's animations, blur and shadows and switches to the performance profile, then puts it all back
 - App launcher with fuzzy search, a run-command prefix, SSH hosts (`@`), web search (`?`) and an inline calculator
 - Notifications with history and do-not-disturb, a volume OSD and a session menu
 - Built-in lock screen, polkit agent and idle handling (screen off, lock, suspend)
-- Night light, clipboard history and Philips Hue control
+- Night light and clipboard history
+- Plugins for the bar, Control Center and desktop. Philips Hue and a homelab status card are included, off until you turn them on
 - A settings panel for everything, with search (press `/`)
 
 **Theming**

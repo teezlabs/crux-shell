@@ -244,8 +244,8 @@ NScrollView {
             },
             {
               "label": "Plugins",
-              "tab": "advanced",
-              "subTab": "plugins"
+              "tab": "plugins",
+              "subTab": "installed"
             }
           ]
 

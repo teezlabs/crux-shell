@@ -4,6 +4,7 @@ import Quickshell.Wayland
 import Quickshell.Hyprland
 import qs.Commons
 import qs.Modules.Popups.Contents
+import qs.Services
 
 // One always-mapped overlay per screen hosting every bar popup as a SlideCard, so cards can animate closed.
 // See docs/design-notes.md, "Always-mapped overlay windows need an explicit input mask".
@@ -15,14 +16,19 @@ PanelWindow {
 
   readonly property string barPos: Settings.isLoaded ? Settings.getBarPositionForScreen(root.targetScreen ? root.targetScreen.name : "") : "top"
 
-  readonly property var cards: [soundCard, batteryCard, bluetoothCard, wifiCard, hueCard, microphoneCard, brightnessCard, clipboardCard, claudeUsageCard, notificationHistoryCard, systemStatsCard, calendarCard, mediaPlayerCard, controlCenterCard, weatherCard]
+  readonly property var cards: [soundCard, batteryCard, bluetoothCard, wifiCard, microphoneCard, brightnessCard, clipboardCard, claudeUsageCard, notificationHistoryCard, systemStatsCard, calendarCard, mediaPlayerCard, controlCenterCard, weatherCard]
 
   // An explicit OR chain: array indirection in a binding is what QML's dependency tracker has been unreliable about.
-  readonly property bool anyOpen: soundCard.shown || batteryCard.shown || bluetoothCard.shown || wifiCard.shown || hueCard.shown || microphoneCard.shown || brightnessCard.shown || clipboardCard.shown || claudeUsageCard.shown || notificationHistoryCard.shown || systemStatsCard.shown || calendarCard.shown || mediaPlayerCard.shown || controlCenterCard.shown || weatherCard.shown
+  readonly property bool anyOpen: soundCard.shown || batteryCard.shown || bluetoothCard.shown || wifiCard.shown || microphoneCard.shown || brightnessCard.shown || clipboardCard.shown || claudeUsageCard.shown || notificationHistoryCard.shown || systemStatsCard.shown || calendarCard.shown || mediaPlayerCard.shown || controlCenterCard.shown || weatherCard.shown || root.pluginsOpen > 0
+
+  // Open plugin cards, counted by the cards themselves: a Repeater's items can't be named in the chain above.
+  property int pluginsOpen: 0
 
   function closeAll(): void {
     for (const card of root.cards)
       card.close();
+    for (let i = 0; i < pluginCards.count; i++)
+      pluginCards.itemAt(i).close();
   }
 
   // Focus while open, and cleared on an outside click on any monitor; an Exclusive layer would swallow those clicks.
@@ -137,21 +143,6 @@ PanelWindow {
       id: wifiContent
       anchors.fill: parent
       panelActive: wifiCard.shown
-    }
-  }
-
-  SlideCard {
-    id: hueCard
-    host: root
-    barPos: root.barPos
-    popupName: "hue"
-    cardWidth: 300
-    cardHeight: Math.min(320, hueContent.implicitHeight + contentMargins * 2)
-
-    HuePanelContent {
-      id: hueContent
-      anchors.fill: parent
-      active: hueCard.shown
     }
   }
 
@@ -308,6 +299,63 @@ PanelWindow {
     }
   }
 
+  // A plugin's BarPopup.qml, loaded the first time it opens.
+  Repeater {
+    id: pluginCards
+    model: ScriptModel {
+      values: Plugins.idsFor("popup")
+    }
+
+    delegate: SlideCard {
+      id: pluginCard
+      required property string modelData
+      property bool used: false
+      host: root
+      barPos: root.barPos
+      popupName: Plugins.popupName(modelData)
+      cardWidth: pluginContent.item && pluginContent.item.cardWidth !== undefined ? pluginContent.item.cardWidth : 300
+      cardHeight: Math.min(560, (pluginContent.item ? pluginContent.item.implicitHeight : 0) + contentMargins * 2)
+
+      onShownChanged: {
+        root.pluginsOpen += pluginCard.shown ? 1 : -1;
+        if (pluginCard.shown)
+          pluginCard.used = true;
+      }
+      Component.onCompleted: Popups.register(pluginCard.popupName, root.targetScreen, pluginCard)
+      Component.onDestruction: {
+        if (pluginCard.shown)
+          root.pluginsOpen--;
+        if (Popups.find(pluginCard.popupName, root.targetScreen) === pluginCard)
+          Popups.unregister(pluginCard.popupName, root.targetScreen);
+      }
+
+      readonly property PopupIpc ipc: PopupIpc {
+        host: root
+        card: pluginCard
+      }
+
+      Loader {
+        id: pluginContent
+        anchors.fill: parent
+        active: pluginCard.used
+        source: Plugins.path(pluginCard.modelData, "popup")
+        onLoaded: {
+          if (item.screen !== undefined)
+            item.screen = Qt.binding(() => root.targetScreen);
+          if (item.active !== undefined)
+            item.active = Qt.binding(() => pluginCard.shown);
+        }
+        Connections {
+          target: pluginContent.item
+          ignoreUnknownSignals: true
+          function onRequestClose() {
+            pluginCard.close();
+          }
+        }
+      }
+    }
+  }
+
   PopupIpc {
     host: root
     card: soundCard
@@ -323,10 +371,6 @@ PanelWindow {
   PopupIpc {
     host: root
     card: wifiCard
-  }
-  PopupIpc {
-    host: root
-    card: hueCard
   }
   PopupIpc {
     host: root

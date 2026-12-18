@@ -4,21 +4,21 @@ import qs.Commons
 import qs.Modules.SettingsPanel.Controls
 import qs.Widgets
 import qs.Modules.Popups
-import qs.Services
-import "../../../Commons/Oklch.js" as Oklch
+import "."
+import "../../Commons/Oklch.js" as Oklch
 
-// Hue brightness and colour control; bridge pairing lives in Settings > Network & Devices > Hue.
+// Hue brightness and colour control; bridge pairing lives in Settings > Plugins > Philips Hue.
 ColumnLayout {
   id: root
 
   // Bound to the card's `shown`; opening re-reads what the lights actually show.
   property bool active: false
   onActiveChanged: if (active)
-    Hue.refreshGroup(root.group)
+    HueBridge.refreshGroup(root.group)
 
   spacing: Tokens.spaceLg
 
-  readonly property var group: Hue.selectedGroup
+  readonly property var group: HueBridge.selectedGroup
   readonly property real brightness01: group ? group.brightness01 : 0
 
   PopupHeader {
@@ -27,8 +27,8 @@ ColumnLayout {
   }
 
   NText {
-    visible: !Hue.paired
-    text: "Not paired — configure in Settings → Network & Devices → Hue."
+    visible: !HueBridge.paired
+    text: "Not paired — configure in Settings → Plugins → Philips Hue."
     color: Colors.labelText
     size: NText.Size.BodySm
     wrapMode: Text.WordWrap
@@ -36,8 +36,8 @@ ColumnLayout {
   }
 
   NText {
-    visible: Hue.paired && !root.group
-    text: "No room/zone selected — pick one in Settings → Network & Devices → Hue."
+    visible: HueBridge.paired && !root.group
+    text: "No room/zone selected — pick one in Settings → Plugins → Philips Hue."
     color: Colors.labelText
     size: NText.Size.BodySm
     wrapMode: Text.WordWrap
@@ -47,7 +47,7 @@ ColumnLayout {
   RowLayout {
     Layout.fillWidth: true
     spacing: 10
-    visible: Hue.paired && root.group !== null
+    visible: HueBridge.paired && root.group !== null
 
     NToggle {
       checked: !!(root.group && root.group.on)
@@ -107,14 +107,14 @@ ColumnLayout {
   function matchesLight(c) {
     if (!root.group)
       return false;
-    const a = Hue.rgbToXy(c);
-    const b = Hue.rgbToXy(root.group.lightColor);
+    const a = HueBridge.rgbToXy(c);
+    const b = HueBridge.rgbToXy(root.group.lightColor);
     return Math.abs(a[0] - b[0]) < 0.01 && Math.abs(a[1] - b[1]) < 0.01;
   }
 
   ColumnLayout {
     Layout.fillWidth: true
-    visible: Hue.paired && root.group !== null
+    visible: HueBridge.paired && root.group !== null
     spacing: Tokens.spaceSm
 
     NText {

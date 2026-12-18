@@ -1,0 +1,6 @@
+{
+  "id": "Hue",
+  "label": "Philips Hue",
+  "description": "A bar button and popup for the brightness and color of a room's lights.",
+  "symbol": "light_mode"
+}

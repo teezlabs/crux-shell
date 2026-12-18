@@ -3,14 +3,16 @@ pragma Singleton
 import QtQml
 import QtQuick
 import Quickshell
-import qs.Commons
+import qs.Services
 
 // Philips Hue control over the bridge's local HTTP API (v1), ported from noctalia's HueService.
 Singleton {
   id: root
 
-  readonly property string bridgeIp: Settings.data.hue.bridgeIp
-  readonly property string username: Settings.data.hue.username
+  readonly property var conf: Plugins.config("Hue")
+  readonly property string bridgeIp: conf.bridgeIp || ""
+  readonly property string username: conf.username || ""
+  readonly property string selectedGroupId: conf.selectedGroupId || ""
   readonly property bool paired: bridgeIp !== "" && username !== ""
 
   property bool discovering: false
@@ -36,7 +38,7 @@ Singleton {
     return null;
   }
 
-  readonly property QtObject selectedGroup: root.getGroup(Settings.data.hue.selectedGroupId)
+  readonly property QtObject selectedGroup: root.getGroup(root.selectedGroupId)
 
   // The colour a group's lights show, from its v1 `action` state, whichever colour mode it's in.
   function actionColor(action) {
@@ -116,16 +118,20 @@ Singleton {
   }
 
   function selectGroup(groupId, groupName) {
-    Settings.data.hue.selectedGroupId = groupId;
-    Settings.data.hue.selectedGroupName = groupName;
+    Plugins.save("Hue", {
+                   "selectedGroupId": groupId,
+                   "selectedGroupName": groupName
+                 });
   }
 
   function forget() {
     pairingTimer.stop();
-    Settings.data.hue.bridgeIp = "";
-    Settings.data.hue.username = "";
-    Settings.data.hue.selectedGroupId = "";
-    Settings.data.hue.selectedGroupName = "";
+    Plugins.save("Hue", {
+                   "bridgeIp": "",
+                   "username": "",
+                   "selectedGroupId": "",
+                   "selectedGroupName": ""
+                 });
     root.groupsData = [];
   }
 
@@ -154,7 +160,9 @@ Singleton {
       try {
         const results = JSON.parse(request.responseText);
         if (Array.isArray(results) && results.length > 0 && results[0].internalipaddress) {
-          Settings.data.hue.bridgeIp = results[0].internalipaddress;
+          Plugins.save("Hue", {
+            "bridgeIp": results[0].internalipaddress
+          });
           console.log("[Hue] Discovered bridge at:", results[0].internalipaddress);
         } else {
           root.discoveryError = "No bridge found on the network.";
@@ -201,7 +209,9 @@ Singleton {
       return;
     }
 
-    Settings.data.hue.bridgeIp = ip.trim();
+    Plugins.save("Hue", {
+      "bridgeIp": ip.trim()
+    });
     root.pairing = true;
     root.pairingError = "";
     root.pairingSecondsLeft = 30;
@@ -237,7 +247,9 @@ Singleton {
           pairingTimer.stop();
           root.pairing = false;
           root.pairingError = "";
-          Settings.data.hue.username = entry.success.username;
+          Plugins.save("Hue", {
+            "username": entry.success.username
+          });
           console.log("[Hue] Paired with bridge successfully");
           root.fetchGroups();
         } else if (entry && entry.error && entry.error.type === 101) {
@@ -258,7 +270,7 @@ Singleton {
       root.pairingError = "Bridge unreachable at that IP.";
     };
 
-    request.open("POST", `http://${Settings.data.hue.bridgeIp}/api`);
+    request.open("POST", `http://${root.bridgeIp}/api`);
     request.setRequestHeader("Content-Type", "application/json");
     request.send(JSON.stringify({
                                   "devicetype": "crux-shell#" + Quickshell.env("USER")
@@ -312,7 +324,7 @@ Singleton {
         root.groupsData = parsed;
 
         // Default to the first room/zone if none selected yet
-        if (Settings.data.hue.selectedGroupId === "" && parsed.length > 0) {
+        if (root.selectedGroupId === "" && parsed.length > 0) {
           root.selectGroup(parsed[0].groupId, parsed[0].name);
         }
       } catch (e) {

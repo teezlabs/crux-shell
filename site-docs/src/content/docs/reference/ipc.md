@@ -53,7 +53,7 @@ They open on the focused monitor. Each one also has a per-monitor target, `<name
 | `brightness` | Brightness |
 | `systemStats` | CPU, memory, disk and temperatures |
 | `clipboard` | Clipboard history |
-| `hue` | Philips Hue lights |
+| `hue` | Philips Hue lights, while that plugin is on |
 | `claudeUsage` | Claude usage |
 | `power` | Session menu (lock, suspend, log out, reboot, shut down) |
 

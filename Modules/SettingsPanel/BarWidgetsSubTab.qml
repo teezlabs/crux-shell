@@ -42,7 +42,6 @@ NScrollView {
       "Clipboard": ["launcher", ""],
       "Clock": ["advanced", "region"],
       "ControlCenter": ["controlCenter", ""],
-      "Hue": ["devices", "hue"],
       "KeyboardLayout": ["devices", "keyboard"],
       "Launcher": ["launcher", ""],
       "LockKeys": ["devices", "keyboard"],
@@ -60,6 +59,10 @@ NScrollView {
     })
   // Widgets with options of their own, edited under the section.
   readonly property var ownOptions: ["CustomButton", "Spacer", "Tray"]
+
+  function pageFor(id: string): var {
+    return root.pages[id] || (Plugins.has(id, "settings") ? ["plugins", "plugin:" + id] : null);
+  }
 
   // "NotificationHistory" -> "Notification History"; acronyms like VPN stay whole.
   function displayName(id: string): string {
@@ -108,7 +111,7 @@ NScrollView {
           addModel: root.addModel
           items: sectionBlock.widgets.map(w => ({
                                                   "label": root.displayName(w.id || ""),
-                                                  "options": root.pages[w.id] !== undefined || root.ownOptions.indexOf(w.id) !== -1
+                                                  "options": root.pageFor(w.id || "") !== null || root.ownOptions.indexOf(w.id) !== -1
                                                 }))
           onAdded: key => Settings.addBarWidget(root.screenName, sectionId, key)
           onRemoved: index => {
@@ -121,7 +124,7 @@ NScrollView {
             Settings.moveBarWidget(root.screenName, sectionId, from, target.sectionId, to);
           }
           onOptionsRequested: index => {
-            const page = root.pages[sectionBlock.widgets[index].id];
+            const page = root.pageFor(sectionBlock.widgets[index].id);
             if (page)
               root.navigate(page[0], page[1]);
             else
