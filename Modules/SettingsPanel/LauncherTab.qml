@@ -25,8 +25,8 @@ NScrollView {
       }
       NText {
         text: "Find apps even when you skip letters"
-        color: Colors.labelText
-        size: NText.Size.Caption
+        color: Colors.hintText
+        size: NText.Size.Body
       }
     }
 
@@ -38,8 +38,8 @@ NScrollView {
       }
       NText {
         text: "Before you type anything"
-        color: Colors.labelText
-        size: NText.Size.Caption
+        color: Colors.hintText
+        size: NText.Size.Body
       }
     }
 
@@ -69,8 +69,8 @@ NScrollView {
 
       NText {
         text: "Type this first to run a command. Leave empty to turn off."
-        color: Colors.labelText
-        size: NText.Size.Caption
+        color: Colors.hintText
+        size: NText.Size.Body
         wrapMode: Text.WordWrap
         Layout.fillWidth: true
       }
@@ -90,8 +90,8 @@ NScrollView {
 
       NText {
         text: "Type this first to list hosts from ~/.ssh/config."
-        color: Colors.labelText
-        size: NText.Size.Caption
+        color: Colors.hintText
+        size: NText.Size.Body
         wrapMode: Text.WordWrap
         Layout.fillWidth: true
       }
@@ -111,8 +111,8 @@ NScrollView {
 
       NText {
         text: "Opens the SSH session"
-        color: Colors.labelText
-        size: NText.Size.Caption
+        color: Colors.hintText
+        size: NText.Size.Body
         wrapMode: Text.WordWrap
         Layout.fillWidth: true
       }
@@ -132,8 +132,8 @@ NScrollView {
 
       NText {
         text: "Type this first to search the web or open a link."
-        color: Colors.labelText
-        size: NText.Size.Caption
+        color: Colors.hintText
+        size: NText.Size.Body
         wrapMode: Text.WordWrap
         Layout.fillWidth: true
       }
@@ -153,8 +153,8 @@ NScrollView {
 
       NText {
         text: "{} becomes your search"
-        color: Colors.labelText
-        size: NText.Size.Caption
+        color: Colors.hintText
+        size: NText.Size.Body
         wrapMode: Text.WordWrap
         Layout.fillWidth: true
       }
@@ -179,8 +179,8 @@ NScrollView {
 
     NText {
       text: "Only changes how many are shown. Nothing is deleted."
-      color: Colors.labelText
-      size: NText.Size.Caption
+      color: Colors.hintText
+      size: NText.Size.Body
       wrapMode: Text.WordWrap
       Layout.fillWidth: true
     }

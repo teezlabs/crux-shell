@@ -56,7 +56,7 @@ NScrollView {
           NText {
             text: modelData.name
             color: Colors.surfaceText
-            size: NText.Size.BodySm
+            size: NText.Size.BodyLg
           }
         }
       }
@@ -64,8 +64,8 @@ NScrollView {
       NText {
         visible: Quickshell.screens.length === 0
         text: "No monitors detected."
-        color: Colors.labelText
-        size: NText.Size.BodySm
+        color: Colors.hintText
+        size: NText.Size.BodyLg
       }
     }
   }

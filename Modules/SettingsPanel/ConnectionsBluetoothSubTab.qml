@@ -33,8 +33,8 @@ NScrollView {
       }
       NText {
         text: root.btAdapter ? "Other devices can see this machine while on" : "No adapter"
-        color: Colors.labelText
-        size: NText.Size.Caption
+        color: Colors.hintText
+        size: NText.Size.Body
       }
     }
 
@@ -46,8 +46,8 @@ NScrollView {
       }
       NText {
         text: "Turn off if a device you are pairing is missing"
-        color: Colors.labelText
-        size: NText.Size.Caption
+        color: Colors.hintText
+        size: NText.Size.Body
         wrapMode: Text.WordWrap
         Layout.fillWidth: true
       }

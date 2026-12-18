@@ -29,8 +29,8 @@ NScrollView {
         }
         NText {
           text: "Regenerate colors on every pick"
-          color: Colors.labelText
-          size: NText.Size.Caption
+          color: Colors.hintText
+          size: NText.Size.Body
         }
       }
 
@@ -42,8 +42,8 @@ NScrollView {
         NText {
           tracking: true
           text: "SCHEME"
-          color: Colors.labelText
-          size: NText.Size.LabelXs
+          color: Colors.hintText
+          size: NText.Size.Caption
         }
 
         Flow {
@@ -111,7 +111,7 @@ NScrollView {
                 anchors.centerIn: parent
                 text: schemePill.modelData.label
                 color: schemePill.selected ? Colors.primary : Colors.surfaceText
-                size: NText.Size.LabelXs
+                size: NText.Size.Caption
               }
 
               HoverHandler {
@@ -148,7 +148,7 @@ NScrollView {
           visible: Matugen.lastError !== ""
           text: Matugen.lastError
           color: Colors.error
-          size: NText.Size.Caption
+          size: NText.Size.Body
           wrapMode: Text.WordWrap
           Layout.fillWidth: true
         }
@@ -240,7 +240,7 @@ NScrollView {
               anchors.centerIn: parent
               text: tplPill.modelData.label
               color: tplPill.selected ? Colors.primary : Colors.surfaceText
-              size: NText.Size.LabelXs
+              size: NText.Size.Caption
             }
 
             HoverHandler {

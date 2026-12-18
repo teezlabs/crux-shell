@@ -45,8 +45,8 @@ NScrollView {
             anchors.verticalCenter: parent.verticalCenter
             anchors.leftMargin: 8
             text: "https://github.com/user/crux-plugins"
-            color: Colors.labelText
-            size: NText.Size.BodySm
+            color: Colors.hintText
+            size: NText.Size.BodyLg
           }
 
           TextInput {
@@ -57,7 +57,7 @@ NScrollView {
             verticalAlignment: Text.AlignVCenter
             color: Colors.surfaceText
             font.family: Tokens.fontFamily
-            font.pixelSize: Tokens.bodySmSize
+            font.pixelSize: Tokens.bodySize
             selectByMouse: true
             onTextChanged: root.newUrl = text
           }
@@ -85,8 +85,8 @@ NScrollView {
               anchors.verticalCenter: parent.verticalCenter
               anchors.leftMargin: 8
               text: "Display name (optional)"
-              color: Colors.labelText
-              size: NText.Size.BodySm
+              color: Colors.hintText
+              size: NText.Size.BodyLg
             }
 
             TextInput {
@@ -97,7 +97,7 @@ NScrollView {
               verticalAlignment: Text.AlignVCenter
               color: Colors.surfaceText
               font.family: Tokens.fontFamily
-              font.pixelSize: Tokens.bodySmSize
+              font.pixelSize: Tokens.bodySize
               selectByMouse: true
               onTextChanged: root.newName = text
             }
@@ -118,7 +118,7 @@ NScrollView {
               anchors.centerIn: parent
               text: "Add"
               color: Colors.primary
-              size: NText.Size.BodySm
+              size: NText.Size.BodyLg
             }
             HoverHandler {
               id: addHover
@@ -184,14 +184,14 @@ NScrollView {
                 NText {
                   text: srcRow.modelData.name || srcRow.modelData.url
                   color: Colors.surfaceText
-                  size: NText.Size.BodySm
+                  size: NText.Size.BodyLg
                   elide: Text.ElideMiddle
                   Layout.fillWidth: true
                 }
                 NText {
                   text: srcRow.modelData.url
-                  color: Colors.labelText
-                  size: NText.Size.Caption
+                  color: Colors.hintText
+                  size: NText.Size.Body
                   elide: Text.ElideMiddle
                   Layout.fillWidth: true
                 }
@@ -212,7 +212,7 @@ NScrollView {
                 tracking: true
                 text: "REMOVE"
                 color: Colors.error
-                size: NText.Size.LabelXs
+                size: NText.Size.Caption
                 HoverHandler {
                   cursorShape: Qt.PointingHandCursor
                 }
@@ -231,8 +231,8 @@ NScrollView {
         NText {
           visible: Settings.data.plugins.sources.length === 0
           text: "No sources yet."
-          color: Colors.labelText
-          size: NText.Size.BodySm
+          color: Colors.hintText
+          size: NText.Size.BodyLg
         }
       }
     }

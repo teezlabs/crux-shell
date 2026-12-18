@@ -41,8 +41,8 @@ NScrollView {
       NText {
         tracking: true
         text: "CPU"
-        color: Colors.labelText
-        size: NText.Size.LabelXs
+        color: Colors.hintText
+        size: NText.Size.Caption
       }
       SettingRow {
         label: "Warning"
@@ -78,8 +78,8 @@ NScrollView {
       NText {
         tracking: true
         text: "RAM"
-        color: Colors.labelText
-        size: NText.Size.LabelXs
+        color: Colors.hintText
+        size: NText.Size.Caption
       }
       SettingRow {
         label: "Warning"
@@ -115,8 +115,8 @@ NScrollView {
       NText {
         tracking: true
         text: "DISK"
-        color: Colors.labelText
-        size: NText.Size.LabelXs
+        color: Colors.hintText
+        size: NText.Size.Caption
       }
       SettingRow {
         label: "Warning"
@@ -152,8 +152,8 @@ NScrollView {
       NText {
         tracking: true
         text: "TEMP"
-        color: Colors.labelText
-        size: NText.Size.LabelXs
+        color: Colors.hintText
+        size: NText.Size.Caption
       }
       SettingRow {
         label: "Warning"

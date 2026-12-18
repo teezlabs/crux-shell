@@ -26,7 +26,7 @@ NScrollView {
       NText {
         text: Plugins.pluginsDir
         color: Colors.surfaceText
-        size: NText.Size.BodySm
+        size: NText.Size.BodyLg
         elide: Text.ElideMiddle
         Layout.fillWidth: true
       }
@@ -79,15 +79,15 @@ NScrollView {
             NText {
               text: row.entry.label || row.modelData
               color: Colors.surfaceText
-              size: NText.Size.BodySm
+              size: NText.Size.BodyLg
               Layout.preferredWidth: 140
               elide: Text.ElideRight
             }
 
             NText {
               text: row.entry.error ? row.entry.error : row.entry.dir
-              color: Colors.labelText
-              size: NText.Size.Caption
+              color: Colors.hintText
+              size: NText.Size.Body
               elide: Text.ElideMiddle
               Layout.fillWidth: true
             }
@@ -98,15 +98,15 @@ NScrollView {
       NText {
         visible: Object.keys(Plugins.entries).length === 0
         text: "No plugins found."
-        color: Colors.labelText
-        size: NText.Size.BodySm
+        color: Colors.hintText
+        size: NText.Size.BodyLg
       }
 
       NText {
         visible: Plugins.lastScanError !== ""
         text: Plugins.lastScanError
         color: Colors.error
-        size: NText.Size.Caption
+        size: NText.Size.Body
         wrapMode: Text.WordWrap
         Layout.fillWidth: true
       }

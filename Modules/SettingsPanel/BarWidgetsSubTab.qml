@@ -82,8 +82,8 @@ NScrollView {
 
     NText {
       text: "Drag widgets to reorder them or move them to another section."
-      color: Colors.labelText
-      size: NText.Size.Caption
+      color: Colors.hintText
+      size: NText.Size.Body
       Layout.fillWidth: true
       Layout.bottomMargin: -Tokens.spaceLg
     }

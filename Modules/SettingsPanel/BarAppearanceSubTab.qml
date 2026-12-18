@@ -35,8 +35,8 @@ NScrollView {
         }
         NText {
           text: Settings.data.bar.borderWidth + "px"
-          color: Colors.labelText
-          size: NText.Size.BodySm
+          color: Colors.hintText
+          size: NText.Size.BodyLg
           opacity: Settings.data.bar.showBorder ? 1 : 0.4
         }
       }
@@ -49,8 +49,8 @@ NScrollView {
         }
         NText {
           text: "Show only when the pointer touches the bar's edge"
-          color: Colors.labelText
-          size: NText.Size.Caption
+          color: Colors.hintText
+          size: NText.Size.Body
         }
       }
 
@@ -73,8 +73,8 @@ NScrollView {
         }
         NText {
           text: Math.round(Settings.data.bar.barBackgroundOpacity * 100) + "%"
-          color: Colors.labelText
-          size: NText.Size.BodySm
+          color: Colors.hintText
+          size: NText.Size.BodyLg
           opacity: Settings.data.bar.showBackground ? 1 : 0.4
         }
       }
@@ -94,15 +94,15 @@ NScrollView {
         }
         NText {
           text: Math.round(Settings.data.bar.backgroundOpacity * 100) + "%"
-          color: Colors.labelText
-          size: NText.Size.BodySm
+          color: Colors.hintText
+          size: NText.Size.BodyLg
           opacity: Tokens.barPill && Settings.data.bar.groupSections ? 0.4 : 1
         }
         NText {
           visible: Tokens.barPill && Settings.data.bar.groupSections
           text: "No module plates while floating"
-          color: Colors.labelText
-          size: NText.Size.Caption
+          color: Colors.hintText
+          size: NText.Size.Body
         }
       }
     }

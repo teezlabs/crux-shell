@@ -65,7 +65,7 @@ NScrollView {
             anchors.centerIn: parent
             text: playerPill.modelData.label
             color: playerPill.selected ? Colors.primary : Colors.surfaceText
-            size: NText.Size.LabelXs
+            size: NText.Size.Caption
           }
 
           HoverHandler {
@@ -81,8 +81,8 @@ NScrollView {
     NText {
       visible: root.mprisPlayers.length === 0
       text: "No players open."
-      color: Colors.labelText
-      size: NText.Size.BodySm
+      color: Colors.hintText
+      size: NText.Size.BodyLg
       wrapMode: Text.WordWrap
       Layout.fillWidth: true
     }

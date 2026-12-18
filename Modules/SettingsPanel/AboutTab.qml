@@ -78,56 +78,56 @@ NScrollView {
       NText {
         Layout.alignment: Qt.AlignTop
         text: root.packageVersion !== "" ? "Version" : "Commit"
-        color: Colors.labelText
-        size: NText.Size.BodySm
+        color: Colors.hintText
+        size: NText.Size.BodyLg
       }
       NText {
         Layout.fillWidth: true
         text: root.packageVersion || root.commitHash + " (" + root.commitDate + ")"
         color: Colors.surfaceText
-        size: NText.Size.BodySm
+        size: NText.Size.BodyLg
         wrapMode: Text.WrapAnywhere
       }
 
       NText {
         Layout.alignment: Qt.AlignTop
         text: "Config dir"
-        color: Colors.labelText
-        size: NText.Size.BodySm
+        color: Colors.hintText
+        size: NText.Size.BodyLg
       }
       NText {
         Layout.fillWidth: true
         text: Quickshell.shellDir
         color: Colors.surfaceText
-        size: NText.Size.BodySm
+        size: NText.Size.BodyLg
         wrapMode: Text.WrapAnywhere
       }
 
       NText {
         Layout.alignment: Qt.AlignTop
         text: "Settings file"
-        color: Colors.labelText
-        size: NText.Size.BodySm
+        color: Colors.hintText
+        size: NText.Size.BodyLg
       }
       NText {
         Layout.fillWidth: true
         text: Settings.settingsFile
         color: Colors.surfaceText
-        size: NText.Size.BodySm
+        size: NText.Size.BodyLg
         wrapMode: Text.WrapAnywhere
       }
 
       NText {
         Layout.alignment: Qt.AlignTop
         text: "Quickshell"
-        color: Colors.labelText
-        size: NText.Size.BodySm
+        color: Colors.hintText
+        size: NText.Size.BodyLg
       }
       NText {
         Layout.fillWidth: true
         text: root.qsVersion
         color: Colors.surfaceText
-        size: NText.Size.BodySm
+        size: NText.Size.BodyLg
         wrapMode: Text.WrapAnywhere
       }
     }

@@ -81,8 +81,8 @@ NScrollView {
       NText {
         visible: root.entries.length === 0
         text: "No custom commands yet."
-        color: Colors.labelText
-        size: NText.Size.BodySm
+        color: Colors.hintText
+        size: NText.Size.BodyLg
       }
 
       Repeater {
@@ -118,7 +118,7 @@ NScrollView {
                 text: entryRow.modelData.name || ""
                 color: Colors.surfaceText
                 font.family: Tokens.fontFamily
-                font.pixelSize: Tokens.bodySmSize
+                font.pixelSize: Tokens.bodySize
                 font.weight: Font.DemiBold
                 selectByMouse: true
                 onEditingFinished: root._update(entryRow.index, "name", text)
@@ -128,7 +128,7 @@ NScrollView {
                 tracking: true
                 text: "REMOVE"
                 color: Colors.error
-                size: NText.Size.LabelXs
+                size: NText.Size.Caption
 
                 HoverHandler {
                   cursorShape: Qt.PointingHandCursor
@@ -145,8 +145,8 @@ NScrollView {
 
               NText {
                 text: "Timeout"
-                color: Colors.labelText
-                size: NText.Size.Caption
+                color: Colors.hintText
+                size: NText.Size.Body
               }
 
               NValueSlider {
@@ -166,8 +166,8 @@ NScrollView {
 
               NText {
                 text: "On idle"
-                color: Colors.labelText
-                size: NText.Size.Caption
+                color: Colors.hintText
+                size: NText.Size.Body
                 Layout.preferredWidth: 60
               }
 
@@ -207,8 +207,8 @@ NScrollView {
 
               NText {
                 text: "On resume"
-                color: Colors.labelText
-                size: NText.Size.Caption
+                color: Colors.hintText
+                size: NText.Size.Body
                 Layout.preferredWidth: 60
               }
 
@@ -248,7 +248,7 @@ NScrollView {
       FlatButton {
         height: 28
         text: "+ ADD COMMAND"
-        textSize: NText.Size.LabelXs
+        textSize: NText.Size.Caption
         onClicked: root._add()
       }
     }

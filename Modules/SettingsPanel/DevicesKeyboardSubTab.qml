@@ -58,13 +58,13 @@ NScrollView {
 
               Text {
                 text: kbRow.isSelected ? "●" : "○"
-                color: kbRow.isSelected ? Colors.primary : Colors.labelText
-                font.pixelSize: Tokens.bodySmSize
+                color: kbRow.isSelected ? Colors.primary : Colors.hintText
+                font.pixelSize: Tokens.bodySize
               }
               NText {
                 text: kbRow.modelData.label
                 color: kbRow.isSelected ? Colors.primary : Colors.surfaceText
-                size: NText.Size.BodySm
+                size: NText.Size.BodyLg
                 elide: Text.ElideRight
                 Layout.fillWidth: true
               }
@@ -83,8 +83,8 @@ NScrollView {
         NText {
           visible: root.keyboards.length === 0
           text: "No keyboards found."
-          color: Colors.labelText
-          size: NText.Size.BodySm
+          color: Colors.hintText
+          size: NText.Size.BodyLg
         }
       }
     }
@@ -135,8 +135,8 @@ NScrollView {
         }
         NText {
           text: "Content follows your fingers"
-          color: Colors.labelText
-          size: NText.Size.Caption
+          color: Colors.hintText
+          size: NText.Size.Body
         }
       }
     }

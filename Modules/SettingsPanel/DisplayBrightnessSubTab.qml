@@ -39,8 +39,8 @@ NScrollView {
 
     NText {
       text: "Never let the screen go fully black"
-      color: Colors.labelText
-      size: NText.Size.Caption
+      color: Colors.hintText
+      size: NText.Size.Body
       wrapMode: Text.WordWrap
       Layout.fillWidth: true
     }

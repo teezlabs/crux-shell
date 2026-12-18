@@ -29,8 +29,8 @@ NScrollView {
 
       NText {
         text: "Qt date/time format, e.g. HH:mm or h:mm AP"
-        color: Colors.labelText
-        size: NText.Size.Caption
+        color: Colors.hintText
+        size: NText.Size.Body
       }
     }
 
@@ -58,8 +58,8 @@ NScrollView {
       }
       NText {
         text: "Off uses your desktop wallpaper"
-        color: Colors.labelText
-        size: NText.Size.Caption
+        color: Colors.hintText
+        size: NText.Size.Body
       }
     }
 
@@ -142,8 +142,8 @@ NScrollView {
       }
       NText {
         text: "Track name only"
-        color: Colors.labelText
-        size: NText.Size.Caption
+        color: Colors.hintText
+        size: NText.Size.Body
       }
     }
   }

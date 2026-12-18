@@ -44,9 +44,9 @@ RowLayout {
       required property var modelData
       readonly property bool active: root.currentKey === tile.modelData.key
 
-      Layout.preferredWidth: root.tileWidth
+      Layout.preferredWidth: implicitWidth
       Layout.preferredHeight: root.tileHeight
-      implicitWidth: root.tileWidth
+      implicitWidth: Math.max(root.tileWidth, tileLabel.implicitWidth + 20)
       implicitHeight: root.tileHeight
 
       Chamfer {
@@ -58,9 +58,10 @@ RowLayout {
       }
 
       NText {
+        id: tileLabel
         anchors.centerIn: parent
         text: root.uppercase ? String(tile.modelData.label).toUpperCase() : tile.modelData.label
-        size: NText.Size.LabelXs
+        size: NText.Size.Caption
         tracking: true
         color: tile.active ? Colors.primary : Colors.surfaceTextMuted
       }

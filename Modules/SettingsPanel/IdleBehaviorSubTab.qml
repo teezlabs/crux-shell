@@ -83,8 +83,8 @@ NScrollView {
 
     NText {
       text: "The grace delay is extra time to cancel by moving the mouse or typing."
-      color: Colors.labelText
-      size: NText.Size.Caption
+      color: Colors.hintText
+      size: NText.Size.Body
       wrapMode: Text.WordWrap
       Layout.fillWidth: true
     }
@@ -103,8 +103,8 @@ NScrollView {
 
       NText {
         text: "Screen off"
-        color: Colors.labelText
-        size: NText.Size.BodySm
+        color: Colors.hintText
+        size: NText.Size.BodyLg
       }
       CommandField {
         Layout.fillWidth: true
@@ -115,8 +115,8 @@ NScrollView {
 
       NText {
         text: "Resume screen off"
-        color: Colors.labelText
-        size: NText.Size.BodySm
+        color: Colors.hintText
+        size: NText.Size.BodyLg
       }
       CommandField {
         Layout.fillWidth: true
@@ -127,8 +127,8 @@ NScrollView {
 
       NText {
         text: "Lock"
-        color: Colors.labelText
-        size: NText.Size.BodySm
+        color: Colors.hintText
+        size: NText.Size.BodyLg
       }
       CommandField {
         Layout.fillWidth: true
@@ -139,8 +139,8 @@ NScrollView {
 
       NText {
         text: "Suspend"
-        color: Colors.labelText
-        size: NText.Size.BodySm
+        color: Colors.hintText
+        size: NText.Size.BodyLg
       }
       CommandField {
         Layout.fillWidth: true
@@ -151,8 +151,8 @@ NScrollView {
 
       NText {
         text: "Resume suspend"
-        color: Colors.labelText
-        size: NText.Size.BodySm
+        color: Colors.hintText
+        size: NText.Size.BodyLg
       }
       CommandField {
         Layout.fillWidth: true
@@ -192,17 +192,17 @@ NScrollView {
       anchors.rightMargin: 8
       verticalAlignment: Text.AlignVCenter
       text: field.value
-      color: text === "" ? Colors.labelText : Colors.surfaceText
+      color: text === "" ? Colors.hintText : Colors.surfaceText
       font.family: Tokens.fontFamily
-      font.pixelSize: Tokens.bodySmSize
+      font.pixelSize: Tokens.bodySize
       selectByMouse: true
       onEditingFinished: field.committed(text)
 
       NText {
         visible: input.text === "" && !input.activeFocus
         text: field.placeholder
-        color: Colors.labelText
-        size: NText.Size.BodySm
+        color: Colors.hintText
+        size: NText.Size.BodyLg
       }
     }
   }

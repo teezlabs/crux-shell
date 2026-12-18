@@ -45,20 +45,20 @@ NScrollView {
 
               Text {
                 text: vpnRow.modelData.active ? "●" : "○"
-                color: vpnRow.modelData.active ? Colors.primary : Colors.labelText
-                font.pixelSize: Tokens.bodySmSize
+                color: vpnRow.modelData.active ? Colors.primary : Colors.hintText
+                font.pixelSize: Tokens.bodySize
               }
               NText {
                 text: vpnRow.modelData.name
                 color: vpnRow.modelData.active ? Colors.primary : Colors.surfaceText
-                size: NText.Size.BodySm
+                size: NText.Size.BodyLg
                 elide: Text.ElideRight
                 Layout.fillWidth: true
               }
               NText {
                 text: vpnRow.modelData.active ? "connected" : "disconnected"
-                color: Colors.labelText
-                size: NText.Size.Caption
+                color: Colors.hintText
+                size: NText.Size.Body
               }
             }
 
@@ -77,8 +77,8 @@ NScrollView {
         NText {
           visible: root.vpnList.length === 0
           text: "No VPN connections set up in NetworkManager."
-          color: Colors.labelText
-          size: NText.Size.BodySm
+          color: Colors.hintText
+          size: NText.Size.BodyLg
         }
       }
     }

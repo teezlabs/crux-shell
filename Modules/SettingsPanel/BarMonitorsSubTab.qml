@@ -58,7 +58,7 @@ NScrollView {
             NText {
               text: modelData.name
               color: Colors.surfaceText
-              size: NText.Size.BodySm
+              size: NText.Size.BodyLg
             }
           }
         }
@@ -99,7 +99,7 @@ NScrollView {
               NText {
                 text: overrideRow.screenName + " — custom position"
                 color: Colors.surfaceText
-                size: NText.Size.BodySm
+                size: NText.Size.BodyLg
               }
             }
 

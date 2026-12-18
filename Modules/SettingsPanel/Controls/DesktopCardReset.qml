@@ -22,7 +22,7 @@ Item {
     anchors.centerIn: parent
     text: "Reset position and size"
     color: Colors.surfaceText
-    size: NText.Size.BodySm
+    size: NText.Size.BodyLg
   }
   HoverHandler {
     id: resetHover

@@ -85,8 +85,8 @@ NScrollView {
             }
             NText {
               text: "shown"
-              color: Colors.labelText
-              size: NText.Size.Caption
+              color: Colors.hintText
+              size: NText.Size.Body
             }
           }
 
@@ -98,8 +98,8 @@ NScrollView {
             }
             NText {
               text: "confirm"
-              color: Colors.labelText
-              size: NText.Size.Caption
+              color: Colors.hintText
+              size: NText.Size.Body
             }
           }
         }
@@ -161,8 +161,8 @@ NScrollView {
           }
           NText {
             text: "confirm"
-            color: Colors.labelText
-            size: NText.Size.Caption
+            color: Colors.hintText
+            size: NText.Size.Body
           }
           FlatButton {
             text: "Remove"

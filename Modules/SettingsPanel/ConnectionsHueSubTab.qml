@@ -43,7 +43,7 @@ NScrollView {
           anchors.centerIn: parent
           text: Hue.discovering ? "…" : "Discover"
           color: (Hue.discovering || Hue.pairing) ? Colors.disabledText : Colors.surfaceText
-          size: NText.Size.BodySm
+          size: NText.Size.BodyLg
         }
 
         HoverHandler {
@@ -62,7 +62,7 @@ NScrollView {
       visible: Hue.discoveryError !== ""
       text: Hue.discoveryError
       color: Colors.error
-      size: NText.Size.BodySm
+      size: NText.Size.BodyLg
       wrapMode: Text.WordWrap
     }
 
@@ -85,7 +85,7 @@ NScrollView {
           anchors.centerIn: parent
           text: "Pair"
           color: root.ipField.trim() !== "" ? Colors.primary : Colors.disabledText
-          size: NText.Size.BodySm
+          size: NText.Size.BodyLg
         }
 
         HoverHandler {
@@ -107,8 +107,8 @@ NScrollView {
       NText {
         Layout.fillWidth: true
         text: "Press the bridge's link button… (" + Hue.pairingSecondsLeft + "s)"
-        color: Colors.labelText
-        size: NText.Size.BodySm
+        color: Colors.hintText
+        size: NText.Size.BodyLg
         wrapMode: Text.WordWrap
       }
 
@@ -116,7 +116,7 @@ NScrollView {
         tracking: true
         text: "Cancel"
         color: Colors.error
-        size: NText.Size.LabelXs
+        size: NText.Size.Caption
 
         HoverHandler {
           cursorShape: Qt.PointingHandCursor
@@ -132,7 +132,7 @@ NScrollView {
       visible: Hue.pairingError !== ""
       text: Hue.pairingError
       color: Colors.error
-      size: NText.Size.BodySm
+      size: NText.Size.BodyLg
       wrapMode: Text.WordWrap
     }
 
@@ -149,7 +149,7 @@ NScrollView {
         tracking: true
         text: "Forget"
         color: Colors.error
-        size: NText.Size.LabelXs
+        size: NText.Size.Caption
 
         HoverHandler {
           cursorShape: Qt.PointingHandCursor
@@ -188,14 +188,14 @@ NScrollView {
 
             Text {
               text: groupRow.isSelected ? "●" : "○"
-              color: groupRow.isSelected ? Colors.primary : Colors.labelText
+              color: groupRow.isSelected ? Colors.primary : Colors.hintText
               font.pixelSize: Tokens.bodySize
             }
 
             NText {
               text: groupRow.modelData.name
               color: groupRow.isSelected ? Colors.primary : Colors.surfaceText
-              size: NText.Size.BodySm
+              size: NText.Size.BodyLg
               elide: Text.ElideRight
               Layout.fillWidth: true
             }
@@ -214,8 +214,8 @@ NScrollView {
       NText {
         visible: Hue.groups.length === 0
         text: "No rooms/zones found."
-        color: Colors.labelText
-        size: NText.Size.BodySm
+        color: Colors.hintText
+        size: NText.Size.BodyLg
       }
     }
 
@@ -230,7 +230,7 @@ NScrollView {
         tracking: true
         text: Hue.fetchingGroups ? "Refreshing…" : "Refresh"
         color: Hue.fetchingGroups ? Colors.disabledText : Colors.primary
-        size: NText.Size.LabelXs
+        size: NText.Size.Caption
 
         HoverHandler {
           enabled: !Hue.fetchingGroups
@@ -248,7 +248,7 @@ NScrollView {
       visible: Hue.groupsError !== ""
       text: Hue.groupsError
       color: Colors.error
-      size: NText.Size.BodySm
+      size: NText.Size.BodyLg
       wrapMode: Text.WordWrap
     }
   }

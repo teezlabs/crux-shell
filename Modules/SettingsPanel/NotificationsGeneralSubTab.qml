@@ -24,8 +24,8 @@ NScrollView {
       }
       NText {
         text: "History keeps working when this is off"
-        color: Colors.labelText
-        size: NText.Size.Caption
+        color: Colors.hintText
+        size: NText.Size.Body
         wrapMode: Text.WordWrap
         Layout.fillWidth: true
       }
@@ -39,8 +39,8 @@ NScrollView {
       }
       NText {
         text: "Silence popups for now"
-        color: Colors.labelText
-        size: NText.Size.Caption
+        color: Colors.hintText
+        size: NText.Size.Body
       }
     }
 

@@ -41,7 +41,7 @@ ColumnLayout {
         visible: root.label !== ""
         text: root.label
         color: Colors.surfaceText
-        size: NText.Size.BodySm
+        size: NText.Size.BodyLg
         wrapMode: Text.WordWrap
         elide: Text.ElideNone
         Layout.fillWidth: true
@@ -50,8 +50,8 @@ ColumnLayout {
       NText {
         visible: root.description !== ""
         text: root.description
-        color: Colors.labelText
-        size: NText.Size.Caption
+        color: Colors.hintText
+        size: NText.Size.Body
         wrapMode: Text.WordWrap
         elide: Text.ElideNone
         Layout.fillWidth: true
@@ -76,9 +76,9 @@ ColumnLayout {
 
   Component.onCompleted: {
     const kids = contentRow.children;
-    // A trailing caption is the row's description and moves under the title; a BodySm one is a readout and stays.
+    // A trailing Body text is the row's description and moves under the title; a BodyLg one is a readout and stays.
     const last = kids.length >= 2 ? kids[kids.length - 1] : null;
-    if (last && last.elide !== undefined && last.size === NText.Size.Caption) {
+    if (last && last.elide !== undefined && last.size === NText.Size.Body) {
       last.parent = descSlot;
       last.Layout.fillWidth = true;
       last.wrapMode = Text.WordWrap;

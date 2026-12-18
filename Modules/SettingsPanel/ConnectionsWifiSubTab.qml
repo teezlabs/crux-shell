@@ -47,16 +47,16 @@ NScrollView {
 
             Text {
               text: netRow.modelData.active ? "●" : "○"
-              color: netRow.modelData.active ? Colors.primary : Colors.labelText
-              font.pixelSize: Tokens.bodySmSize
+              color: netRow.modelData.active ? Colors.primary : Colors.hintText
+              font.pixelSize: Tokens.bodySize
             }
 
             NText {
               text: netRow.modelData.name
               color: Colors.surfaceText
-              size: NText.Size.BodySm
+              size: NText.Size.BodyLg
               elide: Text.ElideRight
-              Layout.preferredWidth: 160
+              Layout.fillWidth: true
             }
 
             FlatToggle {
@@ -66,8 +66,8 @@ NScrollView {
             NText {
               tracking: true
               text: "AUTO"
-              color: Colors.labelText
-              size: NText.Size.LabelXs
+              color: Colors.hintText
+              size: NText.Size.Caption
             }
 
             NValueSlider {
@@ -81,13 +81,9 @@ NScrollView {
               onMoved: value => NetworkManager.setPriority(netRow.modelData.uuid, Math.round(value))
             }
 
-            Item {
-              Layout.fillWidth: true
-            }
-
             Text {
               text: "×"
-              color: forgetHover.hovered ? Colors.error : Colors.labelText
+              color: forgetHover.hovered ? Colors.error : Colors.hintText
               font.pixelSize: Tokens.bodyLgSize
               HoverHandler {
                 id: forgetHover
@@ -111,8 +107,8 @@ NScrollView {
       NText {
         visible: root.savedNetworks.length === 0
         text: "No saved networks."
-        color: Colors.labelText
-        size: NText.Size.BodySm
+        color: Colors.hintText
+        size: NText.Size.BodyLg
       }
     }
   }

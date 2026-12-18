@@ -88,7 +88,7 @@ Item {
     anchors.verticalCenter: parent.verticalCenter
     text: root.label === "" ? root.currentLabel : (root.label + ": " + root.currentLabel)
     size: root.textSize
-    color: root.currentKey === "" ? Colors.labelText : Colors.surfaceText
+    color: root.currentKey === "" ? (root.flat ? Colors.hintText : Colors.labelText) : Colors.surfaceText
   }
 
   // Caret drawn geometrically — no glyph font dependency.
@@ -180,7 +180,7 @@ Item {
 
         Rectangle {
           anchors.fill: parent
-          color: rowHover.hovered ? Colors.surfaceContainer : "transparent"
+          color: row.current && root.flat ? Colors.flatActive : (rowHover.hovered ? Colors.surfaceContainer : "transparent")
         }
 
         // Selection marker, per the spec's left-edge marker convention.

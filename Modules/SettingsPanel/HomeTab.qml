@@ -88,8 +88,8 @@ NScrollView {
         NText {
           tracking: true
           text: ["SHARP BY DESIGN", root.version, root.commit].filter(s => s !== "").join(" · ").toUpperCase()
-          size: NText.Size.LabelXs
-          color: Colors.labelText
+          size: NText.Size.Caption
+          color: Colors.hintText
         }
       }
     }
@@ -142,8 +142,8 @@ NScrollView {
             NText {
               tracking: true
               text: modelData.label.toUpperCase()
-              size: NText.Size.LabelXs
-              color: Colors.labelText
+              size: NText.Size.Caption
+              color: Colors.hintText
             }
           }
         }

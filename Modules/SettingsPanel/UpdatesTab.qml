@@ -48,8 +48,8 @@ NScrollView {
         NText {
           tracking: true
           text: "TERMINAL  (\"{}\" = the command to run)"
-          color: Colors.labelText
-          size: NText.Size.LabelXs
+          color: Colors.hintText
+          size: NText.Size.Caption
         }
         FlatTextInput {
           Layout.fillWidth: true
@@ -66,8 +66,8 @@ NScrollView {
         NText {
           tracking: true
           text: "COUNT COMMAND"
-          color: Colors.labelText
-          size: NText.Size.LabelXs
+          color: Colors.hintText
+          size: NText.Size.Caption
         }
         FlatTextInput {
           Layout.fillWidth: true
@@ -85,8 +85,8 @@ NScrollView {
         NText {
           tracking: true
           text: "UPDATE COMMAND"
-          color: Colors.labelText
-          size: NText.Size.LabelXs
+          color: Colors.hintText
+          size: NText.Size.Caption
         }
         FlatTextInput {
           Layout.fillWidth: true

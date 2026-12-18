@@ -39,7 +39,7 @@ RowLayout {
     Layout.preferredWidth: root.readoutWidth > 0 ? root.readoutWidth : implicitWidth
     text: root.readoutText !== "" ? root.readoutText : root.format(root.value)
     horizontalAlignment: Text.AlignRight
-    size: NText.Size.BodySm
-    color: Colors.labelText
+    size: NText.Size.Body
+    color: Colors.hintText
   }
 }

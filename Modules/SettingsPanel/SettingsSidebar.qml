@@ -21,7 +21,7 @@ ColumnLayout {
   // An empty page opens the group's first one.
   signal pageSelected(string tab, string page)
 
-  readonly property int pageRowHeight: 26
+  readonly property int pageRowHeight: 30
 
   // Search hit picked by the arrow keys; Return opens it.
   property int selectedIndex: 0
@@ -49,13 +49,22 @@ ColumnLayout {
 
   spacing: 0
 
-  // A row's accent mark, as on the bar's workspaces.
-  component EdgeMark: Rectangle {
-    anchors.left: parent.left
-    anchors.verticalCenter: parent.verticalCenter
-    width: Tokens.borderMarker
-    height: parent.height - 12
-    color: Colors.primary
+  // A row's cell: filled with an accent mark when it's the open page, as the bar marks the focused workspace.
+  component RowCell: Rectangle {
+    id: cell
+    property bool active: false
+    property bool hovered: false
+    anchors.fill: parent
+    anchors.topMargin: 1
+    anchors.bottomMargin: 1
+    color: cell.active ? Colors.primaryContainer : (cell.hovered ? Colors.flatFill : "transparent")
+
+    Rectangle {
+      visible: cell.active
+      width: Tokens.borderMarker + 1
+      height: parent.height
+      color: Colors.primary
+    }
   }
 
   Item {
@@ -71,7 +80,7 @@ ColumnLayout {
       width: 16
       height: 16
       iconName: "search"
-      color: searchInput.activeFocus ? Colors.primary : Colors.labelText
+      color: searchInput.activeFocus ? Colors.primary : Colors.hintText
     }
 
     NText {
@@ -80,8 +89,8 @@ ColumnLayout {
       anchors.verticalCenter: parent.verticalCenter
       visible: searchInput.text === "" && !searchInput.activeFocus
       text: "/"
-      color: Colors.labelText
-      size: NText.Size.BodySm
+      color: Colors.hintText
+      size: NText.Size.BodyLg
     }
 
     TextInput {
@@ -92,7 +101,7 @@ ColumnLayout {
       verticalAlignment: TextInput.AlignVCenter
       color: Colors.surfaceText
       font.family: Tokens.fontFamily
-      font.pixelSize: Tokens.bodySmSize
+      font.pixelSize: Tokens.bodySize
       clip: true
       text: panel.searchQuery
       onTextChanged: panel.searchQueryEdited(text)
@@ -106,8 +115,8 @@ ColumnLayout {
       NText {
         visible: searchInput.text === "" && !searchInput.activeFocus
         text: "Search"
-        color: Colors.labelText
-        size: NText.Size.BodySm
+        color: Colors.hintText
+        size: NText.Size.BodyLg
         verticalAlignment: Text.AlignVCenter
         anchors.fill: parent
       }
@@ -158,10 +167,11 @@ ColumnLayout {
 
           Item {
             Layout.fillWidth: true
-            Layout.preferredHeight: 32
+            Layout.preferredHeight: 34
 
-            EdgeMark {
-              visible: group.open && group.modelData.pages.length === 0
+            RowCell {
+              active: group.open && group.modelData.pages.length === 0
+              hovered: groupHover.hovered
             }
 
             NIcon {
@@ -183,8 +193,8 @@ ColumnLayout {
               anchors.rightMargin: Tokens.spaceMd
               anchors.verticalCenter: parent.verticalCenter
               text: group.modelData.label
-              color: group.open ? Colors.primary : (groupHover.hovered ? Colors.surfaceText : Colors.surfaceTextMuted)
-              size: NText.Size.BodySm
+              color: !group.open ? Colors.surfaceText : (group.modelData.pages.length === 0 ? Colors.primaryContainerText : Colors.primary)
+              size: NText.Size.BodyLg
             }
 
             HoverHandler {
@@ -223,8 +233,9 @@ ColumnLayout {
                   width: parent.width
                   height: panel.pageRowHeight
 
-                  EdgeMark {
-                    visible: pageRow.active
+                  RowCell {
+                    active: pageRow.active
+                    hovered: pageHover.hovered
                   }
 
                   NText {
@@ -234,8 +245,8 @@ ColumnLayout {
                     anchors.rightMargin: Tokens.spaceMd
                     anchors.verticalCenter: parent.verticalCenter
                     text: pageRow.modelData.label
-                    color: pageRow.active ? Colors.primary : (pageHover.hovered ? Colors.surfaceText : Colors.labelText)
-                    size: NText.Size.BodySm
+                    color: pageRow.active ? Colors.primaryContainerText : (pageHover.hovered ? Colors.surfaceText : Colors.surfaceTextMuted)
+                    size: NText.Size.BodyLg
                   }
 
                   HoverHandler {
@@ -262,8 +273,8 @@ ColumnLayout {
       NText {
         tracking: true
         text: panel.searchResults.length === 0 ? "No matches" : panel.searchResults.length + " match" + (panel.searchResults.length === 1 ? "" : "es")
-        color: Colors.labelText
-        size: NText.Size.LabelXs
+        color: Colors.hintText
+        size: NText.Size.Caption
         Layout.bottomMargin: 10
         Layout.topMargin: 2
         Layout.leftMargin: 18
@@ -305,14 +316,14 @@ ColumnLayout {
             NText {
               text: resultItem.modelData.label
               color: Colors.surfaceText
-              size: NText.Size.BodySm
+              size: NText.Size.BodyLg
               elide: Text.ElideRight
               Layout.fillWidth: true
             }
             NText {
               text: resultItem.modelData.description
-              color: Colors.labelText
-              size: NText.Size.Caption
+              color: Colors.hintText
+              size: NText.Size.Body
               elide: Text.ElideRight
               Layout.fillWidth: true
             }

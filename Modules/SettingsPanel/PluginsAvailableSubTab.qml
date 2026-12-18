@@ -24,8 +24,8 @@ NScrollView {
 
         NText {
           text: Plugins.fetching ? "Refreshing…" : (Settings.data.plugins.sources.length === 0 ? "No sources configured." : Plugins.availablePlugins.length + " plugin(s) found")
-          color: Colors.labelText
-          size: NText.Size.BodySm
+          color: Colors.hintText
+          size: NText.Size.BodyLg
           Layout.fillWidth: true
         }
 
@@ -41,7 +41,7 @@ NScrollView {
       visible: Plugins.lastInstallError !== ""
       text: Plugins.lastInstallError
       color: Colors.error
-      size: NText.Size.Caption
+      size: NText.Size.Body
       wrapMode: Text.WordWrap
       Layout.fillWidth: true
     }
@@ -80,13 +80,13 @@ NScrollView {
               NText {
                 text: row.modelData.label || row.modelData.id
                 color: Colors.surfaceText
-                size: NText.Size.BodySm
+                size: NText.Size.BodyLg
                 elide: Text.ElideRight
               }
               NText {
                 text: (row.modelData.description || "") + "  ·  " + (row.modelData.source ? row.modelData.source.name : "")
-                color: Colors.labelText
-                size: NText.Size.Caption
+                color: Colors.hintText
+                size: NText.Size.Body
                 elide: Text.ElideRight
                 Layout.fillWidth: true
               }
@@ -110,7 +110,7 @@ NScrollView {
                 anchors.centerIn: parent
                 text: row.busy ? "INSTALLING…" : "INSTALL"
                 color: Colors.primary
-                size: NText.Size.LabelXs
+                size: NText.Size.Caption
               }
               HoverHandler {
                 id: installHover
@@ -127,8 +127,8 @@ NScrollView {
               tracking: true
               visible: row.modelData.installed
               text: "INSTALLED"
-              color: Colors.labelText
-              size: NText.Size.LabelXs
+              color: Colors.hintText
+              size: NText.Size.Caption
             }
           }
         }
@@ -137,8 +137,8 @@ NScrollView {
       NText {
         visible: !Plugins.fetching && Plugins.availablePlugins.length === 0 && Settings.data.plugins.sources.length > 0
         text: "No plugins found. Try Refresh."
-        color: Colors.labelText
-        size: NText.Size.BodySm
+        color: Colors.hintText
+        size: NText.Size.BodyLg
       }
 
       Repeater {

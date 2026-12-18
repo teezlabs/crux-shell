@@ -87,7 +87,7 @@ Flow {
         id: chipLabel
         anchors.centerIn: parent
         text: root.uppercase ? String(chip.modelData.label).toUpperCase() : chip.modelData.label
-        size: NText.Size.LabelXs
+        size: NText.Size.Caption
         tracking: true
         color: chip.on ? Colors.primary : Colors.surfaceTextMuted
       }

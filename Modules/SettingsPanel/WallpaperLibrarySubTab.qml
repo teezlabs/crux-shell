@@ -64,8 +64,8 @@ NScrollView {
 
           NText {
             text: root.files.length + " found"
-            color: Colors.labelText
-            size: NText.Size.Caption
+            color: Colors.hintText
+            size: NText.Size.Body
           }
         }
 
@@ -132,8 +132,8 @@ NScrollView {
         NText {
           visible: root.files.length === 0
           text: "No images found in this directory."
-          color: Colors.labelText
-          size: NText.Size.BodySm
+          color: Colors.hintText
+          size: NText.Size.BodyLg
         }
       }
 
@@ -145,8 +145,8 @@ NScrollView {
         }
         NText {
           text: "Dismiss the browser (SUPER+W) once a wallpaper is applied"
-          color: Colors.labelText
-          size: NText.Size.Caption
+          color: Colors.hintText
+          size: NText.Size.Body
         }
       }
     }
@@ -162,8 +162,8 @@ NScrollView {
         }
         NText {
           text: "Pick a new wallpaper automatically"
-          color: Colors.labelText
-          size: NText.Size.Caption
+          color: Colors.hintText
+          size: NText.Size.Body
         }
       }
 
@@ -178,14 +178,14 @@ NScrollView {
           NText {
             tracking: true
             text: "CYCLE INTERVAL"
-            color: Colors.labelText
-            size: NText.Size.LabelXs
+            color: Colors.hintText
+            size: NText.Size.Caption
             Layout.fillWidth: true
           }
           NText {
             text: Settings.data.wallpaper.autoCycleMinutes + " min"
             color: Colors.surfaceText
-            size: NText.Size.BodySm
+            size: NText.Size.BodyLg
           }
         }
 
@@ -208,8 +208,8 @@ NScrollView {
         NText {
           tracking: true
           text: "ORDER"
-          color: Colors.labelText
-          size: NText.Size.LabelXs
+          color: Colors.hintText
+          size: NText.Size.Caption
         }
 
         Item {
@@ -249,7 +249,7 @@ NScrollView {
               anchors.centerIn: parent
               text: orderPill.modelData.label
               color: orderPill.selected ? Colors.primary : Colors.surfaceText
-              size: NText.Size.LabelXs
+              size: NText.Size.Caption
             }
 
             HoverHandler {
@@ -314,14 +314,14 @@ NScrollView {
           NText {
             tracking: true
             text: "DURATION"
-            color: Colors.labelText
-            size: NText.Size.LabelXs
+            color: Colors.hintText
+            size: NText.Size.Caption
             Layout.fillWidth: true
           }
           NText {
             text: Settings.data.wallpaper.transitionDuration + " ms"
             color: Colors.surfaceText
-            size: NText.Size.BodySm
+            size: NText.Size.BodyLg
           }
         }
 
@@ -344,14 +344,14 @@ NScrollView {
           NText {
             tracking: true
             text: "EDGE SMOOTHNESS"
-            color: Colors.labelText
-            size: NText.Size.LabelXs
+            color: Colors.hintText
+            size: NText.Size.Caption
             Layout.fillWidth: true
           }
           NText {
             text: Settings.data.wallpaper.transitionEdgeSmoothness.toFixed(2)
             color: Colors.surfaceText
-            size: NText.Size.BodySm
+            size: NText.Size.BodyLg
           }
         }
 
@@ -376,8 +376,8 @@ NScrollView {
         NText {
           tracking: true
           text: "API KEY"
-          color: Colors.labelText
-          size: NText.Size.LabelXs
+          color: Colors.hintText
+          size: NText.Size.Caption
         }
         Item {
           Layout.fillWidth: true
@@ -401,7 +401,7 @@ NScrollView {
             echoMode: activeFocus ? TextInput.Normal : TextInput.Password
             color: Colors.surfaceText
             font.family: Tokens.fontFamily
-            font.pixelSize: Tokens.bodySmSize
+            font.pixelSize: Tokens.bodySize
             selectByMouse: true
             onEditingFinished: Settings.data.wallpaper.wallhavenApiKey = text
 
@@ -409,8 +409,8 @@ NScrollView {
               anchors.verticalCenter: parent.verticalCenter
               visible: parent.text === "" && !parent.activeFocus
               text: "wallhaven.cc/settings/account"
-              color: Colors.labelText
-              size: NText.Size.BodySm
+              color: Colors.hintText
+              size: NText.Size.BodyLg
             }
           }
         }

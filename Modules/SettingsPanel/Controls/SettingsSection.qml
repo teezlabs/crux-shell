@@ -23,13 +23,14 @@ ColumnLayout {
       visible: root.title !== ""
       text: root.title
       color: Colors.primary
+      size: NText.Size.BodyLg
     }
 
     NText {
       visible: root.description !== ""
       text: root.description
-      color: Colors.labelText
-      size: NText.Size.Caption
+      color: Colors.hintText
+      size: NText.Size.Body
       wrapMode: Text.WordWrap
       Layout.fillWidth: true
     }

@@ -45,9 +45,9 @@ Item {
     id: placeholder
     anchors.fill: input
     visible: input.text === "" && !input.activeFocus
-    size: NText.Size.BodySm
+    size: root.flat ? NText.Size.Body : NText.Size.BodySm
     mono: root.mono
-    color: Colors.disabledText
+    color: root.flat ? Colors.labelText : Colors.disabledText
     verticalAlignment: Text.AlignVCenter
   }
 
@@ -62,7 +62,7 @@ Item {
     selectionColor: Colors.primaryContainer
     selectedTextColor: Colors.primaryContainerText
     font.family: root.fontFamily !== "" ? root.fontFamily : (root.mono ? Tokens.monoFontFamily : Tokens.fontFamily)
-    font.pixelSize: Tokens.bodySmSize
+    font.pixelSize: root.flat ? Tokens.bodySize : Tokens.bodySmSize
     selectByMouse: true
     onEditingFinished: root.editingFinished()
     onAccepted: root.accepted()

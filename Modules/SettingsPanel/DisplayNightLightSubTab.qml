@@ -57,8 +57,8 @@ NScrollView {
       }
       NText {
         text: Weather.hasLocation ? "Real sunrise/sunset for " + Weather.cityName : "Resolving location…"
-        color: Colors.labelText
-        size: NText.Size.Caption
+        color: Colors.hintText
+        size: NText.Size.Body
       }
     }
 
@@ -78,8 +78,8 @@ NScrollView {
       }
       NText {
         text: Settings.data.nightLight.nightTemp + "K"
-        color: Colors.labelText
-        size: NText.Size.BodySm
+        color: Colors.hintText
+        size: NText.Size.BodyLg
       }
     }
 
@@ -99,8 +99,8 @@ NScrollView {
       }
       NText {
         text: Settings.data.nightLight.dayTemp + "K"
-        color: Colors.labelText
-        size: NText.Size.BodySm
+        color: Colors.hintText
+        size: NText.Size.BodyLg
       }
     }
   }

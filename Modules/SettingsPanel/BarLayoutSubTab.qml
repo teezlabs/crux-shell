@@ -34,8 +34,8 @@ NScrollView {
 
         NText {
           text: "Density presets:"
-          color: Colors.labelText
-          size: NText.Size.Caption
+          color: Colors.hintText
+          size: NText.Size.Body
         }
 
         Repeater {
@@ -73,7 +73,7 @@ NScrollView {
               anchors.centerIn: parent
               text: densityTile.modelData.label
               color: Colors.surfaceText
-              size: NText.Size.LabelXs
+              size: NText.Size.Caption
             }
 
             HoverHandler {
@@ -141,8 +141,8 @@ NScrollView {
         }
         NText {
           text: "Share one surface instead of outlining every widget"
-          color: Colors.labelText
-          size: NText.Size.Caption
+          color: Colors.hintText
+          size: NText.Size.Body
         }
       }
 
@@ -154,8 +154,8 @@ NScrollView {
         }
         NText {
           text: "Off puts the bar flush with the screen edge"
-          color: Colors.labelText
-          size: NText.Size.Caption
+          color: Colors.hintText
+          size: NText.Size.Body
         }
       }
 

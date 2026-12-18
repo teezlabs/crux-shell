@@ -255,9 +255,9 @@ NPanelWindow {
       // Pinned with min and max (docs/qml-gotchas.md).
       SettingsSidebar {
         id: sidebar
-        Layout.preferredWidth: 232
-        Layout.minimumWidth: 232
-        Layout.maximumWidth: 232
+        Layout.preferredWidth: 256
+        Layout.minimumWidth: 256
+        Layout.maximumWidth: 256
         Layout.fillHeight: true
 
         tabs: root.tabs

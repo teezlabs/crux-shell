@@ -63,8 +63,8 @@ NScrollView {
       }
       NText {
         text: "Use the time an app asks for, when it gives one"
-        color: Colors.labelText
-        size: NText.Size.Caption
+        color: Colors.hintText
+        size: NText.Size.Body
         wrapMode: Text.WordWrap
         Layout.fillWidth: true
       }

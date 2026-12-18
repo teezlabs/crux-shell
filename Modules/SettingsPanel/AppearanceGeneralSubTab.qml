@@ -33,8 +33,8 @@ NScrollView {
       NText {
         readonly property bool installed: FontService.families.indexOf(Settings.data.ui.fontFamily) !== -1
         text: installed ? "✓ installed" : "not installed — falls back"
-        color: installed ? Colors.primary : Colors.labelText
-        size: NText.Size.Caption
+        color: installed ? Colors.primary : Colors.hintText
+        size: NText.Size.Body
       }
     }
 
@@ -56,8 +56,8 @@ NScrollView {
 
       NText {
         text: "Keybinds and commands"
-        color: Colors.labelText
-        size: NText.Size.Caption
+        color: Colors.hintText
+        size: NText.Size.Body
       }
     }
 
@@ -74,8 +74,8 @@ NScrollView {
 
       NText {
         text: "Leave empty for the Arch logo"
-        color: Colors.labelText
-        size: NText.Size.Caption
+        color: Colors.hintText
+        size: NText.Size.Body
       }
     }
 
@@ -151,8 +151,8 @@ NScrollView {
 
       NText {
         text: "Click a corner to change it"
-        color: Colors.labelText
-        size: NText.Size.Caption
+        color: Colors.hintText
+        size: NText.Size.Body
       }
     }
   }

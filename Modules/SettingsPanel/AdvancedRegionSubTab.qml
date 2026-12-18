@@ -29,8 +29,8 @@ NScrollView {
 
       NText {
         text: "Qt date/time format, e.g. HH:mm or h:mm AP"
-        color: Colors.labelText
-        size: NText.Size.Caption
+        color: Colors.hintText
+        size: NText.Size.Body
       }
     }
 
@@ -47,8 +47,8 @@ NScrollView {
 
       NText {
         text: "Shown uppercased, e.g. WED 25 AUG"
-        color: Colors.labelText
-        size: NText.Size.Caption
+        color: Colors.hintText
+        size: NText.Size.Body
       }
     }
 

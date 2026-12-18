@@ -106,7 +106,7 @@ NScrollView {
             NText {
               text: swatch.modelData.name
               color: Colors.surfaceText
-              size: NText.Size.BodySm
+              size: NText.Size.BodyLg
             }
           }
 
@@ -148,9 +148,9 @@ NScrollView {
 
           NText {
             text: fieldRow.modelData.label
-            color: Colors.labelText
-            size: NText.Size.BodySm
-            Layout.preferredWidth: 110
+            color: Colors.hintText
+            size: NText.Size.BodyLg
+            Layout.preferredWidth: 190
           }
 
           Item {

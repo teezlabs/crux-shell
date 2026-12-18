@@ -31,8 +31,8 @@ NScrollView {
 
     NText {
       text: "For scrolling and the volume keys"
-      color: Colors.labelText
-      size: NText.Size.Caption
+      color: Colors.hintText
+      size: NText.Size.Body
       wrapMode: Text.WordWrap
       Layout.fillWidth: true
     }
@@ -45,8 +45,8 @@ NScrollView {
       }
       NText {
         text: "Let scrolling and the volume keys go up to 150%"
-        color: Colors.labelText
-        size: NText.Size.Caption
+        color: Colors.hintText
+        size: NText.Size.Body
         wrapMode: Text.WordWrap
         Layout.fillWidth: true
       }

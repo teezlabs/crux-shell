@@ -209,8 +209,8 @@ Item {
         anchors.rightMargin: Tokens.spaceSm
         anchors.verticalCenter: parent.verticalCenter
         text: tile.modelData.label
-        size: NText.Size.BodySm
-        color: root.openIndex === tile.index ? Colors.primary : (tile.off ? Colors.labelText : Colors.surfaceText)
+        size: NText.Size.Body
+        color: root.openIndex === tile.index ? Colors.primary : (tile.off ? Colors.hintText : Colors.surfaceText)
       }
 
       Row {
@@ -223,13 +223,13 @@ Item {
         TileButton {
           visible: !!tile.modelData.options
           name: "settings"
-          color: hovered || root.openIndex === tile.index ? Colors.primary : Colors.labelText
+          color: hovered || root.openIndex === tile.index ? Colors.primary : Colors.hintText
           onClicked: root.optionsRequested(tile.index)
         }
         TileButton {
           visible: root.removable && tileHover.hovered && root.group.source === null
           name: "close"
-          color: hovered ? Colors.error : Colors.labelText
+          color: hovered ? Colors.error : Colors.hintText
           onClicked: Qt.callLater(root.removed, tile.index)
         }
         FlatToggle {
