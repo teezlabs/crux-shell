@@ -15,6 +15,8 @@ ColumnLayout {
   property string activePage: ""
   property var targetScreen: null
   property string screenName: ""
+  // Whether the window is showing; plugin pages only sample while it is.
+  property bool open: false
 
   readonly property string path: panel.activePage === "" ? panel.activeTab : panel.activeTab + "/" + panel.activePage
   // Every page in sidebar order, as {path, title}.
@@ -347,6 +349,8 @@ ColumnLayout {
         active: panel.path === "plugins/plugin:" + modelData
         visible: active
         source: Plugins.path(modelData, "settings")
+        onLoaded: if (item.active !== undefined)
+          item.active = Qt.binding(() => panel.open)
       }
     }
 

@@ -1,0 +1,6 @@
+{
+  "id": "Tailscale",
+  "label": "Tailscale",
+  "description": "Your tailnet's devices, and the Control Center's VPN button for Tailscale.",
+  "symbol": "vpn_lock"
+}

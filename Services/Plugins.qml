@@ -20,7 +20,8 @@ Singleton {
       "controlCenter": "ControlCenter.qml",
       "desktop": "Desktop.qml",
       "popup": "BarPopup.qml",
-      "settings": "SettingsPage.qml"
+      "settings": "SettingsPage.qml",
+      "service": "Service.qml"
     })
 
   // {id: {label, description, symbol, dir, slots, included, error}}
@@ -40,10 +41,14 @@ Singleton {
   }
 
   function has(id, slot) {
-    return isInstalled(id) && entries[id].slots.indexOf(slot) !== -1 && (!entries[id].included || isEnabled(id));
+    return isInstalled(id) && entries[id].slots.indexOf(slot) !== -1 && (isEnabled(id) || !needsSwitch(id, slot));
   }
 
-  // Only included plugins have a switch; installing a plugin is what turns the others on.
+  // Installing a plugin turns it on, except its Service.qml: that runs by itself, so it waits for a switch.
+  function needsSwitch(id, slot) {
+    return entries[id].included || slot === "service";
+  }
+
   function isEnabled(id) {
     return Settings.data.plugins.enabled.indexOf(id) !== -1;
   }
@@ -77,34 +82,42 @@ Singleton {
     return id.charAt(0).toLowerCase() + id.slice(1);
   }
 
-  // One-time: Hue and Homelab were built in, so whoever used them keeps them, settings included.
-  function adoptIncluded() {
+  // Once per plugin that used to be built in: whoever used it keeps it, settings included.
+  function _adopt(id, used, config) {
     const p = Settings.data.plugins;
-    if (p.adopted)
-      return;
-    p.adopted = true;
-    const hue = Settings.data.hue;
-    const lab = Settings.data.homelab;
-    if (hue.username !== "" || JSON.stringify([p.config, Settings.data.bar.widgets.left, Settings.data.bar.widgets.center, Settings.data.bar.widgets.right, Settings.data.bar.screenOverrides]).indexOf('"id":"Hue"') !== -1) {
-      root.save("Hue", {
+    if (p.adoptedIds.indexOf(id) !== -1)
+      return false;
+    p.adoptedIds = Array.from(p.adoptedIds).concat([id]);
+    if (!used || isEnabled(id) || p.config[id])
+      return false;
+    if (config)
+      root.save(id, config);
+    p.enabled = Array.from(p.enabled).concat([id]);
+    return true;
+  }
+
+  function adoptIncluded() {
+    const d = Settings.data;
+    const hue = d.hue;
+    const lab = d.homelab;
+    const cc = d.controlCenter;
+    const onBar = JSON.stringify([d.bar.widgets.left, d.bar.widgets.center, d.bar.widgets.right, d.bar.screenOverrides]).indexOf('"id":"Hue"') !== -1;
+    root._adopt("Hue", hue.username !== "" || onBar, {
                   "bridgeIp": hue.bridgeIp,
                   "username": hue.username,
                   "selectedGroupId": hue.selectedGroupId,
                   "selectedGroupName": hue.selectedGroupName
                 });
-      p.enabled = Array.from(p.enabled).concat(["Hue"]);
-    }
-    if (lab.hosts.length > 0) {
-      root.save("Homelab", {
-                  "hosts": Array.from(lab.hosts),
-                  "dashboardUrl": lab.dashboardUrl
-                });
-      p.enabled = Array.from(p.enabled).concat(["Homelab"]);
-      const cc = Settings.data.controlCenter;
+    if (root._adopt("Homelab", lab.hosts.length > 0, {
+                      "hosts": Array.from(lab.hosts),
+                      "dashboardUrl": lab.dashboardUrl
+                    })) {
       cc.cardOrder = Array.from(cc.cardOrder).map(id => id === "homelab" ? "plugin:Homelab" : id);
       if (cc.hiddenCards.indexOf("homelab") === -1)
         Settings.addCcItem("plugins", "Homelab");
     }
+    // The VPN button and tile fell back to Tailscale.
+    root._adopt("Tailscale", cc.shortcuts.indexOf("Vpn") !== -1 || cc.toggles.indexOf("Tailscale") !== -1, null);
   }
 
   function idsFor(slot) {
@@ -173,6 +186,30 @@ Singleton {
         }
       }
       root.entries = out;
+    }
+  }
+
+  // {id: the loaded Service.qml}
+  property var services: ({})
+
+  Instantiator {
+    model: ScriptModel {
+      values: root.idsFor("service")
+    }
+    delegate: Loader {
+      id: serviceLoader
+      required property string modelData
+      source: root.path(modelData, "service")
+      function publish(service) {
+        const next = Object.assign({}, root.services);
+        if (service)
+          next[serviceLoader.modelData] = service;
+        else
+          delete next[serviceLoader.modelData];
+        root.services = next;
+      }
+      onLoaded: serviceLoader.publish(serviceLoader.item)
+      Component.onDestruction: serviceLoader.publish(null)
     }
   }
 

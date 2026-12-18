@@ -114,7 +114,7 @@ Item {
     { "label": "Session menu actions", "description": "Which power actions show, their names, your own actions, and which need a confirm tap", "tab": "lockPower", "subTab": "powerMenu", "keywords": "power lock suspend logout reboot shutdown confirm custom command rename" },
 
     // ---- Plugins ----
-    { "label": "Plugins", "description": "Discovered and enabled local plugins", "tab": "plugins", "subTab": "installed", "keywords": "extensions add hue philips lights homelab servers ping" },
+    { "label": "Plugins", "description": "Discovered and enabled local plugins", "tab": "plugins", "subTab": "installed", "keywords": "extensions add hue philips lights homelab servers ping tailscale tailnet vpn" },
 
     // ---- About ----
     { "label": "About crux", "description": "Version, config paths, restart the shell", "tab": "about", "subTab": "", "keywords": "version info restart reload" },

@@ -122,6 +122,13 @@ NScrollView {
               elide: Text.ElideMiddle
               Layout.fillWidth: true
             }
+
+            // Its background service; everything else runs only when used.
+            FlatToggle {
+              visible: !row.entry.error && row.entry.slots.indexOf("service") !== -1
+              checked: Plugins.isEnabled(row.modelData)
+              onToggled: checked => Plugins.setEnabled(row.modelData, checked)
+            }
           }
         }
       }

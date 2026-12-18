@@ -292,6 +292,7 @@ NPanelWindow {
         tabs: root.tabs
         activeTab: root.activeTab
         activePage: root.activePage
+        open: root.visible
         onNavigate: (tab, page) => root.goTo(tab, page)
         onCloseRequested: root.visible = false
         targetScreen: root.targetScreen

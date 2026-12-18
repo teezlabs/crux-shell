@@ -919,7 +919,9 @@ Hue and Homelab became plugins on 2026-12-18, since most people have neither. Th
 
 They needed three things plugins didn't have. `BarPopup.qml` becomes a `SlideCard` in `PopupHost`, and `SettingsPage.qml` a page under Plugins; both load only while opened, which keeps the rule that installing a plugin runs none of its code. `Plugins.config()` and `Plugins.save()` store settings in one `var` map, since a `JsonObject` can't grow a property per plugin. Open plugin popups are counted in `PopupHost.pluginsOpen`, changed by each card as it opens, closes or is destroyed, because `anyOpen` drives the input mask and can't name a `Repeater`'s items.
 
-`Plugins.adoptIncluded()` runs once. It turns the plugins on for anyone who had a paired bridge, a Hue widget or homelab hosts, and copies their settings. The old `hue` and `homelab` settings stay in the file, so going back to an older crux still works.
+Tailscale followed the same day. The Control Center's VPN button fell back to it, so plugins got a `Service.qml`: an object that lives while the plugin is on. `Services/Vpn.qml` uses the first one that offers `vpn` and doesn't know Tailscale by name. A service is the only part of a plugin that runs unasked, so a local plugin's waits for a switch too.
+
+`Plugins.adoptIncluded()` runs once per plugin that used to be built in, tracked in `adoptedIds`. It turns a plugin on for anyone who had a paired bridge or Hue widget, homelab hosts, or the VPN button or tile, and copies their settings. The old `hue` and `homelab` settings stay in the file, so going back to an older crux still works.
 
 ## Closed cards flashed when the bar changed edge
 

@@ -76,10 +76,11 @@ sudo -n efibootmgr --bootnext 0000 && systemctl reboot
 
 ## Plugins
 
-Crux includes two plugins. Turn them on in Plugins → Installed:
+Crux includes three plugins. Turn them on in Plugins → Installed:
 
 - **Philips Hue:** a bar button and popup for a room's lights. Pair the bridge on its page, then add it in Bar → Widgets
 - **Homelab:** a Control Center card that shows which of your servers are online
+- **Tailscale:** your devices and their addresses, the common switches, and the Control Center's VPN button. Run `sudo tailscale set --operator=$USER` once so it can connect and disconnect without a password
 
 A plugin adds your own widgets to crux. Make a directory `~/.config/crux/plugins/<name>/` with:
 
@@ -93,6 +94,7 @@ A plugin adds your own widgets to crux. Make a directory `~/.config/crux/plugins
 | `Desktop.qml` | A card on the desktop that moves and resizes like the built-in ones | Desktop → Widgets |
 | `BarPopup.qml` | A popup that opens from the bar | Nothing to turn on; your widget opens it |
 | `SettingsPage.qml` | A page under Plugins in the settings panel | Nothing to turn on |
+| `Service.qml` | Nowhere: it runs in the background | The switch in Plugins → Installed |
 
 It then shows up in Plugins → Installed. Press Rescan there after adding a file.
 
@@ -103,5 +105,7 @@ Crux fills in these properties if the file's root item declares them:
 - `BarPopup.qml`: `property bool active`, true while it's open, `property var screen`, `property real cardWidth` (300 by default) and `signal requestClose`. Its name is the plugin id with a lowercase first letter: open it with `Popups.openFrom("myWidget", screen, x, y, width, height)`, or from a keybind with `qs ipc -c crux call myWidget toggle`
 
 To save settings, call `Plugins.save("my-widget", {"key": value})` (from `qs.Services`) and bind to `Plugins.config("my-widget").key`. For state the files share, add a `qmldir` with `singleton MyState 1.0 MyState.qml` and `import "."`. The included plugins in crux's `plugins/` directory are working examples.
+- `SettingsPage.qml`: `property bool active`, true while the page is open
+- `Service.qml`: a `QtObject`. If it has a `vpn` property, the Control Center's VPN button uses it when NetworkManager has no VPN. That object needs `available`, `active`, `busy` and `watched` properties and `refresh()` and `toggle()` functions
 
 Plugins → Sources takes git repos to browse in Plugins → Get plugins. A source needs a `registry.json` at its root, `{"plugins": [{"id": "...", "label": "...", "description": "..."}]}`, with each plugin in a subdirectory named after its id.

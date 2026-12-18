@@ -19,17 +19,17 @@ Item {
 
   // Set from the card's shown state; system stats are sampled only while open.
   property bool active: false
-  // System stats and Tailscale are sampled only while open.
+  // System stats and the VPN are sampled only while open.
   onActiveChanged: {
     if (!active)
       root.page = "";
     const step = active ? 1 : -1;
     SystemStats.fullWatchers += step;
-    Tailscale.watchers += step;
+    Vpn.watchers += step;
   }
   Component.onDestruction: if (active) {
     SystemStats.fullWatchers--;
-    Tailscale.watchers--;
+    Vpn.watchers--;
   }
   // This card's monitor, for opening other surfaces on the same screen.
   property var targetScreen: null

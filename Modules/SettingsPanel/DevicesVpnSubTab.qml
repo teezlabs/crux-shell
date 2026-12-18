@@ -76,7 +76,7 @@ NScrollView {
 
         NText {
           visible: root.vpnList.length === 0
-          text: "No VPN connections set up in NetworkManager."
+          text: "No VPN connections set up in NetworkManager. For Tailscale, turn on its plugin."
           color: Colors.hintText
           size: NText.Size.BodyLg
         }

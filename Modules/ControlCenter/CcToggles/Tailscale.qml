@@ -14,6 +14,6 @@ CcTile {
   active: Vpn.active
   available: Vpn.available
 
-  Component.onCompleted: Tailscale.refresh()
+  Component.onCompleted: Vpn.refresh()
   onTapped: Vpn.toggle()
 }
