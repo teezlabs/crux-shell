@@ -428,21 +428,20 @@ Singleton {
     }
   }
 
-  Instantiator {
-    id: groupInstantiator
-    model: root.groupsData
-    delegate: Group {}
+  Component {
+    id: groupComponent
+    Group {}
+  }
 
-    onObjectAdded: (index, object) => {
-      var arr = root.groups.slice();
-      arr.splice(index, 0, object);
-      root.groups = arr;
-    }
-    onObjectRemoved: (index, object) => {
-      var arr = root.groups.slice();
-      arr.splice(index, 1);
-      root.groups = arr;
-    }
+  // Built in full, then published once. Publishing each group as an Instantiator made it rebuilt the lists showing them
+  // in the middle of that, which crashed Qt while pairing with the settings page open (docs/design-notes.md).
+  function _rebuildGroups(): void {
+    const old = root.groups;
+    root.groups = root.groupsData.map(d => groupComponent.createObject(root, {
+                                                                        "modelData": d
+                                                                      }));
+    for (const group of old)
+      group.destroy();
   }
 
   // Settings load async, so paired flips true after startup; network may lag too.
@@ -455,7 +454,10 @@ Singleton {
     onTriggered: root.fetchGroups()
   }
 
-  onGroupsDataChanged: retryTimer.attempts = 0
+  onGroupsDataChanged: {
+    retryTimer.attempts = 0;
+    root._rebuildGroups();
+  }
 
   Component.onCompleted: {
     if (root.paired)

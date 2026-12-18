@@ -931,6 +931,10 @@ A closed `SlideCard` is collapsed on the axis it slides along and full size on t
 
 Changing a mapped bar's anchors makes Hyprland animate the layer from its old box to its new one, about 0.75 seconds at the default speed. Between a vertical and a horizontal edge the box in between is a large rectangle, the bar's buffer covers only a strip of it, and with a blur rule on `crux-bar` the rest fills with solid grey. So `shell.qml` slides the bar into its edge, unmaps it and its backdrop, switches `barPosition`, maps them again and slides the bar out. Hyprland's default fade for a mapping layer was tried first, and read as slow and generic; `Services/HyprRules.qml` turns it off for the bar. It only shows on a real compositor: it was reproduced in a nested Hyprland with a headless output, by taking `grim` stills through the change.
 
+## Publishing a list of objects one at a time crashed Qt
+
+`HueBridge` kept its room objects in an `Instantiator` and copied each one into `groups` from `onObjectAdded`. Every copy rebuilt the settings page's `Repeater` while the `Instantiator` was still working, and on 2026-12-18 that read a room that had already been deleted: a segfault in `VDMListDelegateDataType::createMissingProperties`, right after pairing. It's a race; 480 pairings against a fake bridge didn't hit it again, so the evidence is the core dump. Build such a list completely with `Component.createObject`, assign it once, and only then destroy the old objects.
+
 ## What's new
 
 The popup shows hand-written notes from `Assets/whats-new.json`, not GitHub's generated ones, which list PR titles. The file ships with the code, so it needs no network and can't describe a version you don't have. Entries are keyed by an `id` rather than the version, because `pkgver` is only raised at release time and `crux-shell-git` users are always between versions. It opens once, on the focused monitor, marks itself seen as soon as it opens, and stays away from first runs and fullscreen windows.
