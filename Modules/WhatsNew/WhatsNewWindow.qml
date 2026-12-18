@@ -15,13 +15,14 @@ NPanelWindow {
 
   property bool focusedHere: !!Hyprland.focusedMonitor && !!root.targetScreen && Hyprland.focusedMonitor.name === root.targetScreen.name
   property bool fullscreenHere: !!Hyprland.focusedWorkspace && Hyprland.focusedWorkspace.hasFullscreen
-  readonly property bool wanted: WhatsNew.unseen && !WhatsNew.offered && root.focusedHere
+  readonly property bool wanted: WhatsNew.unseen && root.focusedHere
+  property bool _shown: false
 
   onWantedChanged: root.offer()
   Component.onCompleted: root.offer()
 
   function offer(): void {
-    if (!root.wanted)
+    if (!root.wanted || WhatsNew.offered)
       return;
     WhatsNew.offered = true;
     // Not over a game or a film; the next start offers it again.
@@ -29,8 +30,13 @@ NPanelWindow {
       root.visible = true;
   }
 
-  onVisibleChanged: if (root.visible)
-    WhatsNew.markSeen()
+  // Seen once it's closed, so a restart while it's open shows it again.
+  onVisibleChanged: {
+    if (root.visible)
+      root._shown = true;
+    else if (root._shown)
+      WhatsNew.markSeen();
+  }
 
   function openPage(page: string): void {
     root.visible = false;
