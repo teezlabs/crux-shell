@@ -36,9 +36,15 @@ NPanelWindow {
   }
 
   // The sub-tab is set first: SettingsContent resets a tab to its first page when it opens with none.
+  // Clearing it before that makes a repeat jump to the same sub-tab register as a change.
+  function goTo(tab, subTab) {
+    root.jumpSubTab = "";
+    root.jumpSubTab = subTab;
+    root.activeTab = tab;
+  }
+
   function jumpToSearchHit(entry) {
-    root.jumpSubTab = entry.subTab || "";
-    root.activeTab = entry.tab;
+    root.goTo(entry.tab, entry.subTab || "");
     root.searchQuery = "";
   }
 
@@ -63,25 +69,11 @@ NPanelWindow {
       "description": "Your theme at a glance, quick switches and shortcuts"
     },
     {
-      "id": "general",
-      "label": "General",
-      "section": "",
-      "icon": "preferences-system",
-      "description": "Clock format, scrolling and keybinds"
-    },
-    {
-      "id": "appearance",
-      "label": "Appearance",
+      "id": "look",
+      "label": "Look",
       "section": "Personalize",
       "icon": "draw-brush",
-      "description": "Fonts, scale, window corners and color presets"
-    },
-    {
-      "id": "wallpaper",
-      "label": "Wallpaper",
-      "section": "Personalize",
-      "icon": "viewimage",
-      "description": "Wallpaper library, Wallhaven, theme generation and transitions"
+      "description": "Wallpaper, colors, fonts and window corners"
     },
     {
       "id": "bar",
@@ -92,7 +84,7 @@ NPanelWindow {
     },
     {
       "id": "desktopWidgets",
-      "label": "Desktop Widgets",
+      "label": "Desktop",
       "section": "Personalize",
       "icon": "widget-alternatives",
       "description": "Clock, music and weather cards on the desktop"
@@ -106,114 +98,78 @@ NPanelWindow {
     },
     {
       "id": "launcher",
-      "label": "Launcher",
+      "label": "Launcher & Clipboard",
       "section": "Shell",
       "icon": "view-grid",
-      "description": "The app launcher and clipboard history"
+      "description": "App search, its prefixes, and clipboard history"
     },
     {
       "id": "notifications",
       "label": "Notifications",
       "section": "Shell",
       "icon": "notifications",
-      "description": "Popups, how long they stay, and history"
+      "description": "Popups, how long they stay, history and the volume overlay"
     },
     {
-      "id": "osd",
-      "label": "OSD",
-      "section": "Shell",
-      "icon": "player-volume",
-      "description": "The volume overlay: where it shows and for how long"
-    },
-    {
-      "id": "audio",
-      "label": "Audio",
+      "id": "soundDisplay",
+      "label": "Sound & Display",
       "section": "System",
       "icon": "audio-volume-high",
-      "description": "Volume, output and input devices, and media"
+      "description": "Volume, audio devices, monitors, brightness and night light"
     },
     {
-      "id": "display",
-      "label": "Display",
-      "section": "System",
-      "icon": "monitor",
-      "description": "Monitors, brightness and night light"
-    },
-    {
-      "id": "connections",
-      "label": "Connections",
+      "id": "devices",
+      "label": "Network & Devices",
       "section": "System",
       "icon": "network-wireless",
-      "description": "Saved Wi-Fi networks, Bluetooth and the Hue bridge"
+      "description": "Wi-Fi, Bluetooth, VPN, Hue lights, keyboard and scrolling"
     },
     {
-      "id": "peripherals",
-      "label": "Peripherals",
+      "id": "lockPower",
+      "label": "Lock & Power",
       "section": "System",
-      "icon": "input-mouse",
-      "description": "Keyboard, lock keys and VPN connections"
-    },
-    {
-      "id": "systemMonitor",
-      "label": "System Monitor",
-      "section": "System",
-      "icon": "office-chart-line",
-      "description": "How often stats are sampled and when they turn to warnings"
-    },
-    {
-      "id": "updates",
-      "label": "Updates",
-      "section": "System",
-      "icon": "system-software-update",
-      "description": "How updates are checked and the commands that run them"
-    },
-    {
-      "id": "lockScreen",
-      "label": "Lock Screen",
-      "section": "Session",
       "icon": "system-lock-screen",
-      "description": "Clock, wallpaper, status row and which monitors lock"
+      "description": "Lock screen, idle timeouts and the power menu"
     },
     {
-      "id": "idle",
-      "label": "Idle",
-      "section": "Session",
-      "icon": "chronometer",
-      "description": "Screen off, lock and suspend timeouts, and custom idle commands"
-    },
-    {
-      "id": "sessionMenu",
-      "label": "Session Menu",
-      "section": "Session",
-      "icon": "system-shutdown",
-      "description": "Which power actions show and which ask to confirm"
-    },
-    {
-      "id": "hooks",
-      "label": "Hooks",
-      "section": "Advanced",
-      "icon": "code-context",
-      "description": "Commands that run when the shell does something"
-    },
-    {
-      "id": "plugins",
-      "label": "Plugins",
-      "section": "Advanced",
-      "icon": "plugins",
-      "description": "Installed and discovered bar plugins and their sources"
+      "id": "advanced",
+      "label": "Advanced",
+      "section": "System",
+      "icon": "preferences-system",
+      "description": "Region and units, keybinds, system stats, updates, hooks and plugins"
     },
     {
       "id": "about",
       "label": "About",
-      "section": "Advanced",
+      "section": "System",
       "icon": "help-about",
       "description": "Version, build and links"
     }
   ]
 
+  // Ids openTab takes for what is now a subtab, so keybinds and scripts keep working.
+  readonly property var tabAliases: ({
+    "general": ["advanced", "region"],
+    "appearance": ["look", "interface"],
+    "wallpaper": ["look", "library"],
+    "osd": ["notifications", "osd"],
+    "audio": ["soundDisplay", "volume"],
+    "display": ["soundDisplay", "brightness"],
+    "connections": ["devices", "wifi"],
+    "peripherals": ["devices", "keyboard"],
+    "systemMonitor": ["advanced", "stats"],
+    "updates": ["advanced", "updates"],
+    "lockScreen": ["lockPower", "lockScreen"],
+    "idle": ["lockPower", "idle"],
+    "sessionMenu": ["lockPower", "powerMenu"],
+    "hooks": ["advanced", "hooks/general"],
+    "plugins": ["advanced", "plugins/installed"]
+  })
+
   // NPanelWindow's IPC target and Popups.openTab both forward here.
   function openTab(tab) {
-    activeTab = tab;
+    const target = tabAliases[tab] || [tab, ""];
+    goTo(target[0], target[1]);
     visible = true;
   }
 

@@ -59,7 +59,7 @@ NScrollView {
 
   SettingsSection {
     title: "Presets"
-    description: "One-click full palette swap. Live-updated by wallpaper-derived theming too (see Wallpaper tab) — presets and manual edits below are both overwritten the next time a wallpaper is applied."
+    description: "One-click full palette swap. Live-updated by wallpaper-derived theming too (see Wallpaper colors) — presets and manual edits below are both overwritten the next time a wallpaper is applied."
 
     Flow {
       Layout.fillWidth: true

@@ -15,7 +15,7 @@ NScrollView {
 
   SettingsSection {
     title: "Region"
-    description: "Date/time format shown by the bar's Clock widget (a separate pair from the lock screen's own, under Lock Screen → Appearance)."
+    description: "The bar clock's time and date format, and the weather's temperature unit. The lock screen has its own clock format, under Lock & Power → Lock screen."
 
     SettingRow {
       label: "Time format"
@@ -52,22 +52,22 @@ NScrollView {
         size: NText.Size.Caption
       }
     }
-  }
-
-  SettingsSection {
-    title: "Input"
-    description: "Applied live via hyprctl — takes effect immediately, no reload needed."
 
     SettingRow {
-      label: "Reverse scrolling"
-      NToggle {
-        checked: Settings.data.general.reverseScroll
-        onToggled: checked => Settings.data.general.reverseScroll = checked
-      }
-      NText {
-        text: "Natural scroll direction (input:natural_scroll)"
-        color: Colors.labelText
-        size: NText.Size.Caption
+      label: "Temperature unit"
+
+      NSegmented {
+        model: [{
+            "key": "fahrenheit",
+            "label": "°F"
+          }, {
+            "key": "celsius",
+            "label": "°C"
+          }]
+        currentKey: Settings.data.controlCenter.tempUnit
+        tileWidth: 56
+        uppercase: false
+        onSelected: key => Settings.data.controlCenter.tempUnit = key
       }
     }
   }

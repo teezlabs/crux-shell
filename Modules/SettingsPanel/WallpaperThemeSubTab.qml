@@ -20,7 +20,7 @@ NScrollView {
 
     SettingsSection {
       title: "Theme generation"
-      description: "Whenever a wallpaper below is picked, derive the whole color scheme from it via matugen — the same colors the Appearance tab's manual pickers edit."
+      description: "Whenever a wallpaper below is picked, derive the whole color scheme from it via matugen — the same colors the manual pickers under Color presets edit."
 
       SettingRow {
         label: "Auto-theme"

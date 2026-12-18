@@ -4,12 +4,12 @@ import qs.Commons
 import qs.Services
 import qs.Widgets
 
-// Display tab: Monitors, Brightness and Night Light subtabs.
+// Sound & Display tab: audio and screen subtabs.
 ColumnLayout {
   id: root
   spacing: 14
 
-  property string subTab: "brightness"
+  property string subTab: "volume"
 
   property string initialSubTab: ""
   onInitialSubTabChanged: if (initialSubTab !== "")
@@ -69,20 +69,56 @@ ColumnLayout {
     Layout.fillWidth: true
     model: [
       {
+        "id": "volume",
+        "label": "Volume"
+      },
+      {
+        "id": "devices",
+        "label": "Audio devices"
+      },
+      {
+        "id": "media",
+        "label": "Media"
+      },
+      {
+        "id": "monitors",
+        "label": "Monitors"
+      },
+      {
         "id": "brightness",
         "label": "Brightness"
       },
       {
         "id": "nightLight",
-        "label": "Night Light"
-      },
-      {
-        "id": "monitors",
-        "label": "Monitors"
+        "label": "Night light"
       }
     ]
     activeId: root.subTab
     onActivated: id => root.subTab = id
+  }
+
+  AudioVolumeSubTab {
+    Layout.fillWidth: true
+    Layout.fillHeight: true
+    visible: root.subTab === "volume"
+  }
+
+  AudioDevicesSubTab {
+    Layout.fillWidth: true
+    Layout.fillHeight: true
+    visible: root.subTab === "devices"
+  }
+
+  AudioMediaSubTab {
+    Layout.fillWidth: true
+    Layout.fillHeight: true
+    visible: root.subTab === "media"
+  }
+
+  DisplayMonitorsSubTab {
+    Layout.fillWidth: true
+    Layout.fillHeight: true
+    visible: root.subTab === "monitors"
   }
 
   DisplayBrightnessSubTab {
@@ -95,11 +131,5 @@ ColumnLayout {
     Layout.fillWidth: true
     Layout.fillHeight: true
     visible: root.subTab === "nightLight"
-  }
-
-  DisplayMonitorsSubTab {
-    Layout.fillWidth: true
-    Layout.fillHeight: true
-    visible: root.subTab === "monitors"
   }
 }

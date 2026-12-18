@@ -139,7 +139,7 @@ crux has its own [greetd](https://sr.ht/~kennylevinsen/greetd/) login screen, dr
     hl.env("GBM_BACKEND", "nvidia-drm")
     ```
 
-3. Turn on **Wallpaper → Theme → Login screen** in settings, so every theme change copies the wallpaper and colors over.
+3. Turn on **Look → Wallpaper colors → Login screen** in settings, so every theme change copies the wallpaper and colors over.
 
 4. Switch display managers and reboot (swap `sddm` for yours):
 

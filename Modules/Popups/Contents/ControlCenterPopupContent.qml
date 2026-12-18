@@ -165,7 +165,7 @@ Item {
     else if (id === "Clipboard")
       Popups.open("clipboard", root.targetScreen);
     else if (id === "Wallpaper")
-      Popups.openTab("settings", root.targetScreen, "wallpaper");
+      Popups.openTab("settings", root.targetScreen, "look");
     else if (id === "Lock")
       Hooks.runSessionHook("lock", () => Quickshell.execDetached(["qs", "ipc", "-c", "crux", "call", "lockscreen", "lock"]));
     else if (id === "Launcher")

@@ -17,7 +17,7 @@ NScrollView {
 
   SettingsSection {
     title: "Plugins"
-    description: "Drop a directory containing manifest.json ({\"id\": \"...\", \"label\": \"...\"}) and at least one of these under the path below: Widget.qml (add it in Bar → Widgets), ControlCenter.qml (turn it on in Control Center → Cards) or Desktop.qml (turn it on in Desktop Widgets → General)."
+    description: "Drop a directory containing manifest.json ({\"id\": \"...\", \"label\": \"...\"}) and at least one of these under the path below: Widget.qml (add it in Bar → Widgets), ControlCenter.qml (turn it on in Control Center → Cards) or Desktop.qml (turn it on in Desktop → General)."
 
     RowLayout {
       Layout.fillWidth: true

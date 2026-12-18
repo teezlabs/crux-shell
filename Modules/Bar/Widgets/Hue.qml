@@ -5,7 +5,7 @@ import qs.Modules.Popups
 import qs.Modules.Bar.Extras
 import qs.Services
 
-// Hue bulb icon; control lives in the hue popup, pairing in Settings > Hue.
+// Hue bulb icon; control lives in the hue popup, pairing in Settings > Network & Devices > Hue.
 Item {
   id: root
 

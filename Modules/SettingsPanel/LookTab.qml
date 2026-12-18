@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import qs.Widgets
 
-// Wallpaper tab with three subtabs.
+// Look tab: wallpaper, colors, fonts and window corners.
 ColumnLayout {
   id: root
   spacing: 14
@@ -18,11 +18,19 @@ ColumnLayout {
     model: [
       {
         "id": "library",
-        "label": "Library"
+        "label": "Wallpaper"
       },
       {
         "id": "theme",
-        "label": "Theme"
+        "label": "Wallpaper colors"
+      },
+      {
+        "id": "presets",
+        "label": "Color presets"
+      },
+      {
+        "id": "interface",
+        "label": "Fonts & corners"
       },
       {
         "id": "transition",
@@ -43,6 +51,18 @@ ColumnLayout {
     Layout.fillWidth: true
     Layout.fillHeight: true
     visible: root.subTab === "theme"
+  }
+
+  AppearanceColorsSubTab {
+    Layout.fillWidth: true
+    Layout.fillHeight: true
+    visible: root.subTab === "presets"
+  }
+
+  AppearanceGeneralSubTab {
+    Layout.fillWidth: true
+    Layout.fillHeight: true
+    visible: root.subTab === "interface"
   }
 
   WallpaperTransitionSubTab {

@@ -197,10 +197,10 @@ ColumnLayout {
       onNavigate: (tab, subTab) => panel.navigate(tab, subTab)
     }
 
-    GeneralTab {
+    LookTab {
       anchors.fill: parent
-      visible: panel.activeTab === "general"
-      initialSubTab: panel.activeTab === "general" ? panel.jumpSubTab : ""
+      visible: panel.activeTab === "look"
+      initialSubTab: panel.activeTab === "look" ? panel.jumpSubTab : ""
     }
 
     BarTab {
@@ -210,37 +210,10 @@ ColumnLayout {
       initialSubTab: panel.activeTab === "bar" ? panel.jumpSubTab : ""
     }
 
-    AppearanceTab {
+    DesktopWidgetsTab {
       anchors.fill: parent
-      visible: panel.activeTab === "appearance"
-      initialSubTab: panel.activeTab === "appearance" ? panel.jumpSubTab : ""
-    }
-
-    AudioTab {
-      anchors.fill: parent
-      visible: panel.activeTab === "audio"
-      initialSubTab: panel.activeTab === "audio" ? panel.jumpSubTab : ""
-    }
-
-    DisplayTab {
-      anchors.fill: parent
-      visible: panel.activeTab === "display"
-      initialSubTab: panel.activeTab === "display" ? panel.jumpSubTab : ""
-    }
-
-    SystemMonitorTab {
-      anchors.fill: parent
-      visible: panel.activeTab === "systemMonitor"
-    }
-    UpdatesTab {
-      anchors.fill: parent
-      visible: panel.activeTab === "updates"
-    }
-
-    WallpaperTab {
-      anchors.fill: parent
-      visible: panel.activeTab === "wallpaper"
-      initialSubTab: panel.activeTab === "wallpaper" ? panel.jumpSubTab : ""
+      visible: panel.activeTab === "desktopWidgets"
+      initialSubTab: panel.activeTab === "desktopWidgets" ? panel.jumpSubTab : ""
     }
 
     ControlCenterTab {
@@ -254,62 +227,35 @@ ColumnLayout {
       visible: panel.activeTab === "launcher"
     }
 
-    DesktopWidgetsTab {
-      anchors.fill: parent
-      visible: panel.activeTab === "desktopWidgets"
-      initialSubTab: panel.activeTab === "desktopWidgets" ? panel.jumpSubTab : ""
-    }
-
-    LockScreenTab {
-      anchors.fill: parent
-      visible: panel.activeTab === "lockScreen"
-      initialSubTab: panel.activeTab === "lockScreen" ? panel.jumpSubTab : ""
-    }
-
-    IdleTab {
-      anchors.fill: parent
-      visible: panel.activeTab === "idle"
-      initialSubTab: panel.activeTab === "idle" ? panel.jumpSubTab : ""
-    }
-
     NotificationsTab {
       anchors.fill: parent
       visible: panel.activeTab === "notifications"
       initialSubTab: panel.activeTab === "notifications" ? panel.jumpSubTab : ""
     }
 
-    OsdTab {
+    SoundDisplayTab {
       anchors.fill: parent
-      visible: panel.activeTab === "osd"
+      visible: panel.activeTab === "soundDisplay"
+      initialSubTab: panel.activeTab === "soundDisplay" ? panel.jumpSubTab : ""
     }
 
-    SessionMenuTab {
+    DevicesTab {
       anchors.fill: parent
-      visible: panel.activeTab === "sessionMenu"
+      visible: panel.activeTab === "devices"
+      initialSubTab: panel.activeTab === "devices" ? panel.jumpSubTab : ""
     }
 
-    PeripheralsTab {
+    LockPowerTab {
       anchors.fill: parent
-      visible: panel.activeTab === "peripherals"
+      visible: panel.activeTab === "lockPower"
+      initialSubTab: panel.activeTab === "lockPower" ? panel.jumpSubTab : ""
     }
 
-    ConnectionsTab {
+    AdvancedTab {
       anchors.fill: parent
-      visible: panel.activeTab === "connections"
-      initialSubTab: panel.activeTab === "connections" ? panel.jumpSubTab : ""
-    }
-
-    HooksTab {
-      anchors.fill: parent
-      visible: panel.activeTab === "hooks"
+      visible: panel.activeTab === "advanced"
       targetScreen: panel.targetScreen
-      initialSubTab: panel.activeTab === "hooks" ? panel.jumpSubTab : ""
-    }
-
-    PluginsTab {
-      anchors.fill: parent
-      visible: panel.activeTab === "plugins"
-      initialSubTab: panel.activeTab === "plugins" ? panel.jumpSubTab : ""
+      initialSubTab: panel.activeTab === "advanced" ? panel.jumpSubTab : ""
     }
 
     AboutTab {

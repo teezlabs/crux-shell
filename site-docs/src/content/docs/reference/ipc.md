@@ -64,7 +64,7 @@ Example: `qs ipc -c crux call settings openTab audio`
 | Target | Function | Does | Returns |
 | --- | --- | --- | --- |
 | `lockscreen` | `lock` | Lock the screen | |
-| `volume` | `increase`, `decrease` | Step the output volume (step size is in Settings → Audio) | |
+| `volume` | `increase`, `decrease` | Step the output volume (step size is in Settings → Sound & Display → Volume) | |
 | `volume` | `muteOutput` | Toggle output mute | |
 | `darkMode` | `toggle`, `status` | Switch or report light/dark | `dark` or `light` |
 | `darkMode` | `set <mode>` | `light`, or anything else for dark | new mode |

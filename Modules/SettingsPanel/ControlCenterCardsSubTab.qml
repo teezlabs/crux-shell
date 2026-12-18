@@ -26,24 +26,6 @@ NScrollView {
         onToggled: checked => Settings.data.controlCenter.showWeather = checked
       }
     }
-
-    SettingRow {
-      label: "Temperature unit"
-
-      NSegmented {
-        model: [{
-            "key": "fahrenheit",
-            "label": "°F"
-          }, {
-            "key": "celsius",
-            "label": "°C"
-          }]
-        currentKey: Settings.data.controlCenter.tempUnit
-        tileWidth: 56
-        uppercase: false
-        onSelected: key => Settings.data.controlCenter.tempUnit = key
-      }
-    }
   }
 
   SettingsSection {

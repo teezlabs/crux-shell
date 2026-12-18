@@ -3,7 +3,7 @@ import qs.Commons
 import qs.Services
 import qs.Modules.Bar.Extras
 
-// VPN status from NetworkManager; click toggles the first connection. The full list is in Settings > Peripherals.
+// VPN status from NetworkManager; click toggles the first connection. The full list is in Settings > Network & Devices.
 Item {
   id: root
 

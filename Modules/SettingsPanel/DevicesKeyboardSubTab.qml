@@ -5,7 +5,7 @@ import qs.Services
 import qs.Modules.SettingsPanel.Controls
 import qs.Widgets
 
-// Keyboard device and VPN settings for the KeyboardLayout, LockKeys and VPN widgets.
+// Keyboard device and lock keys for the KeyboardLayout and LockKeys widgets, plus scroll direction.
 NScrollView {
   id: root
   contentHeight: col.implicitHeight
@@ -14,9 +14,6 @@ NScrollView {
   readonly property var keyboards: Keyboard.keyboards
 
   Component.onCompleted: Keyboard.refresh()
-
-  // -------------------- VPN --------------------
-  readonly property var vpnList: NetworkManager.vpnConnections
 
   ColumnLayout {
     id: col
@@ -128,68 +125,19 @@ NScrollView {
     }
 
     SettingsSection {
-      title: "VPN connections"
-      description: "NetworkManager connection profiles of type vpn/wireguard — click to connect or disconnect."
+      title: "Scrolling"
+      description: "Applied live via hyprctl — takes effect immediately, no reload needed."
 
-      ColumnLayout {
-        Layout.fillWidth: true
-        spacing: 4
-
-        Repeater {
-          model: root.vpnList
-
-          delegate: Item {
-            id: vpnRow
-            required property var modelData
-            Layout.fillWidth: true
-            height: 32
-
-            Rectangle {
-              anchors.fill: parent
-              color: vpnRow.modelData.active ? Colors.primaryContainer : (vpnHover.hovered ? Colors.surfaceContainerHigh : "transparent")
-            }
-
-            RowLayout {
-              anchors.fill: parent
-              anchors.leftMargin: 8
-              anchors.rightMargin: 8
-
-              Text {
-                text: vpnRow.modelData.active ? "●" : "○"
-                color: vpnRow.modelData.active ? Colors.primary : Colors.labelText
-                font.pixelSize: Tokens.bodySmSize
-              }
-              NText {
-                text: vpnRow.modelData.name
-                color: vpnRow.modelData.active ? Colors.primaryContainerText : Colors.surfaceText
-                size: NText.Size.BodySm
-                elide: Text.ElideRight
-                Layout.fillWidth: true
-              }
-              NText {
-                text: vpnRow.modelData.active ? "connected" : "disconnected"
-                color: Colors.labelText
-                size: NText.Size.Caption
-              }
-            }
-
-            HoverHandler {
-              id: vpnHover
-              cursorShape: Qt.PointingHandCursor
-            }
-            TapHandler {
-              onTapped: {
-                NetworkManager.setVpn(vpnRow.modelData.uuid, !vpnRow.modelData.active);
-              }
-            }
-          }
+      SettingRow {
+        label: "Reverse scrolling"
+        NToggle {
+          checked: Settings.data.general.reverseScroll
+          onToggled: checked => Settings.data.general.reverseScroll = checked
         }
-
         NText {
-          visible: root.vpnList.length === 0
-          text: "No VPN/WireGuard connection profiles found (nmcli connection show)."
+          text: "Natural scroll direction (input:natural_scroll)"
           color: Colors.labelText
-          size: NText.Size.BodySm
+          size: NText.Size.Caption
         }
       }
     }

@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import qs.Widgets
 
-// Connections tab: Wi-Fi, Bluetooth and Hue subtabs.
+// Network & Devices tab: connections, keyboard and scrolling.
 ColumnLayout {
   id: root
   spacing: 14
@@ -25,8 +25,16 @@ ColumnLayout {
         "label": "Bluetooth"
       },
       {
+        "id": "vpn",
+        "label": "VPN"
+      },
+      {
         "id": "hue",
         "label": "Hue"
+      },
+      {
+        "id": "keyboard",
+        "label": "Keyboard & scrolling"
       }
     ]
     activeId: root.subTab
@@ -45,9 +53,21 @@ ColumnLayout {
     visible: root.subTab === "bluetooth"
   }
 
+  DevicesVpnSubTab {
+    Layout.fillWidth: true
+    Layout.fillHeight: true
+    visible: root.subTab === "vpn"
+  }
+
   ConnectionsHueSubTab {
     Layout.fillWidth: true
     Layout.fillHeight: true
     visible: root.subTab === "hue"
+  }
+
+  DevicesKeyboardSubTab {
+    Layout.fillWidth: true
+    Layout.fillHeight: true
+    visible: root.subTab === "keyboard"
   }
 }

@@ -7,7 +7,7 @@ import qs.Modules.Popups
 import qs.Services
 import "../../../Commons/Oklch.js" as Oklch
 
-// Hue brightness and colour control; bridge pairing lives in Settings > Hue.
+// Hue brightness and colour control; bridge pairing lives in Settings > Network & Devices > Hue.
 ColumnLayout {
   id: root
 
@@ -28,7 +28,7 @@ ColumnLayout {
 
   NText {
     visible: !Hue.paired
-    text: "Not paired — configure in Settings → Hue."
+    text: "Not paired — configure in Settings → Network & Devices → Hue."
     color: Colors.labelText
     size: NText.Size.BodySm
     wrapMode: Text.WordWrap
@@ -37,7 +37,7 @@ ColumnLayout {
 
   NText {
     visible: Hue.paired && !root.group
-    text: "No room/zone selected — pick one in Settings → Hue."
+    text: "No room/zone selected — pick one in Settings → Network & Devices → Hue."
     color: Colors.labelText
     size: NText.Size.BodySm
     wrapMode: Text.WordWrap

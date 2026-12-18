@@ -154,11 +154,11 @@ NScrollView {
 
         NButton {
           text: "Wallpaper"
-          onClicked: root.navigate("wallpaper", "library")
+          onClicked: root.navigate("look", "library")
         }
         NButton {
           text: "Colors"
-          onClicked: root.navigate("appearance", "colors")
+          onClicked: root.navigate("look", "presets")
         }
       }
     }
@@ -216,8 +216,8 @@ NScrollView {
             },
             {
               "label": "Fonts and scale",
-              "tab": "appearance",
-              "subTab": "general"
+              "tab": "look",
+              "subTab": "interface"
             },
             {
               "label": "Notifications",
@@ -226,17 +226,17 @@ NScrollView {
             },
             {
               "label": "Lock screen",
-              "tab": "lockScreen",
-              "subTab": "appearance"
+              "tab": "lockPower",
+              "subTab": "lockScreen"
             },
             {
               "label": "Idle",
-              "tab": "idle",
-              "subTab": "behavior"
+              "tab": "lockPower",
+              "subTab": "idle"
             },
             {
               "label": "Keybinds",
-              "tab": "general",
+              "tab": "advanced",
               "subTab": "keybinds"
             },
             {
@@ -246,8 +246,8 @@ NScrollView {
             },
             {
               "label": "Plugins",
-              "tab": "plugins",
-              "subTab": "installed"
+              "tab": "advanced",
+              "subTab": "plugins/installed"
             }
           ]
 

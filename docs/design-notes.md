@@ -947,6 +947,8 @@ On 2026-12-03 the page list was reorganized after noctalia's, because labels had
 
 Where crux differs from noctalia: Bar has Layout / Appearance / Monitors / Widgets, not noctalia's Behavior subtab, since auto-hide would be the only thing on it. Desktop Widgets gets one subtab per card rather than noctalia's per-widget dialogs. Tab and subtab ids that existed before (`general`, `idle`, `bar/layout`) kept their names, so Home's shortcuts and any `openTab` caller still land in the same place.
 
+On 2026-12-18 the 22 pages became 12, because they still followed how crux is built rather than what someone wants to change: colors were split between Appearance and Wallpaper, VPN sat under Peripherals and scroll direction under General. Small pages became subtabs of Look, Notifications, Sound & Display, Network & Devices, Lock & Power and Advanced. The old page ids still work in `openTab`, through `tabAliases` in `SettingsWindow.qml`. Hooks and Plugins keep their own tab bar inside Advanced, since flattening them would put nine tabs in one row.
+
 ## Launcher SSH and web search
 
 `@` lists SSH hosts and `?` searches the web; both prefixes are settings, like `>` for run-command. They're single characters with no space, so they never collide with an app name the way a word prefix like `ssh ` would. SSH hosts come only from `~/.ssh/config`, watched by `Services/SshHosts.qml`; the Control Center's homelab list isn't merged in, so the launcher shows exactly what ssh knows. Hosts connect by name, so ssh still applies their `User` and `IdentityFile`. A query that matches no host is offered as `ssh <query>`, which covers one-off `user@address` connections. Web search opens through `xdg-open`, and a query that looks like a domain also gets an "Open" row.
