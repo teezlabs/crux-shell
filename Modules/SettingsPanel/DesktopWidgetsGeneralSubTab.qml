@@ -13,15 +13,14 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
     SettingsSection {
-      title: "Desktop Widgets"
-      description: "Cards drawn on the desktop, below every window. They stay put until you edit the layout: then a grid appears, and you can drag cards around and resize them from the square in their bottom-right corner."
+      description: "Edit the layout to drag cards around. Resize one from its bottom-right corner."
 
       SettingRow {
         label: "Enabled"
-        NToggle {
+        FlatToggle {
           checked: Settings.data.desktopWidgets.enabled
           onToggled: checked => Settings.data.desktopWidgets.enabled = checked
         }
@@ -30,7 +29,7 @@ NScrollView {
       SettingRow {
         label: "Layout"
         description: "Also: qs ipc -c crux call desktopWidgets toggleEdit"
-        NButton {
+        FlatButton {
           text: DesktopEdit.active ? "Done editing" : "Edit layout"
           enabled: Settings.data.desktopWidgets.enabled
           onClicked: {
@@ -44,7 +43,7 @@ NScrollView {
       SettingRow {
         label: "Snap to grid"
         description: "Positions and sizes land on the grid while editing"
-        NToggle {
+        FlatToggle {
           checked: Settings.data.desktopWidgets.gridSnap
           onToggled: checked => Settings.data.desktopWidgets.gridSnap = checked
         }
@@ -62,7 +61,7 @@ NScrollView {
 
         SettingRow {
           label: "Show"
-          NToggle {
+          FlatToggle {
             checked: DesktopEdit.read(pluginSection.modelData, true, "Enabled", false)
             onToggled: checked => DesktopEdit.write(pluginSection.modelData, true, "Enabled", checked)
           }
@@ -70,7 +69,7 @@ NScrollView {
         SettingRow {
           label: "Card background"
           description: "Off draws it straight on the wallpaper"
-          NToggle {
+          FlatToggle {
             checked: DesktopEdit.read(pluginSection.modelData, true, "Card", true)
             onToggled: checked => DesktopEdit.write(pluginSection.modelData, true, "Card", checked)
           }

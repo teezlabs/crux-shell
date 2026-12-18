@@ -35,6 +35,14 @@ Singleton {
   // Bar strip and attached drawers: tinted toward the accent so grey schemes still carry the hue.
   readonly property color barSurface: mix(surface, primary, 0.08)
 
+  // Settings controls: fills instead of outlines, matching the bar's hover tint.
+  readonly property color flatFill: alpha(surfaceText, 0.06)
+  readonly property color flatHover: alpha(surfaceText, 0.12)
+  readonly property color flatActive: alpha(primary, 0.24)
+  // Descriptions and secondary labels there: labelText is under 4:1 on that surface.
+  readonly property color hintText: alpha(surfaceTextMuted, 0.8)
+  readonly property color hairline: alpha(surfaceTextMuted, 0.14)
+
   // Convenience: color + alpha, for hover fills / scrims.
   function alpha(c, a) {
     return Qt.rgba(c.r, c.g, c.b, a);

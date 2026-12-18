@@ -13,6 +13,8 @@ Item {
   property int textSize: NText.Size.BodySm
   property bool invertChamfer: false
   property real horizontalPadding: 12
+  // No outline; the fill alone marks it as a control.
+  property bool flat: false
   // Extra content left of the label — an icon, a swatch, a status dot.
   default property alias content: leading.data
 
@@ -23,6 +25,8 @@ Item {
   readonly property bool destructive: root.variant === "destructive"
 
   readonly property color fill: {
+    if (root.flat)
+      return root.accent ? Colors.flatActive : (hover.hovered ? Colors.flatHover : Colors.flatFill);
     if (hover.hovered)
       return Colors.surfaceContainerHigh;
     return root.accent ? Colors.primaryContainer : Colors.surfaceContainer;
@@ -35,7 +39,9 @@ Item {
   readonly property color labelColor: {
     if (root.destructive)
       return Colors.error;
-    return root.accent ? Colors.primaryContainerText : Colors.surfaceText;
+    if (root.accent)
+      return root.flat ? Colors.primary : Colors.primaryContainerText;
+    return Colors.surfaceText;
   }
 
   implicitHeight: 30
@@ -51,7 +57,7 @@ Item {
     cutBottomLeft: !root.invertChamfer
     fillColor: root.fill
     strokeColor: root.stroke
-    strokeWidth: Tokens.borderModule
+    strokeWidth: root.flat ? 0 : Tokens.borderModule
   }
 
   Row {

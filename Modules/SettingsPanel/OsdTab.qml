@@ -13,15 +13,13 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
   SettingsSection {
-    title: "Volume OSD"
-    description: "Shown briefly whenever the default sink's volume or mute state changes, from any source (hardware keys, another app, this shell)."
 
     SettingRow {
       label: "Enabled"
-      NToggle {
+      FlatToggle {
         checked: Settings.data.osd.enabled
         onToggled: checked => Settings.data.osd.enabled = checked
       }
@@ -67,8 +65,8 @@ NScrollView {
   }
 
   SettingsSection {
-    title: "Monitors"
-    description: "Which screens show the OSD. None selected = all monitors."
+    title: "Show it on"
+    description: "With none on, every monitor shows it."
 
     RowLayout {
       spacing: 6

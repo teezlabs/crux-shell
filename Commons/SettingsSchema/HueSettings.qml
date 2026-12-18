@@ -1,6 +1,6 @@
 import Quickshell.Io
 
-// Philips Hue bridge connection.
+// Legacy: Hue is a plugin now. Only read once, by Plugins.adoptIncluded().
 JsonObject {
     property string bridgeIp: ""
     property string username: ""

@@ -69,11 +69,10 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
     SettingsSection {
-      title: "Custom idle commands"
-    description: "Each fires its own command after its own idle timeout, with an optional command to run again on activity."
+    description: "Run a command after a set time idle, and another when you come back."
 
     ColumnLayout {
       Layout.fillWidth: true
@@ -82,8 +81,8 @@ NScrollView {
       NText {
         visible: root.entries.length === 0
         text: "No custom commands yet."
-        color: Colors.labelText
-        size: NText.Size.BodySm
+        color: Colors.hintText
+        size: NText.Size.BodyLg
       }
 
       Repeater {
@@ -101,9 +100,7 @@ NScrollView {
             chamferSize: Tokens.chamferIcon
             cutTopRight: true
             cutBottomLeft: true
-            fillColor: Colors.surfaceContainerHigh
-            strokeColor: Colors.outline
-            strokeWidth: Tokens.borderModule
+            fillColor: Colors.flatFill
           }
 
           ColumnLayout {
@@ -121,7 +118,7 @@ NScrollView {
                 text: entryRow.modelData.name || ""
                 color: Colors.surfaceText
                 font.family: Tokens.fontFamily
-                font.pixelSize: Tokens.bodySmSize
+                font.pixelSize: Tokens.bodySize
                 font.weight: Font.DemiBold
                 selectByMouse: true
                 onEditingFinished: root._update(entryRow.index, "name", text)
@@ -131,7 +128,7 @@ NScrollView {
                 tracking: true
                 text: "REMOVE"
                 color: Colors.error
-                size: NText.Size.LabelXs
+                size: NText.Size.Caption
 
                 HoverHandler {
                   cursorShape: Qt.PointingHandCursor
@@ -148,8 +145,8 @@ NScrollView {
 
               NText {
                 text: "Timeout"
-                color: Colors.labelText
-                size: NText.Size.Caption
+                color: Colors.hintText
+                size: NText.Size.Body
               }
 
               NValueSlider {
@@ -169,8 +166,8 @@ NScrollView {
 
               NText {
                 text: "On idle"
-                color: Colors.labelText
-                size: NText.Size.Caption
+                color: Colors.hintText
+                size: NText.Size.Body
                 Layout.preferredWidth: 60
               }
 
@@ -183,8 +180,8 @@ NScrollView {
                   chamferSize: Tokens.chamferIcon
                   cutTopRight: true
                   cutBottomLeft: true
-                  fillColor: Colors.surface
-                  strokeColor: cmdInput.activeFocus ? Colors.primary : Colors.outline
+                  fillColor: Colors.flatFill
+                  strokeColor: cmdInput.activeFocus ? Colors.primary : "transparent"
                   strokeWidth: Tokens.borderModule
                 }
 
@@ -210,8 +207,8 @@ NScrollView {
 
               NText {
                 text: "On resume"
-                color: Colors.labelText
-                size: NText.Size.Caption
+                color: Colors.hintText
+                size: NText.Size.Body
                 Layout.preferredWidth: 60
               }
 
@@ -224,8 +221,8 @@ NScrollView {
                   chamferSize: Tokens.chamferIcon
                   cutTopRight: true
                   cutBottomLeft: true
-                  fillColor: Colors.surface
-                  strokeColor: resumeInput.activeFocus ? Colors.primary : Colors.outline
+                  fillColor: Colors.flatFill
+                  strokeColor: resumeInput.activeFocus ? Colors.primary : "transparent"
                   strokeWidth: Tokens.borderModule
                 }
 
@@ -248,10 +245,10 @@ NScrollView {
         }
       }
 
-      NButton {
+      FlatButton {
         height: 28
         text: "+ ADD COMMAND"
-        textSize: NText.Size.LabelXs
+        textSize: NText.Size.Caption
         onClicked: root._add()
       }
     }

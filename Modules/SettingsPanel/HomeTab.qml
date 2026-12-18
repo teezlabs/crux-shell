@@ -14,6 +14,8 @@ NScrollView {
 
   // Asks the window to open another tab (and optionally one of its subtabs).
   signal navigate(string tab, string subTab)
+  // Asks the window to make way for the release notes.
+  signal openWhatsNew
 
   readonly property string repoUrl: "https://github.com/teezlabs/crux-shell"
   property string commit: packageVersion === "" ? "…" : ""
@@ -65,7 +67,7 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
     RowLayout {
       Layout.fillWidth: true
@@ -88,8 +90,8 @@ NScrollView {
         NText {
           tracking: true
           text: ["SHARP BY DESIGN", root.version, root.commit].filter(s => s !== "").join(" · ").toUpperCase()
-          size: NText.Size.LabelXs
-          color: Colors.labelText
+          size: NText.Size.Caption
+          color: Colors.hintText
         }
       }
     }
@@ -142,8 +144,8 @@ NScrollView {
             NText {
               tracking: true
               text: modelData.label.toUpperCase()
-              size: NText.Size.LabelXs
-              color: Colors.labelText
+              size: NText.Size.Caption
+              color: Colors.hintText
             }
           }
         }
@@ -152,24 +154,23 @@ NScrollView {
           Layout.fillWidth: true
         }
 
-        NButton {
+        FlatButton {
           text: "Wallpaper"
-          onClicked: root.navigate("wallpaper", "library")
+          onClicked: root.navigate("look", "library")
         }
-        NButton {
+        FlatButton {
           text: "Colors"
-          onClicked: root.navigate("appearance", "colors")
+          onClicked: root.navigate("look", "presets")
         }
       }
     }
 
     SettingsSection {
       title: "Quick settings"
-      description: "The switches you reach for most."
 
       SettingRow {
         label: "Dark mode"
-        NToggle {
+        FlatToggle {
           checked: Matugen.darkMode
           onToggled: checked => Matugen.setDarkMode(checked)
         }
@@ -177,7 +178,7 @@ NScrollView {
 
       SettingRow {
         label: "Do not disturb"
-        NToggle {
+        FlatToggle {
           checked: Settings.data.notifications.doNotDisturb
           onToggled: checked => Settings.data.notifications.doNotDisturb = checked
         }
@@ -185,7 +186,7 @@ NScrollView {
 
       SettingRow {
         label: "Floating bar"
-        NToggle {
+        FlatToggle {
           checked: Settings.data.bar.floating
           onToggled: checked => Settings.data.bar.floating = checked
         }
@@ -194,7 +195,6 @@ NScrollView {
 
     SettingsSection {
       title: "Jump to"
-      description: "Shortcuts into the settings people change most."
 
       GridLayout {
         Layout.fillWidth: true
@@ -216,8 +216,8 @@ NScrollView {
             },
             {
               "label": "Fonts and scale",
-              "tab": "appearance",
-              "subTab": "general"
+              "tab": "look",
+              "subTab": "interface"
             },
             {
               "label": "Notifications",
@@ -226,17 +226,17 @@ NScrollView {
             },
             {
               "label": "Lock screen",
-              "tab": "lockScreen",
-              "subTab": "appearance"
+              "tab": "lockPower",
+              "subTab": "lockScreen"
             },
             {
               "label": "Idle",
-              "tab": "idle",
-              "subTab": "behavior"
+              "tab": "lockPower",
+              "subTab": "idle"
             },
             {
               "label": "Keybinds",
-              "tab": "general",
+              "tab": "advanced",
               "subTab": "keybinds"
             },
             {
@@ -251,7 +251,7 @@ NScrollView {
             }
           ]
 
-          delegate: NButton {
+          delegate: FlatButton {
             required property var modelData
             // Equal preferred widths so the three columns split the row evenly.
             Layout.preferredWidth: 1
@@ -265,21 +265,25 @@ NScrollView {
 
     SettingsSection {
       title: "crux"
-      description: "Restart reloads every widget and settings page, e.g. after editing a .qml file by hand."
+      description: "Restart reloads the whole shell."
 
       RowLayout {
         spacing: Tokens.spaceMd
 
-        NButton {
+        FlatButton {
           text: "Restart crux"
           variant: "accent"
           onClicked: Quickshell.execDetached([Quickshell.shellDir + "/bin/crux-restart"])
         }
-        NButton {
+        FlatButton {
+          text: "What's new"
+          onClicked: root.openWhatsNew()
+        }
+        FlatButton {
           text: "GitHub"
           onClicked: Qt.openUrlExternally(root.repoUrl)
         }
-        NButton {
+        FlatButton {
           text: "Report an issue"
           onClicked: Qt.openUrlExternally(root.repoUrl + "/issues/new")
         }

@@ -11,11 +11,10 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
     SettingsSection {
-      title: "Auto-dismiss"
-    description: "Seconds before a non-resident popup dismisses itself, per urgency. Resident notifications (an app explicitly asks to stay) always ignore this."
+    description: "How long popups stay. Some apps ask for theirs to stay until dismissed."
 
     SettingRow {
       label: "Low urgency"
@@ -58,14 +57,14 @@ NScrollView {
 
     SettingRow {
       label: "Respect app timeout"
-      NToggle {
+      FlatToggle {
         checked: Settings.data.notifications.respectAppExpireTimeout
         onToggled: checked => Settings.data.notifications.respectAppExpireTimeout = checked
       }
       NText {
-        text: "When an app requests its own expiry, honor it instead of the durations above."
-        color: Colors.labelText
-        size: NText.Size.Caption
+        text: "Use the time an app asks for, when it gives one"
+        color: Colors.hintText
+        size: NText.Size.Body
         wrapMode: Text.WordWrap
         Layout.fillWidth: true
       }

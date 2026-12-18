@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import qs.Commons
 
-// Chamfered pills, exactly one selected, bindable straight to a setting. NTabBar owns navigation instead.
+// Chamfered pills, exactly one selected, bindable straight to a setting.
 RowLayout {
   id: root
 
@@ -44,9 +44,9 @@ RowLayout {
       required property var modelData
       readonly property bool active: root.currentKey === tile.modelData.key
 
-      Layout.preferredWidth: root.tileWidth
+      Layout.preferredWidth: implicitWidth
       Layout.preferredHeight: root.tileHeight
-      implicitWidth: root.tileWidth
+      implicitWidth: Math.max(root.tileWidth, tileLabel.implicitWidth + 20)
       implicitHeight: root.tileHeight
 
       Chamfer {
@@ -54,17 +54,16 @@ RowLayout {
         chamferSize: Tokens.chamferIcon
         cutTopRight: true
         cutBottomLeft: true
-        fillColor: tile.active ? Colors.primaryContainer : (tileHover.hovered ? Colors.surfaceContainerHigh : Colors.surfaceContainer)
-        strokeColor: tile.active ? Colors.primary : Colors.outline
-        strokeWidth: Tokens.borderModule
+        fillColor: tile.active ? Colors.flatActive : (tileHover.hovered ? Colors.flatHover : Colors.flatFill)
       }
 
       NText {
+        id: tileLabel
         anchors.centerIn: parent
         text: root.uppercase ? String(tile.modelData.label).toUpperCase() : tile.modelData.label
-        size: NText.Size.LabelXs
+        size: NText.Size.Caption
         tracking: true
-        color: tile.active ? Colors.primaryContainerText : Colors.surfaceText
+        color: tile.active ? Colors.primary : Colors.surfaceTextMuted
       }
 
       HoverHandler {

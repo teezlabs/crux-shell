@@ -96,7 +96,7 @@ Some Material Symbols glyphs (`settings` is the clear case) build their filled f
 
 ## `FileView.setText` doesn't create a missing file
 
-On a `FileView` whose file doesn't exist yet, `setText()` silently writes nothing: no file, no log line. `Monitors.keep()` lost its first saved layout this way on 2026-11-28. To create a file, write it through a `Process` (`printf "%s\n" "$2" > "$1.tmp" && mv "$1.tmp" "$1"`).
+On a `FileView` whose file doesn't exist yet, `setText()` silently writes nothing: no file, no log line. The monitor layout page (since removed) lost its first saved layout this way on 2026-11-28. To create a file, write it through a `Process` (`printf "%s\n" "$2" > "$1.tmp" && mv "$1.tmp" "$1"`).
 
 ## A `WheelHandler` that declines a touchpad event doesn't hand it to its `Flickable`
 

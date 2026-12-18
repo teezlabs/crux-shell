@@ -5,7 +5,7 @@ import Quickshell
 import qs.Commons
 import qs.Widgets
 
-// Search box over the tab list; typing swaps in matches, and picking one emits jumpToSearchHit.
+// Search over the page tree, with the open group expanded; typing swaps in matches.
 ColumnLayout {
   id: panel
 
@@ -14,10 +14,14 @@ ColumnLayout {
   property var searchResults: []
   property string searchQuery: ""
   property string activeTab: ""
+  property string activePage: ""
   // Signals rather than writes, which would break the window's bindings.
   signal jumpToSearchHit(var entry)
   signal searchQueryEdited(string text)
-  signal tabSelected(string id)
+  // An empty page opens the group's first one.
+  signal pageSelected(string tab, string page)
+
+  readonly property int pageRowHeight: 30
 
   // Search hit picked by the arrow keys; Return opens it.
   property int selectedIndex: 0
@@ -43,274 +47,294 @@ ColumnLayout {
       scrollView.contentY = bottom - scrollView.height;
   }
 
-  spacing: 2
+  spacing: 0
+
+  // A row's cell: filled with an accent mark when it's the open page, as the bar marks the focused workspace.
+  component RowCell: Rectangle {
+    id: cell
+    property bool active: false
+    property bool hovered: false
+    anchors.fill: parent
+    anchors.topMargin: 1
+    anchors.bottomMargin: 1
+    color: cell.active ? Colors.primaryContainer : (cell.hovered ? Colors.flatFill : "transparent")
+
+    Rectangle {
+      visible: cell.active
+      width: Tokens.borderMarker + 1
+      height: parent.height
+      color: Colors.primary
+    }
+  }
 
   Item {
+    id: searchBox
     Layout.fillWidth: true
-    Layout.fillHeight: true
+    Layout.topMargin: Tokens.spaceMd
+    Layout.preferredHeight: 44
 
-    Chamfer {
-      anchors.fill: parent
-      chamferSize: Tokens.chamferPanel
-      cutBottomLeft: true
-      fillColor: Colors.surfaceContainerLow
-      strokeColor: Colors.outline
-      strokeWidth: Tokens.borderPanel
+    NIcon {
+      anchors.left: parent.left
+      anchors.leftMargin: 18
+      anchors.verticalCenter: parent.verticalCenter
+      width: 16
+      height: 16
+      iconName: "search"
+      color: searchInput.activeFocus ? Colors.primary : Colors.hintText
     }
 
-    ColumnLayout {
+    NText {
+      anchors.right: parent.right
+      anchors.rightMargin: 18
+      anchors.verticalCenter: parent.verticalCenter
+      visible: searchInput.text === "" && !searchInput.activeFocus
+      text: "/"
+      color: Colors.hintText
+      size: NText.Size.BodyLg
+    }
+
+    TextInput {
+      id: searchInput
       anchors.fill: parent
-      anchors.margins: 8
-      spacing: 6
+      anchors.leftMargin: 46
+      anchors.rightMargin: 8
+      verticalAlignment: TextInput.AlignVCenter
+      color: Colors.surfaceText
+      font.family: Tokens.fontFamily
+      font.pixelSize: Tokens.bodySize
+      clip: true
+      text: panel.searchQuery
+      onTextChanged: panel.searchQueryEdited(text)
+      Keys.onDownPressed: panel.moveSelection(1)
+      Keys.onUpPressed: panel.moveSelection(-1)
+      Keys.onReturnPressed: if (panel.searchResults.length > 0)
+        panel.jumpToSearchHit(panel.searchResults[panel.selectedIndex])
+      Keys.onEnterPressed: if (panel.searchResults.length > 0)
+        panel.jumpToSearchHit(panel.searchResults[panel.selectedIndex])
 
-      Item {
-        id: searchBox
-        Layout.fillWidth: true
-        Layout.preferredHeight: 32
+      NText {
+        visible: searchInput.text === "" && !searchInput.activeFocus
+        text: "Search"
+        color: Colors.hintText
+        size: NText.Size.BodyLg
+        verticalAlignment: Text.AlignVCenter
+        anchors.fill: parent
+      }
+    }
+  }
 
-        Chamfer {
-          anchors.fill: parent
-          chamferSize: Tokens.chamferIcon
-          cutTopRight: true
-          cutBottomLeft: true
-          fillColor: Colors.surfaceContainer
-          strokeColor: searchInput.activeFocus ? Colors.primary : Colors.outline
-          strokeWidth: Tokens.borderModule
-        }
+  Flickable {
+    id: scrollView
+    layer.enabled: scrollFade.active
+    layer.effect: MultiEffect {
+      maskEnabled: true
+      maskSource: scrollFade
+      maskThresholdMin: 0.5
+      maskSpreadAtMin: 1
+    }
+    NSmoothWheel {
+      flickable: scrollView
+    }
+    NScrollFade {
+      id: scrollFade
+      flickable: scrollView
+    }
+    Layout.fillWidth: true
+    Layout.fillHeight: true
+    Layout.bottomMargin: Tokens.spaceLg
+    clip: true
+    contentWidth: width
+    contentHeight: panel.searchQuery.trim() === "" ? treeCol.implicitHeight : resultsCol.implicitHeight
 
-        NIcon {
-          id: searchIcon
-          anchors.left: parent.left
-          anchors.leftMargin: 10
-          anchors.verticalCenter: parent.verticalCenter
-          width: 14
-          height: 14
-          iconName: "search"
-          color: Colors.labelText
-        }
+    ColumnLayout {
+      id: treeCol
+      width: parent.width
+      spacing: 0
+      visible: panel.searchQuery.trim() === ""
 
-        NText {
-          id: shortcutHint
-          anchors.right: parent.right
-          anchors.rightMargin: 10
-          anchors.verticalCenter: parent.verticalCenter
-          visible: searchInput.text === "" && !searchInput.activeFocus
-          text: "/"
-          tracking: true
-          color: Colors.labelText
-          size: NText.Size.LabelXs
-        }
+      Repeater {
+        model: panel.tabs
 
-        TextInput {
-          id: searchInput
-          anchors.fill: parent
-          anchors.leftMargin: 32
-          anchors.rightMargin: 8
-          verticalAlignment: TextInput.AlignVCenter
-          color: Colors.surfaceText
-          font.family: Tokens.fontFamily
-          font.pixelSize: Tokens.bodySmSize
-          clip: true
-          text: panel.searchQuery
-          onTextChanged: panel.searchQueryEdited(text)
-          Keys.onDownPressed: panel.moveSelection(1)
-          Keys.onUpPressed: panel.moveSelection(-1)
-          Keys.onReturnPressed: if (panel.searchResults.length > 0)
-            panel.jumpToSearchHit(panel.searchResults[panel.selectedIndex])
-          Keys.onEnterPressed: if (panel.searchResults.length > 0)
-            panel.jumpToSearchHit(panel.searchResults[panel.selectedIndex])
+        delegate: ColumnLayout {
+          id: group
+          required property var modelData
+          required property int index
+          readonly property bool open: panel.activeTab === modelData.id
+          readonly property bool startsSection: index > 0 && panel.tabs[index - 1].section !== modelData.section
+          Layout.fillWidth: true
+          Layout.topMargin: startsSection ? Tokens.spaceLg : 0
+          spacing: 0
 
-          NText {
-            visible: searchInput.text === "" && !searchInput.activeFocus
-            text: "Search"
-            color: Colors.labelText
-            size: NText.Size.BodySm
-            verticalAlignment: Text.AlignVCenter
-            anchors.fill: parent
+          Item {
+            Layout.fillWidth: true
+            Layout.preferredHeight: 34
+
+            RowCell {
+              active: group.open && group.modelData.pages.length === 0
+              hovered: groupHover.hovered
+            }
+
+            NIcon {
+              id: groupIcon
+              anchors.left: parent.left
+              anchors.leftMargin: 18
+              anchors.verticalCenter: parent.verticalCenter
+              width: 16
+              height: 16
+              iconName: group.modelData.icon
+              color: groupLabel.color
+            }
+
+            NText {
+              id: groupLabel
+              anchors.left: groupIcon.right
+              anchors.leftMargin: Tokens.spaceLg
+              anchors.right: parent.right
+              anchors.rightMargin: Tokens.spaceMd
+              anchors.verticalCenter: parent.verticalCenter
+              text: group.modelData.label
+              color: !group.open ? Colors.surfaceText : (group.modelData.pages.length === 0 ? Colors.primaryContainerText : Colors.primary)
+              size: NText.Size.BodyLg
+            }
+
+            HoverHandler {
+              id: groupHover
+              cursorShape: Qt.PointingHandCursor
+            }
+            TapHandler {
+              onTapped: panel.pageSelected(group.modelData.id, "")
+            }
+          }
+
+          Item {
+            Layout.fillWidth: true
+            // Counted, since a hidden Column reports no height and would never open.
+            Layout.preferredHeight: group.open ? group.modelData.pages.length * panel.pageRowHeight : 0
+            visible: Layout.preferredHeight > 0
+            clip: true
+
+            Behavior on Layout.preferredHeight {
+              NumberAnimation {
+                duration: Tokens.durationPanel
+                easing.type: Tokens.easingPanel
+              }
+            }
+
+            Column {
+              width: parent.width
+
+              Repeater {
+                model: group.modelData.pages
+
+                delegate: Item {
+                  id: pageRow
+                  required property var modelData
+                  readonly property bool active: group.open && panel.activePage === modelData.id
+                  width: parent.width
+                  height: panel.pageRowHeight
+
+                  RowCell {
+                    active: pageRow.active
+                    hovered: pageHover.hovered
+                  }
+
+                  NText {
+                    anchors.left: parent.left
+                    anchors.leftMargin: 46
+                    anchors.right: parent.right
+                    anchors.rightMargin: Tokens.spaceMd
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: pageRow.modelData.label
+                    color: pageRow.active ? Colors.primaryContainerText : (pageHover.hovered ? Colors.surfaceText : Colors.surfaceTextMuted)
+                    size: NText.Size.BodyLg
+                  }
+
+                  HoverHandler {
+                    id: pageHover
+                    cursorShape: Qt.PointingHandCursor
+                  }
+                  TapHandler {
+                    onTapped: panel.pageSelected(group.modelData.id, pageRow.modelData.id)
+                  }
+                }
+              }
+            }
           }
         }
       }
+    }
 
-      Flickable {
-        id: scrollView
-        layer.enabled: scrollFade.active
-        layer.effect: MultiEffect {
-          maskEnabled: true
-          maskSource: scrollFade
-          maskThresholdMin: 0.5
-          maskSpreadAtMin: 1
-        }
-        NSmoothWheel {
-          flickable: scrollView
-        }
-        NScrollFade {
-          id: scrollFade
-          flickable: scrollView
-        }
-        Layout.fillWidth: true
-        Layout.fillHeight: true
-        clip: true
-        contentWidth: width
-        contentHeight: panel.searchQuery.trim() === "" ? sidebarCol.implicitHeight : resultsCol.implicitHeight
+    ColumnLayout {
+      id: resultsCol
+      width: parent.width
+      spacing: 2
+      visible: panel.searchQuery.trim() !== ""
 
-        ColumnLayout {
-          id: sidebarCol
-          width: parent.width
-          spacing: 2
-          visible: panel.searchQuery.trim() === ""
+      NText {
+        tracking: true
+        text: panel.searchResults.length === 0 ? "No matches" : panel.searchResults.length + " match" + (panel.searchResults.length === 1 ? "" : "es")
+        color: Colors.hintText
+        size: NText.Size.Caption
+        Layout.bottomMargin: 10
+        Layout.topMargin: 2
+        Layout.leftMargin: 18
+      }
 
-          Repeater {
-            model: panel.tabs
+      Repeater {
+        id: resultsRepeater
+        model: panel.searchResults
 
-            delegate: ColumnLayout {
-              id: sidebarEntry
-              required property var modelData
-              required property int index
-              readonly property bool startsSection: modelData.section !== "" && (index === 0 || panel.tabs[index - 1].section !== modelData.section)
-              Layout.fillWidth: true
-              spacing: 0
+        delegate: Item {
+          id: resultItem
+          required property var modelData
+          required property int index
+          readonly property bool selected: index === panel.selectedIndex
+          Layout.fillWidth: true
+          height: 40
 
-              NText {
-                visible: sidebarEntry.startsSection
-                tracking: true
-                text: sidebarEntry.modelData.section.toUpperCase()
-                color: Colors.labelText
-                size: NText.Size.LabelXs
-                font.weight: Font.DemiBold
-                Layout.topMargin: sidebarEntry.index === 0 ? 2 : Tokens.spaceLg
-                Layout.bottomMargin: Tokens.spaceSm
-                Layout.leftMargin: 4
-              }
-
-              Item {
-                id: sidebarItem
-                readonly property var modelData: sidebarEntry.modelData
-                readonly property bool active: panel.activeTab === modelData.id
-                Layout.fillWidth: true
-                Layout.preferredHeight: 32
-
-                Rectangle {
-                  anchors.fill: parent
-                  color: sidebarItem.active ? Colors.primaryContainer : (tabHover.hovered ? Colors.surfaceContainerHigh : "transparent")
-                }
-                Rectangle {
-                  visible: sidebarItem.active
-                  anchors.left: parent.left
-                  anchors.top: parent.top
-                  anchors.bottom: parent.bottom
-                  width: Tokens.borderMarker
-                  color: Colors.primary
-                }
-
-                NIcon {
-                  id: tabIcon
-                  anchors.left: parent.left
-                  anchors.leftMargin: 10
-                  anchors.verticalCenter: parent.verticalCenter
-                  width: 16
-                  height: 16
-                  iconName: sidebarItem.modelData.icon || ""
-                  color: sidebarItem.active ? Colors.primaryContainerText : Colors.surfaceTextMuted
-                }
-
-                NText {
-                  anchors.left: tabIcon.right
-                  anchors.leftMargin: 10
-                  anchors.right: parent.right
-                  anchors.rightMargin: 6
-                  anchors.verticalCenter: parent.verticalCenter
-                  text: sidebarItem.modelData.label
-                  color: sidebarItem.active ? Colors.primaryContainerText : Colors.surfaceText
-                  size: NText.Size.BodySm
-                  font.weight: sidebarItem.active ? Font.DemiBold : Font.Normal
-                  elide: Text.ElideRight
-                }
-
-                HoverHandler {
-                  id: tabHover
-                  cursorShape: Qt.PointingHandCursor
-                }
-                TapHandler {
-                  onTapped: panel.tabSelected(sidebarItem.modelData.id)
-                }
-              }
-            }
+          Rectangle {
+            anchors.fill: parent
+            color: resultItem.selected || resultHover.hovered ? Colors.flatFill : "transparent"
           }
-        }
-
-        ColumnLayout {
-          id: resultsCol
-          width: parent.width
-          spacing: 2
-          visible: panel.searchQuery.trim() !== ""
-
-          NText {
-            tracking: true
-            text: panel.searchResults.length === 0 ? "No matches" : panel.searchResults.length + " match" + (panel.searchResults.length === 1 ? "" : "es")
-            color: Colors.labelText
-            size: NText.Size.LabelXs
-            Layout.bottomMargin: 10
-            Layout.topMargin: 2
-            Layout.leftMargin: 4
+          Rectangle {
+            visible: resultItem.selected
+            anchors.left: parent.left
+            anchors.top: parent.top
+            anchors.bottom: parent.bottom
+            width: Tokens.borderMarker
+            color: Colors.primary
           }
 
-          Repeater {
-            id: resultsRepeater
-            model: panel.searchResults
+          ColumnLayout {
+            anchors.left: parent.left
+            anchors.leftMargin: 18
+            anchors.right: parent.right
+            anchors.rightMargin: 6
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: 1
 
-            delegate: Item {
-              id: resultItem
-              required property var modelData
-              required property int index
-              readonly property bool selected: index === panel.selectedIndex
+            NText {
+              text: resultItem.modelData.label
+              color: Colors.surfaceText
+              size: NText.Size.BodyLg
+              elide: Text.ElideRight
               Layout.fillWidth: true
-              height: 40
-
-              Rectangle {
-                anchors.fill: parent
-                color: resultItem.selected || resultHover.hovered ? Colors.surfaceContainerHigh : "transparent"
-              }
-              Rectangle {
-                visible: resultItem.selected
-                anchors.left: parent.left
-                anchors.top: parent.top
-                anchors.bottom: parent.bottom
-                width: Tokens.borderMarker
-                color: Colors.primary
-              }
-
-              ColumnLayout {
-                anchors.left: parent.left
-                anchors.leftMargin: 10
-                anchors.right: parent.right
-                anchors.rightMargin: 6
-                anchors.verticalCenter: parent.verticalCenter
-                spacing: 1
-
-                NText {
-                  text: resultItem.modelData.label
-                  color: Colors.surfaceText
-                  size: NText.Size.BodySm
-                  elide: Text.ElideRight
-                  Layout.fillWidth: true
-                }
-                NText {
-                  text: resultItem.modelData.description
-                  color: Colors.labelText
-                  size: NText.Size.Caption
-                  elide: Text.ElideRight
-                  Layout.fillWidth: true
-                }
-              }
-
-              HoverHandler {
-                id: resultHover
-                cursorShape: Qt.PointingHandCursor
-              }
-              TapHandler {
-                onTapped: panel.jumpToSearchHit(resultItem.modelData)
-              }
             }
+            NText {
+              text: resultItem.modelData.description
+              color: Colors.hintText
+              size: NText.Size.Body
+              elide: Text.ElideRight
+              Layout.fillWidth: true
+            }
+          }
+
+          HoverHandler {
+            id: resultHover
+            cursorShape: Qt.PointingHandCursor
+          }
+          TapHandler {
+            onTapped: panel.jumpToSearchHit(resultItem.modelData)
           }
         }
       }

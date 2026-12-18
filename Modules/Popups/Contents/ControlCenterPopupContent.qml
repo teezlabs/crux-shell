@@ -19,19 +19,17 @@ Item {
 
   // Set from the card's shown state; system stats are sampled only while open.
   property bool active: false
-  // System stats, Tailscale and the homelab pings are sampled only while open.
+  // System stats and the VPN are sampled only while open.
   onActiveChanged: {
     if (!active)
       root.page = "";
     const step = active ? 1 : -1;
     SystemStats.fullWatchers += step;
-    Tailscale.watchers += step;
-    Homelab.watchers += step;
+    Vpn.watchers += step;
   }
   Component.onDestruction: if (active) {
     SystemStats.fullWatchers--;
-    Tailscale.watchers--;
-    Homelab.watchers--;
+    Vpn.watchers--;
   }
   // This card's monitor, for opening other surfaces on the same screen.
   property var targetScreen: null
@@ -44,6 +42,10 @@ Item {
   readonly property bool widePage: root.page === "weather" || root.page === "stats"
   // Height a list sub-page may take; its list scrolls inside that.
   readonly property real subPageMax: 560
+
+  function cardOn(id: string): bool {
+    return CcCardRegistry.hidden.indexOf(id) === -1;
+  }
 
   function closeAndOpen(name) {
     root.requestClose();
@@ -165,7 +167,7 @@ Item {
     else if (id === "Clipboard")
       Popups.open("clipboard", root.targetScreen);
     else if (id === "Wallpaper")
-      Popups.openTab("settings", root.targetScreen, "wallpaper");
+      Popups.openTab("settings", root.targetScreen, "look");
     else if (id === "Lock")
       Hooks.runSessionHook("lock", () => Quickshell.execDetached(["qs", "ipc", "-c", "crux", "call", "lockscreen", "lock"]));
     else if (id === "Launcher")
@@ -220,10 +222,12 @@ Item {
   }
 
   // Pages slide a short way sideways and fade: forward to a sub-page, back to the main one.
-  ColumnLayout {
+  // One column; each card takes the row the user dragged it to.
+  GridLayout {
     id: mainPage
     width: root.width
-    spacing: Tokens.spaceMd
+    columns: 1
+    rowSpacing: Tokens.spaceMd
     visible: opacity > 0
     opacity: root.page === "" ? 1 : 0
     x: root.page === "" ? 0 : -Tokens.spaceXl * 2
@@ -243,6 +247,7 @@ Item {
 
     // ======== Profile and shortcuts ========
     CcCard {
+      Layout.row: CcCardRegistry.order.indexOf("profile")
       spacing: Tokens.spaceLg
 
       RowLayout {
@@ -344,7 +349,8 @@ Item {
 
     // ======== Toggle tiles from Settings.data.controlCenter.toggles (CcToggleRegistry) ========
     CcCard {
-      visible: Settings.data.controlCenter.toggles.length > 0
+      Layout.row: CcCardRegistry.order.indexOf("tiles")
+      visible: root.cardOn("tiles") && Settings.data.controlCenter.toggles.length > 0
 
       GridLayout {
         Layout.fillWidth: true
@@ -383,6 +389,8 @@ Item {
 
     // ======== Audio and brightness ========
     CcCard {
+      Layout.row: CcCardRegistry.order.indexOf("audio")
+      visible: root.cardOn("audio")
       spacing: Tokens.spaceMd
 
       // The whole header row opens the audio page.
@@ -499,7 +507,8 @@ Item {
 
     // ======== Media (only while a player exists); the art and title open the now-playing page ========
     CcCard {
-      visible: !!MediaService.activePlayer
+      Layout.row: CcCardRegistry.order.indexOf("media")
+      visible: root.cardOn("media") && !!MediaService.activePlayer
 
       RowLayout {
         Layout.fillWidth: true
@@ -608,6 +617,8 @@ Item {
 
     // ======== Weather and system stats ========
     RowLayout {
+      Layout.row: CcCardRegistry.order.indexOf("weather")
+      visible: root.cardOn("weather")
       Layout.fillWidth: true
       spacing: Tokens.spaceMd
 
@@ -734,120 +745,17 @@ Item {
       }
     }
 
-    // ======== Homelab: hosts from Settings.data.homelab, pinged while open ========
-    CcCard {
-      visible: Homelab.hosts.length > 0
-      spacing: Tokens.spaceSm
-
-      RowLayout {
-        Layout.fillWidth: true
-        spacing: Tokens.spaceSm
-
-        NSymbol {
-          name: "dns"
-          size: 16
-          color: Colors.primary
-        }
-        NText {
-          text: "HOMELAB"
-          tracking: true
-          size: NText.Size.LabelXs
-          font.weight: Font.DemiBold
-          color: Colors.labelText
-        }
-        NText {
-          Layout.fillWidth: true
-          text: Object.keys(Homelab.status).length === 0 ? "" : Homelab.upCount + "/" + Homelab.hosts.length + " up"
-          size: NText.Size.Caption
-          color: Homelab.upCount === Homelab.hosts.length ? Colors.primary : Colors.tertiary
-        }
-        NText {
-          visible: Settings.data.homelab.dashboardUrl !== ""
-          text: "DASHBOARD"
-          tracking: true
-          size: NText.Size.LabelXs
-          font.weight: Font.DemiBold
-          color: dashHover.hovered ? Colors.primary : Colors.labelText
-
-          HoverHandler {
-            id: dashHover
-            cursorShape: Qt.PointingHandCursor
-          }
-          TapHandler {
-            onTapped: {
-              root.requestClose();
-              Qt.openUrlExternally(Settings.data.homelab.dashboardUrl);
-            }
-          }
-        }
-      }
-
-      GridLayout {
-        Layout.fillWidth: true
-        columns: 3
-        uniformCellWidths: true
-        rowSpacing: Tokens.spaceXs
-        columnSpacing: Tokens.spaceXs
-
-        Repeater {
-          model: Homelab.hosts
-
-          delegate: Item {
-            id: hostCell
-            required property var modelData
-            readonly property var hostState: Homelab.status[modelData.name]
-            readonly property bool known: !!hostCell.hostState
-            readonly property bool up: hostCell.known && hostCell.hostState.up
-            Layout.fillWidth: true
-            implicitHeight: 30
-
-            Chamfer {
-              anchors.fill: parent
-              chamferSize: Tokens.chamferIcon
-              cutTopRight: true
-              cutBottomLeft: true
-              fillColor: Colors.surfaceContainerLow
-              strokeColor: hostCell.known && !hostCell.up ? Colors.alpha(Colors.error, Tokens.destructiveBorderAlpha * 2) : Colors.outlineVariant
-              strokeWidth: Tokens.borderModule
-            }
-
-            RowLayout {
-              anchors.fill: parent
-              anchors.leftMargin: Tokens.spaceMd
-              anchors.rightMargin: Tokens.spaceMd
-              spacing: Tokens.spaceSm
-
-              // Status square: up, down, or not checked yet.
-              Rectangle {
-                Layout.preferredWidth: 6
-                Layout.preferredHeight: 6
-                color: !hostCell.known ? Colors.disabledText : hostCell.up ? Colors.primary : Colors.error
-              }
-              NText {
-                Layout.fillWidth: true
-                text: hostCell.modelData.name
-                size: NText.Size.Caption
-                color: hostCell.known && !hostCell.up ? Colors.error : Colors.surfaceText
-              }
-              NText {
-                visible: hostCell.up && hostCell.hostState.ms >= 0
-                text: hostCell.up ? (hostCell.hostState.ms < 1 ? "<1" : hostCell.hostState.ms) + "ms" : ""
-                size: NText.Size.LabelXs
-                color: Colors.labelText
-              }
-            }
-          }
-        }
-      }
-    }
-
     // ======== Plugin cards (ControlCenter.qml), usually a CcCard ========
     Repeater {
-      model: Settings.data.controlCenter.plugins.filter(id => Plugins.has(id, "controlCenter"))
+      model: ScriptModel {
+        values: Array.from(Settings.data.controlCenter.plugins).filter(id => Plugins.has(id, "controlCenter"))
+      }
 
       delegate: Loader {
         id: pluginLoader
         required property string modelData
+        Layout.row: CcCardRegistry.order.indexOf("plugin:" + modelData)
+        Layout.column: 0
         Layout.fillWidth: true
         visible: status === Loader.Ready && item.implicitHeight > 0
         source: Plugins.path(modelData, "controlCenter")
@@ -870,6 +778,8 @@ Item {
 
     // ======== Recent notifications ========
     CcCard {
+      Layout.row: CcCardRegistry.order.indexOf("notifications")
+      visible: root.cardOn("notifications")
       spacing: Tokens.spaceSm
 
       RowLayout {

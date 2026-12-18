@@ -62,6 +62,10 @@ CLI helpers live in `bin/` and all start with `crux-`.
 - `packaging/PKGBUILD` is the AUR source of truth. `.github/workflows/aur-publish.yml` pushes it on changes to `main`
 - PRs don't bump `pkgver` in `packaging/PKGBUILD`. Changes collect on `main` until the user asks for a release; then one PR raises it, using [0ver](https://0ver.org): the patch number, features included (`0.4.4` → `0.4.5`), and the minor number only when the user asks for a bigger release. `release.yml` tags and releases the new version when that PR merges. `version-check.yml` only stops `pkgver` from going backwards. `release.yml` also publishes the release to the AUR as `crux-shell`, so changes reach its users only with a release. `crux-shell-git` builds the latest `main` either way
 
+# What's New
+
+When a PR changes something users will notice, add it to the newest entry in `Assets/whats-new.json`. Once that entry has been released, start a new one above it: the popup opens once per `id`. Keep an entry to about five items, in words someone who hasn't read the code would use. `page` is a settings page (`bar/widgets`) or empty; `symbol` must be in the bundled Material Symbols subset.
+
 # Tests
 
 There is no automated suite. The checks are:

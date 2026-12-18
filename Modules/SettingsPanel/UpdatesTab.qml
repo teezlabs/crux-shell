@@ -11,15 +11,13 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
     SettingsSection {
-      title: "Checking"
-      description: "How often the package count is refreshed, and whether the widget stays on the bar with nothing pending."
 
       SettingRow {
         label: "Hide when 0"
-        NToggle {
+        FlatToggle {
           checked: Settings.data.updates.hideOnZero
           onToggled: checked => Settings.data.updates.hideOnZero = checked
         }
@@ -41,7 +39,7 @@ NScrollView {
 
     SettingsSection {
       title: "Commands"
-      description: "Left blank, updates run through yay when it's installed and pacman otherwise. The terminal wrapper is what opens for an interactive upgrade."
+      description: "Leave blank to use yay, or pacman without it."
 
       ColumnLayout {
         Layout.fillWidth: true
@@ -50,10 +48,10 @@ NScrollView {
         NText {
           tracking: true
           text: "TERMINAL  (\"{}\" = the command to run)"
-          color: Colors.labelText
-          size: NText.Size.LabelXs
+          color: Colors.hintText
+          size: NText.Size.Caption
         }
-        NTextInput {
+        FlatTextInput {
           Layout.fillWidth: true
           height: 28
           text: Settings.data.updates.terminalCommand
@@ -68,10 +66,10 @@ NScrollView {
         NText {
           tracking: true
           text: "COUNT COMMAND"
-          color: Colors.labelText
-          size: NText.Size.LabelXs
+          color: Colors.hintText
+          size: NText.Size.Caption
         }
-        NTextInput {
+        FlatTextInput {
           Layout.fillWidth: true
           height: 28
           placeholderText: "checkupdates | wc -l"
@@ -87,10 +85,10 @@ NScrollView {
         NText {
           tracking: true
           text: "UPDATE COMMAND"
-          color: Colors.labelText
-          size: NText.Size.LabelXs
+          color: Colors.hintText
+          size: NText.Size.Caption
         }
-        NTextInput {
+        FlatTextInput {
           Layout.fillWidth: true
           height: 28
           placeholderText: "yay -Syu"

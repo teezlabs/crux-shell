@@ -9,6 +9,7 @@ Item {
   property real to: 1
   property real value: 0
   property real stepSize: 0
+  property bool flat: false
   signal moved(real value)
 
   implicitWidth: 200
@@ -30,10 +31,10 @@ Item {
     id: track
     anchors.verticalCenter: parent.verticalCenter
     width: parent.width
-    height: 4
-    color: Colors.surfaceContainerHigh
+    height: root.flat ? 2 : 4
+    color: root.flat ? Colors.flatHover : Colors.surfaceContainerHigh
     border.color: Colors.outline
-    border.width: Tokens.borderModule
+    border.width: root.flat ? 0 : Tokens.borderModule
 
     Rectangle {
       width: parent.width * root._ratio

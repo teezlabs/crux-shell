@@ -5,19 +5,50 @@ import qs.Modules.SettingsPanel.Controls
 import qs.Widgets
 import qs.Services
 
-// Plugins found in pluginsDir, with load errors, so a bad manifest doesn't fail silently.
+// The included plugins with their switches, then those found in pluginsDir, with load errors, so a bad manifest doesn't fail silently.
 NScrollView {
   id: root
   contentHeight: col.implicitHeight
 
+  signal navigate(string tab, string page)
+
+  function ids(included: bool): var {
+    return Object.keys(Plugins.entries).filter(id => !!Plugins.entries[id].included === included);
+  }
+
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
   SettingsSection {
-    title: "Plugins"
-    description: "Drop a directory containing manifest.json ({\"id\": \"...\", \"label\": \"...\"}) and at least one of these under the path below: Widget.qml (add it in Bar → Widgets), ControlCenter.qml (turn it on in Control Center → Cards) or Desktop.qml (turn it on in Desktop Widgets → General)."
+    title: "Included with crux"
+
+    Repeater {
+      model: root.ids(true)
+
+      delegate: SettingRow {
+        required property string modelData
+        readonly property var entry: Plugins.entries[modelData]
+        label: entry.label
+        description: entry.description
+
+        FlatButton {
+          visible: Plugins.has(modelData, "settings")
+          text: "Settings"
+          onClicked: root.navigate("plugins", "plugin:" + modelData)
+        }
+        FlatToggle {
+          checked: Plugins.isEnabled(modelData)
+          onToggled: checked => Plugins.setEnabled(modelData, checked)
+        }
+      }
+    }
+  }
+
+  SettingsSection {
+    title: "Plugin folder"
+    description: "For plugins you make or copy in yourself. The docs explain what goes in one."
 
     RowLayout {
       Layout.fillWidth: true
@@ -26,12 +57,12 @@ NScrollView {
       NText {
         text: Plugins.pluginsDir
         color: Colors.surfaceText
-        size: NText.Size.BodySm
+        size: NText.Size.BodyLg
         elide: Text.ElideMiddle
         Layout.fillWidth: true
       }
 
-      NButton {
+      FlatButton {
         height: 28
         text: "Rescan"
         onClicked: Plugins.rescan()
@@ -40,15 +71,14 @@ NScrollView {
   }
 
   SettingsSection {
-    title: "Discovered"
-    description: "Every plugin found in that folder, and whether it loaded cleanly."
+    title: "Your plugins"
 
     ColumnLayout {
       Layout.fillWidth: true
       spacing: 4
 
       Repeater {
-        model: Object.keys(Plugins.entries)
+        model: root.ids(false)
 
         delegate: Item {
           id: row
@@ -63,8 +93,6 @@ NScrollView {
             cutTopRight: true
             cutBottomLeft: true
             fillColor: Colors.alpha(row.entry.error ? Colors.error : Colors.primary, 0.1)
-            strokeColor: Colors.alpha(row.entry.error ? Colors.error : Colors.primary, 0.4)
-            strokeWidth: Tokens.borderModule
           }
 
           RowLayout {
@@ -82,34 +110,41 @@ NScrollView {
             NText {
               text: row.entry.label || row.modelData
               color: Colors.surfaceText
-              size: NText.Size.BodySm
+              size: NText.Size.BodyLg
               Layout.preferredWidth: 140
               elide: Text.ElideRight
             }
 
             NText {
               text: row.entry.error ? row.entry.error : row.entry.dir
-              color: Colors.labelText
-              size: NText.Size.Caption
+              color: Colors.hintText
+              size: NText.Size.Body
               elide: Text.ElideMiddle
               Layout.fillWidth: true
+            }
+
+            // Its background service; everything else runs only when used.
+            FlatToggle {
+              visible: !row.entry.error && row.entry.slots.indexOf("service") !== -1
+              checked: Plugins.isEnabled(row.modelData)
+              onToggled: checked => Plugins.setEnabled(row.modelData, checked)
             }
           }
         }
       }
 
       NText {
-        visible: Object.keys(Plugins.entries).length === 0
+        visible: root.ids(false).length === 0
         text: "No plugins found."
-        color: Colors.labelText
-        size: NText.Size.BodySm
+        color: Colors.hintText
+        size: NText.Size.BodyLg
       }
 
       NText {
         visible: Plugins.lastScanError !== ""
         text: Plugins.lastScanError
         color: Colors.error
-        size: NText.Size.Caption
+        size: NText.Size.Body
         wrapMode: Text.WordWrap
         Layout.fillWidth: true
       }

@@ -53,8 +53,9 @@ They open on the focused monitor. Each one also has a per-monitor target, `<name
 | `brightness` | Brightness |
 | `systemStats` | CPU, memory, disk and temperatures |
 | `clipboard` | Clipboard history |
-| `hue` | Philips Hue lights |
+| `hue` | Philips Hue lights, while that plugin is on |
 | `claudeUsage` | Claude usage |
+| `whatsNew` | What changed in this version |
 | `power` | Session menu (lock, suspend, log out, reboot, shut down) |
 
 Example: `qs ipc -c crux call settings openTab audio`
@@ -64,7 +65,7 @@ Example: `qs ipc -c crux call settings openTab audio`
 | Target | Function | Does | Returns |
 | --- | --- | --- | --- |
 | `lockscreen` | `lock` | Lock the screen | |
-| `volume` | `increase`, `decrease` | Step the output volume (step size is in Settings → Audio) | |
+| `volume` | `increase`, `decrease` | Step the output volume (step size is in Settings → Sound & Display → Volume) | |
 | `volume` | `muteOutput` | Toggle output mute | |
 | `darkMode` | `toggle`, `status` | Switch or report light/dark | `dark` or `light` |
 | `darkMode` | `set <mode>` | `light`, or anything else for dark | new mode |

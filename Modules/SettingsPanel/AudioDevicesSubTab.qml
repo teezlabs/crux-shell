@@ -38,11 +38,10 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
   SettingsSection {
-    title: "Output devices"
-    description: "Pick which speaker or headset gets audio by default."
+    title: "Speakers & headphones"
 
     ColumnLayout {
       Layout.fillWidth: true
@@ -57,7 +56,7 @@ NScrollView {
           Layout.fillWidth: true
           height: 34
           readonly property bool isDefault: root.sink && modelData.id === root.sink.id
-          color: sinkRow.isDefault ? Colors.primaryContainer : (hoverSink.hovered ? Colors.surfaceContainerHigh : "transparent")
+          color: sinkRow.isDefault ? "transparent" : (hoverSink.hovered ? Colors.flatFill : "transparent")
 
           RowLayout {
             anchors.fill: parent
@@ -66,14 +65,14 @@ NScrollView {
 
             Text {
               text: sinkRow.isDefault ? "●" : "○"
-              color: sinkRow.isDefault ? Colors.primary : Colors.labelText
+              color: sinkRow.isDefault ? Colors.primary : Colors.hintText
               font.pixelSize: Tokens.bodySize
             }
 
             NText {
               text: sinkRow.modelData.description || sinkRow.modelData.name || ""
-              color: sinkRow.isDefault ? Colors.primaryContainerText : Colors.surfaceText
-              size: NText.Size.BodySm
+              color: sinkRow.isDefault ? Colors.primary : Colors.surfaceText
+              size: NText.Size.BodyLg
               elide: Text.ElideRight
               Layout.fillWidth: true
             }
@@ -81,8 +80,8 @@ NScrollView {
             NText {
               visible: sinkRow.modelData.audio
               text: sinkRow.modelData.audio ? Math.round(sinkRow.modelData.audio.volume * 100) + "%" : ""
-              color: Colors.labelText
-              size: NText.Size.BodySm
+              color: Colors.hintText
+              size: NText.Size.BodyLg
             }
           }
 
@@ -100,15 +99,14 @@ NScrollView {
       NText {
         visible: root.allSinks.length === 0
         text: "No output devices found."
-        color: Colors.labelText
-        size: NText.Size.BodySm
+        color: Colors.hintText
+        size: NText.Size.BodyLg
       }
     }
   }
 
   SettingsSection {
-    title: "Input devices"
-    description: "Pick which microphone is used by default."
+    title: "Microphones"
 
     ColumnLayout {
       Layout.fillWidth: true
@@ -123,7 +121,7 @@ NScrollView {
           Layout.fillWidth: true
           height: 34
           readonly property bool isDefault: root.source && modelData.id === root.source.id
-          color: sourceRow.isDefault ? Colors.primaryContainer : (hoverSource.hovered ? Colors.surfaceContainerHigh : "transparent")
+          color: sourceRow.isDefault ? "transparent" : (hoverSource.hovered ? Colors.flatFill : "transparent")
 
           RowLayout {
             anchors.fill: parent
@@ -132,14 +130,14 @@ NScrollView {
 
             Text {
               text: sourceRow.isDefault ? "●" : "○"
-              color: sourceRow.isDefault ? Colors.primary : Colors.labelText
+              color: sourceRow.isDefault ? Colors.primary : Colors.hintText
               font.pixelSize: Tokens.bodySize
             }
 
             NText {
               text: sourceRow.modelData.description || sourceRow.modelData.name || ""
-              color: sourceRow.isDefault ? Colors.primaryContainerText : Colors.surfaceText
-              size: NText.Size.BodySm
+              color: sourceRow.isDefault ? Colors.primary : Colors.surfaceText
+              size: NText.Size.BodyLg
               elide: Text.ElideRight
               Layout.fillWidth: true
             }
@@ -147,8 +145,8 @@ NScrollView {
             NText {
               visible: sourceRow.modelData.audio
               text: sourceRow.modelData.audio ? Math.round(sourceRow.modelData.audio.volume * 100) + "%" : ""
-              color: Colors.labelText
-              size: NText.Size.BodySm
+              color: Colors.hintText
+              size: NText.Size.BodyLg
             }
           }
 
@@ -166,8 +164,8 @@ NScrollView {
       NText {
         visible: root.allSources.length === 0
         text: "No input devices found."
-        color: Colors.labelText
-        size: NText.Size.BodySm
+        color: Colors.hintText
+        size: NText.Size.BodyLg
       }
     }
   }

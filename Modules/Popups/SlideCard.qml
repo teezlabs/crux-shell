@@ -110,7 +110,15 @@ Item {
     root.shown = true;
   }
 
+  // True from closing until folded flat. Outside that a closed card isn't painted: moving the bar to another edge
+  // swaps its flat side, and the size animations would flash it at full size on the way.
+  property bool _folding: false
+  readonly property real _travel: (root.barLeft || root.barRight) ? root.width : root.height
+  on_TravelChanged: if (root._travel <= 0)
+    root._folding = false
+
   onShownChanged: {
+    root._folding = !root.shown;
     if (root.morphing)
       root.crossPos = root.shown ? Qt.binding(() => root._openCross()) : root.morphCross;
   }
@@ -155,6 +163,8 @@ Item {
     id: body
     anchors.fill: parent
     clip: true
+    // Not visible: that would hide the content from its own layout and lose the card's height.
+    opacity: root.shown || root._folding ? 1 : 0
 
   Chamfer {
     // Morph mode draws the outline at the animating size; otherwise full size, clipped.

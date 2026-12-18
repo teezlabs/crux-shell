@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Effects
 import qs.Commons
 
 // Chamfered dropdown; model is [{key, label}] or plain strings. A Controls Popup escapes clipping ancestors.
@@ -15,6 +16,7 @@ Item {
   property real popupMaxHeight: 220
   // A long list (font families run to ~600) needs filtering to be usable.
   property bool searchable: false
+  property bool flat: false
   property string query: ""
 
   signal selected(string key)
@@ -73,9 +75,9 @@ Item {
     chamferSize: Tokens.chamferIcon
     cutTopRight: true
     cutBottomLeft: true
-    fillColor: hover.hovered || popup.opened ? Colors.surfaceContainerHigh : Colors.surfaceContainer
+    fillColor: root.flat ? (hover.hovered || popup.opened ? Colors.flatHover : Colors.flatFill) : (hover.hovered || popup.opened ? Colors.surfaceContainerHigh : Colors.surfaceContainer)
     strokeColor: popup.opened ? Colors.primary : Colors.outline
-    strokeWidth: Tokens.borderModule
+    strokeWidth: root.flat ? 0 : Tokens.borderModule
   }
 
   NText {
@@ -87,7 +89,7 @@ Item {
     anchors.verticalCenter: parent.verticalCenter
     text: root.label === "" ? root.currentLabel : (root.label + ": " + root.currentLabel)
     size: root.textSize
-    color: root.currentKey === "" ? Colors.labelText : Colors.surfaceText
+    color: root.currentKey === "" ? (root.flat ? Colors.hintText : Colors.labelText) : Colors.surfaceText
   }
 
   // Caret drawn geometrically — no glyph font dependency.
@@ -129,6 +131,8 @@ Item {
   Popup {
     id: popup
     y: root.height + 2
+    // Any margin of 0 or more keeps the popup inside the window.
+    margins: Tokens.spaceMd
     width: root.width
     implicitHeight: Math.min(root.popupMaxHeight, list.contentHeight + 8 + (root.searchable ? 30 : 0))
     padding: 4
@@ -155,10 +159,26 @@ Item {
     }
 
     ListView {
+      id: list
+      readonly property bool scrollable: contentHeight > height
       NSmoothWheel {
         flickable: list
       }
-      id: list
+      // The fade and scrollbar say there's more: rows can end flush with the bottom edge.
+      NScrollFade {
+        id: fade
+        flickable: list
+      }
+      layer.enabled: fade.active
+      layer.effect: MultiEffect {
+        maskEnabled: true
+        maskSource: fade
+        maskThresholdMin: 0.5
+        maskSpreadAtMin: 1
+      }
+      ScrollBar.vertical: NScrollBar {
+        scrollable: list.scrollable
+      }
       anchors.top: root.searchable ? search.bottom : parent.top
       anchors.topMargin: root.searchable ? 4 : 0
       anchors.left: parent.left
@@ -172,14 +192,14 @@ Item {
       delegate: Item {
         id: row
         required property var modelData
-        width: list.width
+        width: list.width - (list.scrollable ? 4 + Tokens.spaceSm : 0)
         height: 24
 
         readonly property bool current: row.modelData.key === root.currentKey
 
         Rectangle {
           anchors.fill: parent
-          color: rowHover.hovered ? Colors.surfaceContainer : "transparent"
+          color: row.current && root.flat ? Colors.flatActive : (rowHover.hovered ? Colors.surfaceContainer : "transparent")
         }
 
         // Selection marker, per the spec's left-edge marker convention.

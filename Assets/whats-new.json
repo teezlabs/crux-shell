@@ -1,0 +1,38 @@
+[
+  {
+    "id": "2026-12-settings",
+    "date": "December 2026",
+    "items": [
+      {
+        "symbol": "settings",
+        "title": "Settings, rebuilt",
+        "text": "Fewer groups, every page listed in the sidebar, and text that's easier to read.",
+        "page": "home"
+      },
+      {
+        "symbol": "mouse",
+        "title": "Drag things into order",
+        "text": "Bar widgets, Control Center cards, tiles and shortcuts. The cog on a widget opens its options.",
+        "page": "bar/widgets"
+      },
+      {
+        "symbol": "computer",
+        "title": "Pick the bar's edge from pictures",
+        "text": "The bar now slides there, too.",
+        "page": "bar/layout"
+      },
+      {
+        "symbol": "bolt",
+        "title": "Hue, Homelab and Tailscale are plugins",
+        "text": "Off for new installs. If you already used one, it's still on with your settings.",
+        "page": "plugins/installed"
+      },
+      {
+        "symbol": "tv",
+        "title": "The page for arranging monitors is gone",
+        "text": "A layout you saved there still works. Change it in your Hyprland config.",
+        "page": ""
+      }
+    ]
+  }
+]

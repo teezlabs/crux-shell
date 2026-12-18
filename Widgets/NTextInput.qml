@@ -14,7 +14,9 @@ Item {
   property bool mono: false
   // Overrides the token family, for font-picker fields previewing their value.
   property string fontFamily: ""
-  property color fillColor: Colors.surface
+  // Outlined only while focused.
+  property bool flat: false
+  property color fillColor: root.flat ? Colors.flatFill : Colors.surface
   property real horizontalPadding: 8
 
   signal editingFinished
@@ -35,7 +37,7 @@ Item {
     cutTopRight: true
     cutBottomLeft: true
     fillColor: root.fillColor
-    strokeColor: input.activeFocus ? Colors.primary : Colors.outline
+    strokeColor: input.activeFocus ? Colors.primary : (root.flat ? "transparent" : Colors.outline)
     strokeWidth: Tokens.borderModule
   }
 
@@ -43,9 +45,9 @@ Item {
     id: placeholder
     anchors.fill: input
     visible: input.text === "" && !input.activeFocus
-    size: NText.Size.BodySm
+    size: root.flat ? NText.Size.Body : NText.Size.BodySm
     mono: root.mono
-    color: Colors.disabledText
+    color: root.flat ? Colors.labelText : Colors.disabledText
     verticalAlignment: Text.AlignVCenter
   }
 
@@ -60,7 +62,7 @@ Item {
     selectionColor: Colors.primaryContainer
     selectedTextColor: Colors.primaryContainerText
     font.family: root.fontFamily !== "" ? root.fontFamily : (root.mono ? Tokens.monoFontFamily : Tokens.fontFamily)
-    font.pixelSize: Tokens.bodySmSize
+    font.pixelSize: root.flat ? Tokens.bodySize : Tokens.bodySmSize
     selectByMouse: true
     onEditingFinished: root.editingFinished()
     onAccepted: root.accepted()

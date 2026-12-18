@@ -7,9 +7,10 @@ import Quickshell.Hyprland
 import qs.Commons
 import qs.Modules.ControlCenter
 import qs.Modules.SettingsPanel.Controls
+import qs.Services
 import qs.Widgets
 
-// Settings panel; new top-level tabs go in the `tabs` model below.
+// Settings panel; new pages go in the `tabs` model below and in SettingsContent.
 NPanelWindow {
   id: root
 
@@ -18,9 +19,9 @@ NPanelWindow {
   readonly property string screenName: screen ? screen.name : ""
   property string activeTab: "home"
 
-  // Search state. jumpSubTab is applied on change so later tab clicks aren't fought by a stale hit.
+  property string activePage: ""
+
   property string searchQuery: ""
-  property string jumpSubTab: ""
   readonly property var searchResults: {
     if (root.searchQuery.trim() === "")
       return [];
@@ -35,10 +36,15 @@ NPanelWindow {
     return out;
   }
 
-  // The sub-tab is set first: SettingsContent resets a tab to its first page when it opens with none.
+  // Without a page id this opens the group's first page.
+  function goTo(tab, page) {
+    const pages = (root.tabs.find(t => t.id === tab) || {}).pages || [];
+    root.activePage = page || (pages.length > 0 ? pages[0].id : "");
+    root.activeTab = tab;
+  }
+
   function jumpToSearchHit(entry) {
-    root.jumpSubTab = entry.subTab || "";
-    root.activeTab = entry.tab;
+    root.goTo(entry.tab, entry.subTab || "");
     root.searchQuery = "";
   }
 
@@ -53,167 +59,176 @@ NPanelWindow {
     onActivated: sidebar.focusSearch()
   }
 
-  // Sidebar order; a header is drawn wherever `section` changes.
+  // Sidebar order, with a gap wherever `section` changes. A page's `title` replaces its label above the content.
   readonly property var tabs: [
     {
       "id": "home",
       "label": "Home",
       "section": "",
       "icon": "go-home",
-      "description": "Your theme at a glance, quick switches and shortcuts"
+      "pages": []
     },
     {
-      "id": "general",
-      "label": "General",
-      "section": "",
-      "icon": "preferences-system",
-      "description": "Clock format, scrolling and keybinds"
-    },
-    {
-      "id": "appearance",
-      "label": "Appearance",
+      "id": "look",
+      "label": "Look",
       "section": "Personalize",
       "icon": "draw-brush",
-      "description": "Fonts, scale, window corners and color presets"
-    },
-    {
-      "id": "wallpaper",
-      "label": "Wallpaper",
-      "section": "Personalize",
-      "icon": "viewimage",
-      "description": "Wallpaper library, Wallhaven, theme generation and transitions"
+      "pages": [
+        { "id": "library", "label": "Wallpaper" },
+        { "id": "theme", "label": "Wallpaper colors" },
+        { "id": "presets", "label": "Color presets" },
+        { "id": "interface", "label": "Fonts & corners" }
+      ]
     },
     {
       "id": "bar",
       "label": "Bar",
       "section": "Personalize",
       "icon": "view-split-left-right",
-      "description": "Position, size and look of the bar, and the widgets on it"
+      "pages": [
+        { "id": "layout", "label": "Position & size", "title": "Bar position & size" },
+        { "id": "appearance", "label": "Style", "title": "Bar style" },
+        { "id": "widgets", "label": "Widgets", "title": "Bar widgets" },
+        { "id": "monitors", "label": "Monitors", "title": "Bar monitors" }
+      ]
     },
     {
       "id": "desktopWidgets",
-      "label": "Desktop Widgets",
+      "label": "Desktop",
       "section": "Personalize",
       "icon": "widget-alternatives",
-      "description": "Clock, music and weather cards on the desktop"
+      "pages": [
+        { "id": "general", "label": "Widgets", "title": "Desktop widgets" },
+        { "id": "clock", "label": "Clock", "title": "Desktop clock" },
+        { "id": "music", "label": "Music", "title": "Desktop music" },
+        { "id": "weather", "label": "Weather", "title": "Desktop weather" }
+      ]
     },
     {
       "id": "controlCenter",
       "label": "Control Center",
       "section": "Shell",
       "icon": "dashboard-show",
-      "description": "Toggle tiles, shortcut buttons and the weather and homelab cards"
+      "pages": [
+        { "id": "cards", "label": "Cards", "title": "Control Center cards" },
+        { "id": "buttons", "label": "Tiles & shortcuts" }
+      ]
     },
     {
       "id": "launcher",
-      "label": "Launcher",
+      "label": "Launcher & Clipboard",
       "section": "Shell",
       "icon": "view-grid",
-      "description": "The app launcher and clipboard history"
+      "pages": []
     },
     {
       "id": "notifications",
       "label": "Notifications",
       "section": "Shell",
       "icon": "notifications",
-      "description": "Popups, how long they stay, and history"
+      "pages": [
+        { "id": "general", "label": "Popups", "title": "Notification popups" },
+        { "id": "duration", "label": "Duration", "title": "Notification duration" },
+        { "id": "history", "label": "History", "title": "Notification history" },
+        { "id": "osd", "label": "Volume overlay" }
+      ]
     },
     {
-      "id": "osd",
-      "label": "OSD",
-      "section": "Shell",
-      "icon": "player-volume",
-      "description": "The volume overlay: where it shows and for how long"
-    },
-    {
-      "id": "audio",
-      "label": "Audio",
+      "id": "soundDisplay",
+      "label": "Sound & Display",
       "section": "System",
       "icon": "audio-volume-high",
-      "description": "Volume, output and input devices, and media"
+      "pages": [
+        { "id": "volume", "label": "Volume" },
+        { "id": "devices", "label": "Audio devices" },
+        { "id": "media", "label": "Media player" },
+        { "id": "brightness", "label": "Brightness" },
+        { "id": "nightLight", "label": "Night light" }
+      ]
     },
     {
-      "id": "display",
-      "label": "Display",
-      "section": "System",
-      "icon": "monitor",
-      "description": "Monitors, brightness and night light"
-    },
-    {
-      "id": "connections",
-      "label": "Connections",
+      "id": "devices",
+      "label": "Network & Devices",
       "section": "System",
       "icon": "network-wireless",
-      "description": "Saved Wi-Fi networks, Bluetooth and the Hue bridge"
+      "pages": [
+        { "id": "wifi", "label": "Wi-Fi" },
+        { "id": "bluetooth", "label": "Bluetooth" },
+        { "id": "vpn", "label": "VPN" },
+        { "id": "keyboard", "label": "Keyboard & scrolling" }
+      ]
     },
     {
-      "id": "peripherals",
-      "label": "Peripherals",
+      "id": "lockPower",
+      "label": "Lock & Power",
       "section": "System",
-      "icon": "input-mouse",
-      "description": "Keyboard, lock keys and VPN connections"
-    },
-    {
-      "id": "systemMonitor",
-      "label": "System Monitor",
-      "section": "System",
-      "icon": "office-chart-line",
-      "description": "How often stats are sampled and when they turn to warnings"
-    },
-    {
-      "id": "updates",
-      "label": "Updates",
-      "section": "System",
-      "icon": "system-software-update",
-      "description": "How updates are checked and the commands that run them"
-    },
-    {
-      "id": "lockScreen",
-      "label": "Lock Screen",
-      "section": "Session",
       "icon": "system-lock-screen",
-      "description": "Clock, wallpaper, status row and which monitors lock"
+      "pages": [
+        { "id": "lockScreen", "label": "Lock screen" },
+        { "id": "unlocking", "label": "Unlocking" },
+        { "id": "lockMonitors", "label": "Lock monitors" },
+        { "id": "idle", "label": "Idle" },
+        { "id": "idleCommands", "label": "Idle commands" },
+        { "id": "powerMenu", "label": "Power menu" }
+      ]
     },
     {
-      "id": "idle",
-      "label": "Idle",
-      "section": "Session",
-      "icon": "chronometer",
-      "description": "Screen off, lock and suspend timeouts, and custom idle commands"
-    },
-    {
-      "id": "sessionMenu",
-      "label": "Session Menu",
-      "section": "Session",
-      "icon": "system-shutdown",
-      "description": "Which power actions show and which ask to confirm"
-    },
-    {
-      "id": "hooks",
-      "label": "Hooks",
-      "section": "Advanced",
-      "icon": "code-context",
-      "description": "Commands that run when the shell does something"
+      "id": "advanced",
+      "label": "Advanced",
+      "section": "System",
+      "icon": "preferences-system",
+      "pages": [
+        { "id": "region", "label": "Region & units" },
+        { "id": "keybinds", "label": "Keybinds" },
+        { "id": "stats", "label": "System stats" },
+        { "id": "updates", "label": "Updates" },
+        { "id": "hooks", "label": "Hooks" },
+        { "id": "hookCommands", "label": "Hook commands" }
+      ]
     },
     {
       "id": "plugins",
       "label": "Plugins",
-      "section": "Advanced",
+      "section": "System",
       "icon": "plugins",
-      "description": "Installed and discovered bar plugins and their sources"
+      "pages": [
+        { "id": "installed", "label": "Installed", "title": "Plugins" },
+        { "id": "available", "label": "Get plugins" },
+        { "id": "sources", "label": "Sources", "title": "Plugin sources" }
+      ].concat(Plugins.idsFor("settings").map(id => ({ "id": "plugin:" + id, "label": Plugins.labelFor(id) })))
     },
     {
       "id": "about",
       "label": "About",
-      "section": "Advanced",
+      "section": "System",
       "icon": "help-about",
-      "description": "Version, build and links"
+      "pages": []
     }
   ]
 
+  // Ids openTab takes for what is now a page inside a group, so keybinds and scripts keep working.
+  readonly property var tabAliases: ({
+    "general": ["advanced", "region"],
+    "appearance": ["look", "interface"],
+    "wallpaper": ["look", "library"],
+    "osd": ["notifications", "osd"],
+    "audio": ["soundDisplay", "volume"],
+    "display": ["soundDisplay", "brightness"],
+    "connections": ["devices", "wifi"],
+    "peripherals": ["devices", "keyboard"],
+    "systemMonitor": ["advanced", "stats"],
+    "updates": ["advanced", "updates"],
+    "lockScreen": ["lockPower", "lockScreen"],
+    "idle": ["lockPower", "idle"],
+    "sessionMenu": ["lockPower", "powerMenu"],
+    "hooks": ["advanced", "hooks"]
+  })
+
   // NPanelWindow's IPC target and Popups.openTab both forward here.
+  // Takes a group id, "group/page", or an alias.
   function openTab(tab) {
-    activeTab = tab;
+    const target = tabAliases[tab] || tab.split("/");
+    goTo(target[0], target[1]);
     visible = true;
   }
 
@@ -228,7 +243,7 @@ NPanelWindow {
       chamferSize: Tokens.chamferPanel
       cutTopRight: true
       cutBottomLeft: true
-      fillColor: Colors.alpha(Colors.surface, Tokens.panelOpacity)
+      fillColor: Colors.alpha(Colors.barSurface, Tokens.panelOpacity)
       strokeColor: Colors.outline
       strokeWidth: Tokens.borderPanel
       shadow: true
@@ -248,21 +263,25 @@ NPanelWindow {
       // Pinned with min and max (docs/qml-gotchas.md).
       SettingsSidebar {
         id: sidebar
-        Layout.preferredWidth: 200
-        Layout.minimumWidth: 200
-        Layout.maximumWidth: 200
+        Layout.preferredWidth: 256
+        Layout.minimumWidth: 256
+        Layout.maximumWidth: 256
         Layout.fillHeight: true
 
         tabs: root.tabs
         searchResults: root.searchResults
         searchQuery: root.searchQuery
         activeTab: root.activeTab
+        activePage: root.activePage
         onSearchQueryEdited: text => root.searchQuery = text
-        onTabSelected: id => {
-          root.jumpSubTab = "";
-          root.activeTab = id;
-        }
+        onPageSelected: (tab, page) => root.goTo(tab, page)
         onJumpToSearchHit: entry => root.jumpToSearchHit(entry)
+      }
+
+      Rectangle {
+        Layout.preferredWidth: Tokens.borderDivider
+        Layout.fillHeight: true
+        color: Colors.hairline
       }
 
       // ---------------- Content ----------------
@@ -272,12 +291,14 @@ NPanelWindow {
 
         tabs: root.tabs
         activeTab: root.activeTab
-        jumpSubTab: root.jumpSubTab
-        onNavigate: (tab, subTab) => root.jumpToSearchHit({
-                                                         "tab": tab,
-                                                         "subTab": subTab
-                                                       })
+        activePage: root.activePage
+        open: root.visible
+        onNavigate: (tab, page) => root.goTo(tab, page)
         onCloseRequested: root.visible = false
+        onOpenWhatsNew: {
+          root.visible = false;
+          Popups.open("whatsNew", root.targetScreen);
+        }
         targetScreen: root.targetScreen
         screenName: root.screenName
       }

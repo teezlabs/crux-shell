@@ -12,32 +12,27 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
     SettingsSection {
       title: "Position"
-      description: "Which screen edge the bar sits on."
 
-      NSegmented {
-        model: ["top", "bottom", "left", "right"]
-        currentKey: Settings.data.bar.position
-        tileWidth: 80
-        tileHeight: 30
-        onSelected: key => Settings.data.bar.position = key
+      BarPositionPicker {
+        current: Settings.data.bar.position
+        onSelected: edge => Settings.data.bar.position = edge
       }
     }
 
     SettingsSection {
-      title: "Sizing"
-      description: "Spacing, padding, and thickness of the bar and its modules."
+      title: "Size"
 
       RowLayout {
         spacing: 10
 
         NText {
           text: "Density presets:"
-          color: Colors.labelText
-          size: NText.Size.Caption
+          color: Colors.hintText
+          size: NText.Size.Body
         }
 
         Repeater {
@@ -66,9 +61,7 @@ NScrollView {
               chamferSize: Tokens.chamferIcon
               cutTopRight: true
               cutBottomLeft: true
-              fillColor: densityHover.hovered ? Colors.surfaceContainerHigh : Colors.surfaceContainer
-              strokeColor: Colors.outline
-              strokeWidth: Tokens.borderModule
+              fillColor: densityHover.hovered ? Colors.flatHover : Colors.flatFill
             }
 
             NText {
@@ -77,7 +70,7 @@ NScrollView {
               anchors.centerIn: parent
               text: densityTile.modelData.label
               color: Colors.surfaceText
-              size: NText.Size.LabelXs
+              size: NText.Size.Caption
             }
 
             HoverHandler {
@@ -139,27 +132,27 @@ NScrollView {
 
       SettingRow {
         label: "Group sections"
-        NToggle {
+        FlatToggle {
           checked: Settings.data.bar.groupSections
           onToggled: checked => Settings.data.bar.groupSections = checked
         }
         NText {
-          text: "One surface per section with hairline splits, instead of an outline around every widget"
-          color: Colors.labelText
-          size: NText.Size.Caption
+          text: "Share one surface instead of outlining every widget"
+          color: Colors.hintText
+          size: NText.Size.Body
         }
       }
 
       SettingRow {
         label: "Floating"
-        NToggle {
+        FlatToggle {
           checked: Settings.data.bar.floating
           onToggled: checked => Settings.data.bar.floating = checked
         }
         NText {
-          text: "Off = a real bar flush with the screen edge, ignoring the gap below"
-          color: Colors.labelText
-          size: NText.Size.Caption
+          text: "Off puts the bar flush with the screen edge"
+          color: Colors.hintText
+          size: NText.Size.Body
         }
       }
 

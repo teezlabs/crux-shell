@@ -913,6 +913,32 @@ A plugin is a directory under `~/.config/crux/plugins/<name>/` with a `manifest.
 Only the source URL, which the user typed in themselves, is ever interpolated into a shell string. Everything that comes back from a registry, the plugin id in particular, travels as its own argv entry to `git`, `mkdir` and `cp`, because a compromised source could otherwise put shell metacharacters in an id and have them run. Ids also become directory names, so `_safeId` keeps only `[a-zA-Z0-9_-]` and rejects an empty result, which is the guard against an id like `../../..` escaping the plugins directory.
 
 
+### Included plugins
+
+Hue and Homelab became plugins on 2026-12-18, since most people have neither. They ship in crux's own `plugins/` directory rather than a separate repo, so they always match the internals they import, and they're off until `Settings.data.plugins.enabled` lists them. A local plugin with the same id wins.
+
+They needed three things plugins didn't have. `BarPopup.qml` becomes a `SlideCard` in `PopupHost`, and `SettingsPage.qml` a page under Plugins; both load only while opened, which keeps the rule that installing a plugin runs none of its code. `Plugins.config()` and `Plugins.save()` store settings in one `var` map, since a `JsonObject` can't grow a property per plugin. Open plugin popups are counted in `PopupHost.pluginsOpen`, changed by each card as it opens, closes or is destroyed, because `anyOpen` drives the input mask and can't name a `Repeater`'s items.
+
+Tailscale followed the same day. The Control Center's VPN button fell back to it, so plugins got a `Service.qml`: an object that lives while the plugin is on. `Services/Vpn.qml` uses the first one that offers `vpn` and doesn't know Tailscale by name. A service is the only part of a plugin that runs unasked, so a local plugin's waits for a switch too.
+
+`Plugins.adoptIncluded()` runs once per plugin that used to be built in, tracked in `adoptedIds`. It turns a plugin on for anyone who had a paired bridge or Hue widget, homelab hosts, or the VPN button or tile, and copies their settings. The old `hue` and `homelab` settings stay in the file, so going back to an older crux still works.
+
+## Closed cards flashed when the bar changed edge
+
+A closed `SlideCard` is collapsed on the axis it slides along and full size on the other. Moving the bar between a horizontal and a vertical edge swaps those axes, so the width and height animations took all 14 closed cards through a visible size at once, seen as a grey block over the desktop. A card is now painted only while it's open or folding. It uses `opacity`, not `visible`, because hidden content reports no implicit height and the card would lose its size.
+
+## The bar remaps when it changes edge
+
+Changing a mapped bar's anchors makes Hyprland animate the layer from its old box to its new one, about 0.75 seconds at the default speed. Between a vertical and a horizontal edge the box in between is a large rectangle, the bar's buffer covers only a strip of it, and with a blur rule on `crux-bar` the rest fills with solid grey. So `shell.qml` slides the bar into its edge, unmaps it and its backdrop, switches `barPosition`, maps them again and slides the bar out. Hyprland's default fade for a mapping layer was tried first, and read as slow and generic; `Services/HyprRules.qml` turns it off for the bar. It only shows on a real compositor: it was reproduced in a nested Hyprland with a headless output, by taking `grim` stills through the change.
+
+## Publishing a list of objects one at a time crashed Qt
+
+`HueBridge` kept its room objects in an `Instantiator` and copied each one into `groups` from `onObjectAdded`. Every copy rebuilt the settings page's `Repeater` while the `Instantiator` was still working, and on 2026-12-18 that read a room that had already been deleted: a segfault in `VDMListDelegateDataType::createMissingProperties`, right after pairing. It's a race; 480 pairings against a fake bridge didn't hit it again, so the evidence is the core dump. Build such a list completely with `Component.createObject`, assign it once, and only then destroy the old objects.
+
+## What's new
+
+The popup shows hand-written notes from `Assets/whats-new.json`, not GitHub's generated ones, which list PR titles. The file ships with the code, so it needs no network and can't describe a version you don't have. Entries are keyed by an `id` rather than the version, because `pkgver` is only raised at release time and `crux-shell-git` users are always between versions. It opens once, on the focused monitor, counts as seen once it's closed, and stays away from first runs and fullscreen windows.
+
 ## The greetd greeter
 
 `greeter.qml` is a second entry point in the crux root, so `qs -p <crux>/greeter.qml` resolves `qs.Commons` and `qs.Widgets` and the login screen is drawn with the same components as the shell, not a copy the way the SDDM theme is. It runs as the `greeter` user, which can't read `/home`, so it takes its settings from `$XDG_CONFIG_HOME/crux/settings.json` in a greeter-owned directory, and the wallpaper path in that copy points at a world-readable file. `Modules/Greeter/GreeterContext.qml` drives Quickshell's `Greetd` service: Enter starts a session for the selected user and answers the first secret prompt with the typed text, and any further prompt (a second factor) hands the field back to the user. `Greetd.launch(..., true)` quits the greeter once the session starts.
@@ -946,6 +972,16 @@ The mark is the shell's chamfered octagon with its right edge removed, so the C 
 On 2026-12-03 the page list was reorganized after noctalia's, because labels had drifted away from what the pages held: "Input" opened the General page, "Power" held idle and the session menu, and the OSD sat inside Notifications. Now every page is named for its content. General sits at the top with Home; OSD and Session Menu are their own pages; Hue is a subtab of Connections, next to Wi-Fi and Bluetooth. The long single-scroll pages (Audio, Control Center, Desktop Widgets) are split into subtabs, and so is Bar's old Layout subtab.
 
 Where crux differs from noctalia: Bar has Layout / Appearance / Monitors / Widgets, not noctalia's Behavior subtab, since auto-hide would be the only thing on it. Desktop Widgets gets one subtab per card rather than noctalia's per-widget dialogs. Tab and subtab ids that existed before (`general`, `idle`, `bar/layout`) kept their names, so Home's shortcuts and any `openTab` caller still land in the same place.
+
+On 2026-12-18 the 22 pages became 12, because they still followed how crux is built rather than what someone wants to change: colors were split between Appearance and Wallpaper, VPN sat under Peripherals and scroll direction under General. Small pages became subtabs of Look, Notifications, Sound & Display, Network & Devices, Lock & Power and Advanced. The old page ids still work in `openTab`, through `tabAliases` in `SettingsWindow.qml`. The tab bars went the same day: the open group now lists its pages in the sidebar, so every page is found the same way.
+
+The panel was also restyled after the bar, because it read as a different program: grey cards inside an outlined panel, an outline on every control and a filled block for the selection, next to a bar with one tinted surface and bare icons. Settings has its own `Flat*` controls, a `flat` switch on the shared ones, so popups and the Control Center keep their outlines. This isn't Direction D: it stays inside the settings panel, and the panel keeps its outline and cut corners.
+
+Order is set by dragging, after noctalia's section editor and its Control Center card list; the up and down buttons were slow and hid the layout. `Controls/DragTiles.qml` does both, as a grid or as one column with switches. It previews the drop by sliding tiles into place, and always keeps a slot for the add tile so a section doesn't resize under the pointer. A bar widget's cog opens the page that holds its settings when they're shared with the rest of crux, and edits in place when they belong to that one widget (custom button, spacer, tray).
+
+The first version was hard to read. Departure Mono is drawn on an 11px grid, so the 12px body text smeared; descriptions were 3.8:1 against the surface; and the open page was only a text color and a 2px mark. Text now steps 15/13/11, descriptions use `Colors.hintText` (6.5:1), and the open page gets a filled cell.
+
+The page for arranging screens was removed on 2026-12-18 at the user's request; monitors are set in the Hyprland config. A `~/.config/hypr/crux-monitors.lua` it saved earlier still works, since `hyprland.lua` loads it without crux.
 
 ## Launcher SSH and web search
 

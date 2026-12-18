@@ -22,6 +22,7 @@ RowLayout {
 
   NSlider {
     id: slider
+    flat: true
     Layout.fillWidth: root.sliderWidth <= 0
     Layout.preferredWidth: root.sliderWidth > 0 ? root.sliderWidth : implicitWidth
     from: root.from
@@ -38,7 +39,7 @@ RowLayout {
     Layout.preferredWidth: root.readoutWidth > 0 ? root.readoutWidth : implicitWidth
     text: root.readoutText !== "" ? root.readoutText : root.format(root.value)
     horizontalAlignment: Text.AlignRight
-    size: NText.Size.BodySm
-    color: Colors.labelText
+    size: NText.Size.Body
+    color: Colors.hintText
   }
 }

@@ -28,11 +28,9 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
     SettingsSection {
-      title: "System hooks"
-      description: "Each hook is a shell command run with `sh -lc`. Commands are stored in settings.json under hooks.*."
 
       ColumnLayout {
         Layout.fillWidth: true

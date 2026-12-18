@@ -1,0 +1,6 @@
+{
+  "id": "Homelab",
+  "label": "Homelab",
+  "description": "A Control Center card that shows which of your servers are online.",
+  "symbol": "dns"
+}

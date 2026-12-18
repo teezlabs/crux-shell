@@ -11,6 +11,9 @@ NScrollView {
   id: root
   contentHeight: col.implicitHeight
 
+  // Asks the window to make way for the release notes.
+  signal openWhatsNew
+
   property string commitHash: "…"
   property string commitDate: "…"
   property string qsVersion: "…"
@@ -63,11 +66,11 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
   SettingsSection {
     title: "crux"
-    description: "A personal QuickShell build for Hyprland."
+    description: "A Quickshell desktop for Hyprland."
 
     GridLayout {
       Layout.fillWidth: true
@@ -78,58 +81,63 @@ NScrollView {
       NText {
         Layout.alignment: Qt.AlignTop
         text: root.packageVersion !== "" ? "Version" : "Commit"
-        color: Colors.labelText
-        size: NText.Size.BodySm
+        color: Colors.hintText
+        size: NText.Size.BodyLg
       }
       NText {
         Layout.fillWidth: true
         text: root.packageVersion || root.commitHash + " (" + root.commitDate + ")"
         color: Colors.surfaceText
-        size: NText.Size.BodySm
+        size: NText.Size.BodyLg
         wrapMode: Text.WrapAnywhere
       }
 
       NText {
         Layout.alignment: Qt.AlignTop
         text: "Config dir"
-        color: Colors.labelText
-        size: NText.Size.BodySm
+        color: Colors.hintText
+        size: NText.Size.BodyLg
       }
       NText {
         Layout.fillWidth: true
         text: Quickshell.shellDir
         color: Colors.surfaceText
-        size: NText.Size.BodySm
+        size: NText.Size.BodyLg
         wrapMode: Text.WrapAnywhere
       }
 
       NText {
         Layout.alignment: Qt.AlignTop
         text: "Settings file"
-        color: Colors.labelText
-        size: NText.Size.BodySm
+        color: Colors.hintText
+        size: NText.Size.BodyLg
       }
       NText {
         Layout.fillWidth: true
         text: Settings.settingsFile
         color: Colors.surfaceText
-        size: NText.Size.BodySm
+        size: NText.Size.BodyLg
         wrapMode: Text.WrapAnywhere
       }
 
       NText {
         Layout.alignment: Qt.AlignTop
         text: "Quickshell"
-        color: Colors.labelText
-        size: NText.Size.BodySm
+        color: Colors.hintText
+        size: NText.Size.BodyLg
       }
       NText {
         Layout.fillWidth: true
         text: root.qsVersion
         color: Colors.surfaceText
-        size: NText.Size.BodySm
+        size: NText.Size.BodyLg
         wrapMode: Text.WrapAnywhere
       }
+    }
+
+    FlatButton {
+      text: "What's new"
+      onClicked: root.openWhatsNew()
     }
   }
   }

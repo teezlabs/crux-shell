@@ -12,11 +12,10 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
     SettingsSection {
-      title: "Retention"
-      description: "How many past notifications the history popup keeps. Session-only, not written to disk."
+      description: "Cleared when crux restarts."
 
     SettingRow {
       label: "History limit"
@@ -48,7 +47,7 @@ NScrollView {
         visible: Notifs.history.length > 0
         text: "CLEAR ALL"
         color: Colors.error
-        size: NText.Size.LabelXs
+        size: NText.Size.Caption
 
         HoverHandler {
           cursorShape: Qt.PointingHandCursor
@@ -66,8 +65,8 @@ NScrollView {
       NText {
         visible: Notifs.history.length === 0
         text: "No notifications yet"
-        color: Colors.labelText
-        size: NText.Size.BodySm
+        color: Colors.hintText
+        size: NText.Size.BodyLg
       }
 
       Repeater {
@@ -78,7 +77,7 @@ NScrollView {
           required property var modelData
           Layout.fillWidth: true
           height: 30
-          color: rowHover.hovered ? Colors.surfaceContainerHigh : "transparent"
+          color: rowHover.hovered ? Colors.flatFill : "transparent"
 
           RowLayout {
             anchors.fill: parent
@@ -89,8 +88,8 @@ NScrollView {
             NText {
               tracking: true
               text: (rowItem.modelData.appName || "").toUpperCase()
-              color: Colors.labelText
-              size: NText.Size.LabelXs
+              color: Colors.hintText
+              size: NText.Size.Caption
               Layout.preferredWidth: 110
               elide: Text.ElideRight
             }
@@ -98,14 +97,14 @@ NScrollView {
             NText {
               text: rowItem.modelData.summary || ""
               color: Colors.surfaceText
-              size: NText.Size.BodySm
+              size: NText.Size.BodyLg
               elide: Text.ElideRight
               Layout.fillWidth: true
             }
 
             Text {
               text: "×"
-              color: Colors.labelText
+              color: Colors.hintText
               font.pixelSize: Tokens.bodyLgSize
 
               HoverHandler {
@@ -126,8 +125,8 @@ NScrollView {
       NText {
         visible: Notifs.history.length > 20
         text: "+ " + (Notifs.history.length - 20) + " more — open the bar's notification history icon to see all"
-        color: Colors.labelText
-        size: NText.Size.Caption
+        color: Colors.hintText
+        size: NText.Size.Body
       }
     }
   }

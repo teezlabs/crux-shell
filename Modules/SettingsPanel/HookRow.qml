@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import qs.Commons
+import qs.Modules.SettingsPanel.Controls
 import qs.Widgets
 
 // One hook entry: label + command preview + EDIT/SET button (opens HookEditPopup).
@@ -23,15 +24,15 @@ RowLayout {
     NText {
       text: root.label
       color: root.value ? Colors.surfaceText : Colors.surfaceTextMuted
-      size: NText.Size.BodySm
+      size: NText.Size.BodyLg
       font.weight: Font.DemiBold
     }
 
     NText {
       tracking: true
       text: root.description
-      color: Colors.labelText
-      size: NText.Size.Caption
+      color: Colors.hintText
+      size: NText.Size.Body
       wrapMode: Text.WordWrap
       Layout.fillWidth: true
     }
@@ -40,17 +41,17 @@ RowLayout {
       visible: root.value !== ""
       text: root.value
       color: Colors.primary
-      size: NText.Size.Caption
+      size: NText.Size.Body
       elide: Text.ElideMiddle
       Layout.fillWidth: true
     }
   }
 
-  NButton {
+  FlatButton {
     height: 26
     implicitWidth: 48
     text: root.value ? "EDIT" : "SET"
-    textSize: NText.Size.LabelXs
+    textSize: NText.Size.Caption
     onClicked: root.editClicked()
   }
 }

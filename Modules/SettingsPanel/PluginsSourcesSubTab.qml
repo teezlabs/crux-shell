@@ -15,11 +15,11 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
     SettingsSection {
       title: "Add a source"
-      description: "A git repo URL — cloned shallow/sparse, only registry.json is ever fetched until you install something."
+      description: "The address of a git repository that lists plugins."
 
       ColumnLayout {
         Layout.fillWidth: true
@@ -34,8 +34,8 @@ NScrollView {
             chamferSize: Tokens.chamferIcon
             cutTopRight: true
             cutBottomLeft: true
-            fillColor: Colors.surface
-            strokeColor: urlInput.activeFocus ? Colors.primary : Colors.outline
+            fillColor: Colors.flatFill
+            strokeColor: urlInput.activeFocus ? Colors.primary : "transparent"
             strokeWidth: Tokens.borderModule
           }
 
@@ -45,8 +45,8 @@ NScrollView {
             anchors.verticalCenter: parent.verticalCenter
             anchors.leftMargin: 8
             text: "https://github.com/user/crux-plugins"
-            color: Colors.labelText
-            size: NText.Size.BodySm
+            color: Colors.hintText
+            size: NText.Size.BodyLg
           }
 
           TextInput {
@@ -57,7 +57,7 @@ NScrollView {
             verticalAlignment: Text.AlignVCenter
             color: Colors.surfaceText
             font.family: Tokens.fontFamily
-            font.pixelSize: Tokens.bodySmSize
+            font.pixelSize: Tokens.bodySize
             selectByMouse: true
             onTextChanged: root.newUrl = text
           }
@@ -74,8 +74,8 @@ NScrollView {
               chamferSize: Tokens.chamferIcon
               cutTopRight: true
               cutBottomLeft: true
-              fillColor: Colors.surface
-              strokeColor: nameInput.activeFocus ? Colors.primary : Colors.outline
+              fillColor: Colors.flatFill
+              strokeColor: nameInput.activeFocus ? Colors.primary : "transparent"
               strokeWidth: Tokens.borderModule
             }
 
@@ -85,8 +85,8 @@ NScrollView {
               anchors.verticalCenter: parent.verticalCenter
               anchors.leftMargin: 8
               text: "Display name (optional)"
-              color: Colors.labelText
-              size: NText.Size.BodySm
+              color: Colors.hintText
+              size: NText.Size.BodyLg
             }
 
             TextInput {
@@ -97,7 +97,7 @@ NScrollView {
               verticalAlignment: Text.AlignVCenter
               color: Colors.surfaceText
               font.family: Tokens.fontFamily
-              font.pixelSize: Tokens.bodySmSize
+              font.pixelSize: Tokens.bodySize
               selectByMouse: true
               onTextChanged: root.newName = text
             }
@@ -111,16 +111,14 @@ NScrollView {
               chamferSize: Tokens.chamferIcon
               cutTopRight: true
               cutBottomLeft: true
-              fillColor: addHover.hovered ? Colors.primaryContainer : Colors.surfaceContainer
-              strokeColor: Colors.primary
-              strokeWidth: Tokens.borderModule
+              fillColor: addHover.hovered ? Colors.flatHover : Colors.flatFill
             }
             NText {
               id: addLabel
               anchors.centerIn: parent
               text: "Add"
               color: Colors.primary
-              size: NText.Size.BodySm
+              size: NText.Size.BodyLg
             }
             HoverHandler {
               id: addHover
@@ -149,8 +147,8 @@ NScrollView {
     }
 
     SettingsSection {
-      title: "Sources"
-      description: "Toggle a source off to stop it contributing to Available without deleting it."
+      title: "Your sources"
+      description: "Turn one off to hide its plugins without removing it."
 
       ColumnLayout {
         Layout.fillWidth: true
@@ -171,9 +169,7 @@ NScrollView {
               chamferSize: Tokens.chamferIcon
               cutTopRight: true
               cutBottomLeft: true
-              fillColor: Colors.surfaceContainer
-              strokeColor: srcRow.modelData.enabled === false ? Colors.outline : Colors.primary
-              strokeWidth: Tokens.borderModule
+              fillColor: Colors.flatFill
             }
 
             RowLayout {
@@ -188,20 +184,20 @@ NScrollView {
                 NText {
                   text: srcRow.modelData.name || srcRow.modelData.url
                   color: Colors.surfaceText
-                  size: NText.Size.BodySm
+                  size: NText.Size.BodyLg
                   elide: Text.ElideMiddle
                   Layout.fillWidth: true
                 }
                 NText {
                   text: srcRow.modelData.url
-                  color: Colors.labelText
-                  size: NText.Size.Caption
+                  color: Colors.hintText
+                  size: NText.Size.Body
                   elide: Text.ElideMiddle
                   Layout.fillWidth: true
                 }
               }
 
-              NToggle {
+              FlatToggle {
                 checked: srcRow.modelData.enabled !== false
                 onToggled: checked => {
                   var list = Settings.data.plugins.sources.slice();
@@ -216,7 +212,7 @@ NScrollView {
                 tracking: true
                 text: "REMOVE"
                 color: Colors.error
-                size: NText.Size.LabelXs
+                size: NText.Size.Caption
                 HoverHandler {
                   cursorShape: Qt.PointingHandCursor
                 }
@@ -235,8 +231,8 @@ NScrollView {
         NText {
           visible: Settings.data.plugins.sources.length === 0
           text: "No sources yet."
-          color: Colors.labelText
-          size: NText.Size.BodySm
+          color: Colors.hintText
+          size: NText.Size.BodyLg
         }
       }
     }

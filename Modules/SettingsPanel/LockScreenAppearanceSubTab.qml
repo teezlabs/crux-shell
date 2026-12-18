@@ -11,16 +11,15 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
     SettingsSection {
       title: "Clock"
-      description: "The time/date format shown on the lock screen."
 
     SettingRow {
       label: "Time format"
 
-      NTextInput {
+      FlatTextInput {
         id: clockInput
         Layout.preferredWidth: 160
         height: 28
@@ -30,15 +29,15 @@ NScrollView {
 
       NText {
         text: "Qt date/time format, e.g. HH:mm or h:mm AP"
-        color: Colors.labelText
-        size: NText.Size.Caption
+        color: Colors.hintText
+        size: NText.Size.Body
       }
     }
 
     SettingRow {
       label: "Date format"
 
-      NTextInput {
+      FlatTextInput {
         id: dateInput
         Layout.preferredWidth: 220
         height: 28
@@ -50,18 +49,17 @@ NScrollView {
 
   SettingsSection {
     title: "Wallpaper"
-    description: "The background image and its blur/dim, behind the unlock form."
 
     SettingRow {
       label: "Custom wallpaper"
-      NToggle {
+      FlatToggle {
         checked: Settings.data.lockScreen.useCustomWallpaper
         onToggled: checked => Settings.data.lockScreen.useCustomWallpaper = checked
       }
       NText {
-        text: "Off = mirror the live desktop wallpaper"
-        color: Colors.labelText
-        size: NText.Size.Caption
+        text: "Off uses your desktop wallpaper"
+        color: Colors.hintText
+        size: NText.Size.Body
       }
     }
 
@@ -69,7 +67,7 @@ NScrollView {
       visible: Settings.data.lockScreen.useCustomWallpaper
       label: "Image path"
 
-      NTextInput {
+      FlatTextInput {
         id: wpInput
         Layout.fillWidth: true
         height: 28
@@ -106,47 +104,46 @@ NScrollView {
   }
 
   SettingsSection {
-    title: "Status row"
-    description: "Shown top-right of the unlock form."
+    title: "Show on the lock screen"
 
     SettingRow {
       label: "Network"
-      NToggle {
+      FlatToggle {
         checked: Settings.data.lockScreen.showNetwork
         onToggled: checked => Settings.data.lockScreen.showNetwork = checked
       }
     }
     SettingRow {
       label: "Battery"
-      NToggle {
+      FlatToggle {
         checked: Settings.data.lockScreen.showBattery
         onToggled: checked => Settings.data.lockScreen.showBattery = checked
       }
     }
     SettingRow {
       label: "Volume"
-      NToggle {
+      FlatToggle {
         checked: Settings.data.lockScreen.showVolume
         onToggled: checked => Settings.data.lockScreen.showVolume = checked
       }
     }
     SettingRow {
       label: "Notifications"
-      NToggle {
+      FlatToggle {
         checked: Settings.data.lockScreen.showNotifications
         onToggled: checked => Settings.data.lockScreen.showNotifications = checked
       }
     }
     SettingRow {
       label: "Now playing"
-      NToggle {
+      FlatToggle {
         checked: Settings.data.lockScreen.showMediaControls
         onToggled: checked => Settings.data.lockScreen.showMediaControls = checked
       }
       NText {
-        text: "Read-only track info, no playback buttons on the lock screen"
-        color: Colors.labelText
-        size: NText.Size.Caption
+        text: "Track name only"
+        color: Colors.hintText
+        size: NText.Size.Body
       }
     }
   }

@@ -12,19 +12,17 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
     SettingsSection {
-      title: "Appearance"
-      description: "Border, auto-hide, and the opacity of the bar strip and its module plates."
 
       SettingRow {
         label: "Border"
-        NToggle {
+        FlatToggle {
           checked: Settings.data.bar.showBorder
           onToggled: checked => Settings.data.bar.showBorder = checked
         }
-        NSlider {
+        FlatSlider {
           Layout.preferredWidth: 140
           Layout.leftMargin: 10
           enabled: Settings.data.bar.showBorder
@@ -37,32 +35,32 @@ NScrollView {
         }
         NText {
           text: Settings.data.bar.borderWidth + "px"
-          color: Colors.labelText
-          size: NText.Size.BodySm
+          color: Colors.hintText
+          size: NText.Size.BodyLg
           opacity: Settings.data.bar.showBorder ? 1 : 0.4
         }
       }
 
       SettingRow {
         label: "Auto-hide"
-        NToggle {
+        FlatToggle {
           checked: Settings.data.bar.autoHide
           onToggled: checked => Settings.data.bar.autoHide = checked
         }
         NText {
           text: "Show only when the pointer touches the bar's edge"
-          color: Colors.labelText
-          size: NText.Size.Caption
+          color: Colors.hintText
+          size: NText.Size.Body
         }
       }
 
       SettingRow {
         label: "Background"
-        NToggle {
+        FlatToggle {
           checked: Settings.data.bar.showBackground
           onToggled: checked => Settings.data.bar.showBackground = checked
         }
-        NSlider {
+        FlatSlider {
           Layout.preferredWidth: 140
           Layout.leftMargin: 10
           enabled: Settings.data.bar.showBackground
@@ -75,15 +73,15 @@ NScrollView {
         }
         NText {
           text: Math.round(Settings.data.bar.barBackgroundOpacity * 100) + "%"
-          color: Colors.labelText
-          size: NText.Size.BodySm
+          color: Colors.hintText
+          size: NText.Size.BodyLg
           opacity: Settings.data.bar.showBackground ? 1 : 0.4
         }
       }
 
       SettingRow {
         label: "Module opacity"
-        NSlider {
+        FlatSlider {
           Layout.preferredWidth: 140
           // Floating pill hides the group plates, so there is nothing for this to tint.
           enabled: !(Tokens.barPill && Settings.data.bar.groupSections)
@@ -96,15 +94,15 @@ NScrollView {
         }
         NText {
           text: Math.round(Settings.data.bar.backgroundOpacity * 100) + "%"
-          color: Colors.labelText
-          size: NText.Size.BodySm
+          color: Colors.hintText
+          size: NText.Size.BodyLg
           opacity: Tokens.barPill && Settings.data.bar.groupSections ? 0.4 : 1
         }
         NText {
           visible: Tokens.barPill && Settings.data.bar.groupSections
           text: "No module plates while floating"
-          color: Colors.labelText
-          size: NText.Size.Caption
+          color: Colors.hintText
+          size: NText.Size.Body
         }
       }
     }

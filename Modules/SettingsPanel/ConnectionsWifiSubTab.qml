@@ -15,11 +15,11 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
   SettingsSection {
-    title: "Saved Wi-Fi networks"
-    description: "Autoconnect priority (higher connects first when more than one saved network is in range) and removal — live scan/connect/forget for nearby networks are in the WI-FI popup, not here."
+    title: "Saved networks"
+    description: "When several are in range, the highest number connects first. Join new networks from the Wi-Fi popup."
 
     ColumnLayout {
       Layout.fillWidth: true
@@ -36,7 +36,7 @@ NScrollView {
 
           Rectangle {
             anchors.fill: parent
-            color: netHover.hovered ? Colors.surfaceContainerHigh : "transparent"
+            color: netHover.hovered ? Colors.flatFill : "transparent"
           }
 
           RowLayout {
@@ -47,27 +47,27 @@ NScrollView {
 
             Text {
               text: netRow.modelData.active ? "●" : "○"
-              color: netRow.modelData.active ? Colors.primary : Colors.labelText
-              font.pixelSize: Tokens.bodySmSize
+              color: netRow.modelData.active ? Colors.primary : Colors.hintText
+              font.pixelSize: Tokens.bodySize
             }
 
             NText {
               text: netRow.modelData.name
               color: Colors.surfaceText
-              size: NText.Size.BodySm
+              size: NText.Size.BodyLg
               elide: Text.ElideRight
-              Layout.preferredWidth: 160
+              Layout.fillWidth: true
             }
 
-            NToggle {
+            FlatToggle {
               checked: netRow.modelData.autoconnect
               onToggled: checked => NetworkManager.setAutoconnect(netRow.modelData.uuid, checked)
             }
             NText {
               tracking: true
               text: "AUTO"
-              color: Colors.labelText
-              size: NText.Size.LabelXs
+              color: Colors.hintText
+              size: NText.Size.Caption
             }
 
             NValueSlider {
@@ -81,13 +81,9 @@ NScrollView {
               onMoved: value => NetworkManager.setPriority(netRow.modelData.uuid, Math.round(value))
             }
 
-            Item {
-              Layout.fillWidth: true
-            }
-
             Text {
               text: "×"
-              color: forgetHover.hovered ? Colors.error : Colors.labelText
+              color: forgetHover.hovered ? Colors.error : Colors.hintText
               font.pixelSize: Tokens.bodyLgSize
               HoverHandler {
                 id: forgetHover
@@ -110,9 +106,9 @@ NScrollView {
 
       NText {
         visible: root.savedNetworks.length === 0
-        text: "No saved Wi-Fi networks (nmcli connection show)."
-        color: Colors.labelText
-        size: NText.Size.BodySm
+        text: "No saved networks."
+        color: Colors.hintText
+        size: NText.Size.BodyLg
       }
     }
   }

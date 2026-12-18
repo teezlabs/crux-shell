@@ -12,15 +12,13 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
     SettingsSection {
-      title: "Clock"
-      description: "Big digits with a date line under them."
 
       SettingRow {
         label: "Show"
-        NToggle {
+        FlatToggle {
           checked: Settings.data.desktopWidgets.clockEnabled
           onToggled: checked => Settings.data.desktopWidgets.clockEnabled = checked
         }
@@ -28,7 +26,7 @@ NScrollView {
       SettingRow {
         label: "Card background"
         description: "Off draws the digits straight on the wallpaper"
-        NToggle {
+        FlatToggle {
           checked: Settings.data.desktopWidgets.clockCard
           onToggled: checked => Settings.data.desktopWidgets.clockCard = checked
         }
@@ -36,7 +34,7 @@ NScrollView {
       SettingRow {
         label: "Time format"
         description: "Qt format: HH:mm, HH:mm:ss, h:mm AP"
-        NTextInput {
+        FlatTextInput {
           Layout.preferredWidth: 180
           height: 28
           text: Settings.data.desktopWidgets.clockFormat
@@ -46,7 +44,7 @@ NScrollView {
       SettingRow {
         label: "Date format"
         description: "Leave empty to hide the date"
-        NTextInput {
+        FlatTextInput {
           Layout.preferredWidth: 180
           height: 28
           text: Settings.data.desktopWidgets.clockDateFormat

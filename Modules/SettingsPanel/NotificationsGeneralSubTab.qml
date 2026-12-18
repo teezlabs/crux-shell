@@ -12,22 +12,20 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
     SettingsSection {
-      title: "Popups"
-      description: "Turn popups on or off, mute them temporarily, and cap how many stack at once."
 
     SettingRow {
       label: "Enabled"
-      NToggle {
+      FlatToggle {
         checked: Settings.data.notifications.enabled
         onToggled: checked => Settings.data.notifications.enabled = checked
       }
       NText {
-        text: "Off disables the live popup stack only — history still logs every real notification."
-        color: Colors.labelText
-        size: NText.Size.Caption
+        text: "History keeps working when this is off"
+        color: Colors.hintText
+        size: NText.Size.Body
         wrapMode: Text.WordWrap
         Layout.fillWidth: true
       }
@@ -35,14 +33,14 @@ NScrollView {
 
     SettingRow {
       label: "Do not disturb"
-      NToggle {
+      FlatToggle {
         checked: Settings.data.notifications.doNotDisturb
         onToggled: checked => Settings.data.notifications.doNotDisturb = checked
       }
       NText {
-        text: "Temporary — suppresses popups without turning them off entirely."
-        color: Colors.labelText
-        size: NText.Size.Caption
+        text: "Silence popups for now"
+        color: Colors.hintText
+        size: NText.Size.Body
       }
     }
 
@@ -62,7 +60,6 @@ NScrollView {
 
   SettingsSection {
     title: "Position"
-    description: "Which corner of the screen new popups appear in."
 
     NSegmented {
       model: [
@@ -91,7 +88,6 @@ NScrollView {
 
     SettingsSection {
       title: "Card"
-      description: "Background opacity of the popup card itself."
 
       SettingRow {
         label: "Background opacity"
@@ -108,8 +104,8 @@ NScrollView {
     }
 
     SettingsSection {
-      title: "Monitors"
-      description: "Which screens show popups. None selected = all monitors."
+      title: "Show popups on"
+      description: "With none on, every monitor shows them."
 
       RowLayout {
         spacing: 6

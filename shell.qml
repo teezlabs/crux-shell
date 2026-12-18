@@ -20,6 +20,7 @@ import qs.Modules.LockScreen
 import qs.Modules.OSD
 import qs.Modules.Polkit
 import qs.Modules.Tooltip
+import qs.Modules.WhatsNew
 // Imported, not instantiated: a module reached only from a Loader-loaded bar widget needs one static import to register.
 import qs.Modules.Launcher
 import qs.Modules.Popups.Contents
@@ -30,6 +31,8 @@ import qs.Widgets
 import qs.Services
 
 ShellRoot {
+  Component.onCompleted: HyprRules.apply()
+
   PolkitAgent {}
 
   Background {}
@@ -37,8 +40,6 @@ ShellRoot {
   DesktopWidgets {}
 
   ToastOverlay {}
-
-  MonitorsConfirm {}
 
   LockScreen {}
 
@@ -270,7 +271,48 @@ ShellRoot {
       required property var modelData
       screen: modelData
 
-      readonly property string barPosition: Settings.isLoaded ? Settings.getBarPositionForScreen(screen.name) : "top"
+      readonly property string wantedPosition: Settings.isLoaded ? Settings.getBarPositionForScreen(screen.name) : "top"
+      // The edge in use. On a move the bar slides into its edge, unmaps, and slides out of the new one. Changing a mapped
+      // bar's edge makes Hyprland stretch the window between the two shapes (docs/design-notes.md).
+      property string barPosition: "top"
+      property bool moving: false
+      // 1 is pushed all the way into the edge.
+      property real slide: 1
+
+      function place(): void {
+        root.moving = true;
+        root.slide = 1;
+        root.barPosition = root.wantedPosition;
+        Qt.callLater(() => root.moving = false);
+      }
+      onWantedPositionChanged: {
+        slideIn.stop();
+        if (root.backingWindowVisible)
+          slideOut.restart();
+        else
+          root.place();
+      }
+      onBackingWindowVisibleChanged: if (root.backingWindowVisible)
+        slideIn.restart()
+      Component.onCompleted: root.place()
+
+      NumberAnimation {
+        id: slideOut
+        target: root
+        property: "slide"
+        to: 1
+        duration: Tokens.durationBarSlide
+        easing.type: Tokens.easingBarSlideOut
+        onFinished: root.place()
+      }
+      NumberAnimation {
+        id: slideIn
+        target: root
+        property: "slide"
+        to: 0
+        duration: Tokens.durationBarSlide
+        easing.type: Tokens.easingBarSlideIn
+      }
       readonly property bool barIsVertical: barPosition === "left" || barPosition === "right"
       readonly property bool screenIsPortrait: screen.height > screen.width
       // docs/design-notes.md, "Portrait-monitor bar"; only widgets confirmed safe use it.
@@ -303,13 +345,13 @@ ShellRoot {
       color: "transparent"
 
       // Unmapped on screens the Monitors list excludes. Waits for Settings (or margins lock in at defaults) and for the backdrop, so it maps first and stacks below.
-      visible: root.shownOnThisScreen && Settings.isLoaded && (root.autoHide || backdrop.visible)
+      visible: root.shownOnThisScreen && Settings.isLoaded && !root.moving && (root.autoHide || backdrop.visible)
 
       BarBackdrop {
         id: backdrop
         targetScreen: root.screen
         barPosition: root.barPosition
-        visible: root.shownOnThisScreen && Settings.isLoaded && !root.autoHide
+        visible: root.shownOnThisScreen && Settings.isLoaded && !root.moving && !root.autoHide
       }
 
       WlrLayershell.layer: WlrLayer.Top
@@ -325,6 +367,10 @@ ShellRoot {
       Item {
         id: barRect
         anchors.fill: parent
+        transform: Translate {
+          x: root.barIsVertical ? root.slide * root.width * (root.barPosition === "left" ? -1 : 1) : 0
+          y: root.barIsVertical ? 0 : root.slide * root.height * (root.barPosition === "top" ? -1 : 1)
+        }
         opacity: root.barShown ? 1 : 0
         Behavior on opacity {
           NumberAnimation {
@@ -344,13 +390,14 @@ ShellRoot {
           strokeWidth: Tokens.borderPanel
         }
 
-        // Outline following the background's chamfered shape.
+        // The border option, following the floating bar's chamfered shape. Docked, only the inner edge below has a line:
+        // the other sides are the screen's own edges.
         Chamfer {
-          visible: Settings.data.bar.showBorder
+          visible: Settings.data.bar.showBorder && Settings.data.bar.floating
           anchors.fill: parent
-          chamferSize: Settings.data.bar.floating ? Tokens.chamferBarFloating : 0
-          cutTopRight: Settings.data.bar.floating
-          cutBottomLeft: Settings.data.bar.floating
+          chamferSize: Tokens.chamferBarFloating
+          cutTopRight: true
+          cutBottomLeft: true
           fillColor: "transparent"
           strokeColor: Colors.alpha(Colors.primary, 0.32)
           strokeWidth: Settings.data.bar.borderWidth
@@ -358,18 +405,20 @@ ShellRoot {
 
         // Inner edge line that SlideCard drawers overlap and join into.
         Rectangle {
-          visible: Tokens.barDocked && !Settings.data.bar.showBorder
+          readonly property bool bordered: Settings.data.bar.showBorder
+          readonly property real line: bordered ? Settings.data.bar.borderWidth : Tokens.borderPanel
+          visible: !Settings.data.bar.floating && (bordered || Tokens.barDocked)
           x: root.barPosition === "left" ? parent.width - width : 0
           y: root.barPosition === "top" ? parent.height - height : 0
-          width: root.barIsVertical ? Tokens.borderPanel : parent.width
-          height: root.barIsVertical ? parent.height : Tokens.borderPanel
-          color: Colors.outline
+          width: root.barIsVertical ? line : parent.width
+          height: root.barIsVertical ? parent.height : line
+          color: bordered ? Colors.alpha(Colors.primary, 0.32) : Colors.outline
         }
 
-        // Modules keep the configured thickness; joinGap is extra strip on the inner side.
+        // Modules keep the configured thickness, centred in the strip that joinGap widens.
         Item {
-          x: root.barPosition === "right" ? root.joinGap : 0
-          y: root.barPosition === "bottom" ? root.joinGap : 0
+          x: root.barIsVertical ? root.joinGap / 2 : 0
+          y: root.barIsVertical ? 0 : root.joinGap / 2
           width: root.barIsVertical ? root.effectiveThickness : parent.width
           height: root.barIsVertical ? parent.height : root.effectiveThickness
 
@@ -394,6 +443,10 @@ ShellRoot {
       }
 
       SidebarWindow {
+        targetScreen: root.screen
+      }
+
+      WhatsNewWindow {
         targetScreen: root.screen
       }
 

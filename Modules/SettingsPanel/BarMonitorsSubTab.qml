@@ -13,11 +13,11 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
     SettingsSection {
-      title: "Monitors"
-      description: "Which screens show the bar. Off on every monitor = show on all."
+      title: "Show the bar on"
+      description: "With none on, every monitor shows it."
 
       ColumnLayout {
         spacing: 10
@@ -30,7 +30,7 @@ NScrollView {
             readonly property bool enabled_: Settings.data.bar.monitors.length === 0 || Settings.data.bar.monitors.includes(modelData.name)
             spacing: 10
 
-            NToggle {
+            FlatToggle {
               checked: parent.enabled_
               onToggled: {
                 var list = Settings.data.bar.monitors.slice();
@@ -58,7 +58,7 @@ NScrollView {
             NText {
               text: modelData.name
               color: Colors.surfaceText
-              size: NText.Size.BodySm
+              size: NText.Size.BodyLg
             }
           }
         }
@@ -66,8 +66,7 @@ NScrollView {
     }
 
     SettingsSection {
-      title: "Per-monitor position override"
-      description: "Give a specific monitor its own bar edge, different from the default on the Layout subtab."
+      title: "Position per monitor"
 
       ColumnLayout {
         spacing: 12
@@ -85,7 +84,7 @@ NScrollView {
             RowLayout {
               spacing: 10
 
-              NToggle {
+              FlatToggle {
                 checked: overrideRow.isCustom
                 onToggled: {
                   if (overrideRow.isCustom) {
@@ -100,18 +99,17 @@ NScrollView {
               NText {
                 text: overrideRow.screenName + " — custom position"
                 color: Colors.surfaceText
-                size: NText.Size.BodySm
+                size: NText.Size.BodyLg
               }
             }
 
-            NSegmented {
+            BarPositionPicker {
               visible: overrideRow.isCustom
               Layout.leftMargin: 46
-              model: ["top", "bottom", "left", "right"]
-              currentKey: Settings.getBarPositionForScreen(overrideRow.screenName)
-              tileWidth: 64
-              tileHeight: 26
-              onSelected: key => Settings.setScreenOverride(overrideRow.screenName, "position", key)
+              Layout.topMargin: Tokens.spaceSm
+              portrait: overrideRow.modelData.height > overrideRow.modelData.width
+              current: Settings.getBarPositionForScreen(overrideRow.screenName)
+              onSelected: edge => Settings.setScreenOverride(overrideRow.screenName, "position", edge)
             }
           }
         }

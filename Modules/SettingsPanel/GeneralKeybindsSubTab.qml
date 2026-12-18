@@ -16,8 +16,8 @@ ColumnLayout {
   NText {
     tracking: true
     text: "~/.config/hypr/keybinds.lua (read-only — edit the file directly, then `hyprctl reload`)"
-    color: Colors.labelText
-    size: NText.Size.Caption
+    color: Colors.hintText
+    size: NText.Size.Body
     wrapMode: Text.WordWrap
     Layout.fillWidth: true
   }
@@ -36,9 +36,7 @@ ColumnLayout {
       chamferSize: Tokens.chamferModule
       cutTopRight: true
       cutBottomLeft: true
-      fillColor: Colors.surfaceContainer
-      strokeColor: Colors.outline
-      strokeWidth: Tokens.borderModule
+      fillColor: Colors.flatFill
     }
 
     Flickable {
@@ -69,7 +67,7 @@ ColumnLayout {
         width: parent.width
         text: file.text()
         color: Colors.surfaceText
-        size: NText.Size.Caption
+        size: NText.Size.Body
         wrapMode: Text.NoWrap
       }
     }

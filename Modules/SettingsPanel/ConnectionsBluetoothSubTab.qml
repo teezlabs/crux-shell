@@ -16,16 +16,15 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
   SettingsSection {
-    title: "Bluetooth"
-    description: "Device pairing/connecting/forgetting is in the BLUETOOTH popup — this is the one adapter setting nothing else exposes."
+    description: "Pair and connect devices from the Bluetooth popup on the bar."
 
     SettingRow {
       label: "Discoverable"
       enabled: !!root.btAdapter
-      NToggle {
+      FlatToggle {
         checked: !!(root.btAdapter && root.btAdapter.discoverable)
         onToggled: checked => {
           if (root.btAdapter)
@@ -34,21 +33,21 @@ NScrollView {
       }
       NText {
         text: root.btAdapter ? "Other devices can see this machine while on" : "No adapter"
-        color: Colors.labelText
-        size: NText.Size.Caption
+        color: Colors.hintText
+        size: NText.Size.Body
       }
     }
 
     SettingRow {
       label: "Hide unnamed devices"
-      NToggle {
+      FlatToggle {
         checked: Settings.data.bluetooth.hideUnnamedDevices
         onToggled: checked => Settings.data.bluetooth.hideUnnamedDevices = checked
       }
       NText {
-        text: "Off shows devices still using a raw address/UUID as their name (useful mid-pairing)"
-        color: Colors.labelText
-        size: NText.Size.Caption
+        text: "Turn off if a device you are pairing is missing"
+        color: Colors.hintText
+        size: NText.Size.Body
         wrapMode: Text.WordWrap
         Layout.fillWidth: true
       }

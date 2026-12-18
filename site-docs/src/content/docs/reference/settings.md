@@ -9,36 +9,29 @@ The panel saves to `~/.config/crux/settings.json` as you change things. You shou
 
 ## Page ids
 
-`qs ipc -c crux call settings openTab <id>` opens the panel on a page. Subtabs are listed for reference; they're picked inside the panel.
+`qs ipc -c crux call settings openTab <id>` opens the panel on a group's first page, or on one page with `<group>/<page>` (`plugins/plugin:Hue`). The sidebar lists the rest once a group is open.
 
-| Section | Page | Id | Subtabs |
-| --- | --- | --- | --- |
-| | Home | `home` | |
-| | General | `general` | General, Keybinds |
-| Personalize | Appearance | `appearance` | General, Colors |
-| | Wallpaper | `wallpaper` | Library, Theme, Transition |
-| | Bar | `bar` | Layout, Appearance, Monitors, Widgets |
-| | Desktop Widgets | `desktopWidgets` | General, Clock, Music, Weather |
-| Shell | Control Center | `controlCenter` | Tiles, Shortcuts, Cards |
-| | Launcher | `launcher` | |
-| | Notifications | `notifications` | General, Duration, History |
-| | OSD | `osd` | |
-| System | Audio | `audio` | Volume, Devices, Media |
-| | Display | `display` | Brightness, Night Light, Monitors |
-| | Connections | `connections` | Wi-Fi, Bluetooth, Hue |
-| | Peripherals | `peripherals` | |
-| | System Monitor | `systemMonitor` | |
-| | Updates | `updates` | |
-| Session | Lock Screen | `lockScreen` | Appearance, Behavior, Monitors |
-| | Idle | `idle` | Behavior, Custom |
-| | Session Menu | `sessionMenu` | |
-| Advanced | Hooks | `hooks` | General, Hooks |
-| | Plugins | `plugins` | Installed, Available, Sources |
-| | About | `about` | |
+| Group | Id | Pages |
+| --- | --- | --- |
+| Home | `home` | |
+| Look | `look` | Wallpaper, Wallpaper colors, Color presets, Fonts & corners |
+| Bar | `bar` | Position & size, Style, Widgets, Monitors |
+| Desktop | `desktopWidgets` | Widgets, Clock, Music, Weather |
+| Control Center | `controlCenter` | Cards, Tiles & shortcuts |
+| Launcher & Clipboard | `launcher` | |
+| Notifications | `notifications` | Popups, Duration, History, Volume overlay |
+| Sound & Display | `soundDisplay` | Volume, Audio devices, Media player, Brightness, Night light |
+| Network & Devices | `devices` | Wi-Fi, Bluetooth, VPN, Keyboard & scrolling |
+| Lock & Power | `lockPower` | Lock screen, Unlocking, Lock monitors, Idle, Idle commands, Power menu |
+| Advanced | `advanced` | Region & units, Keybinds, System stats, Updates, Hooks, Hook commands |
+| Plugins | `plugins` | Installed, Get plugins, Sources, and a page per plugin that has one |
+| About | `about` | |
+
+These ids open a page inside a group: `general`, `appearance`, `wallpaper`, `osd`, `audio`, `display`, `connections`, `peripherals`, `systemMonitor`, `updates`, `lockScreen`, `idle`, `sessionMenu` and `hooks`. They were groups of their own in 0.5.2 and earlier.
 
 ## Launcher prefixes
 
-Settings → Launcher. Typing a prefix first switches what the launcher searches. Set a prefix to empty to turn that mode off.
+Settings → Launcher & Clipboard. Typing a prefix first switches what the launcher searches. Set a prefix to empty to turn that mode off.
 
 | Default | Mode |
 | --- | --- |
@@ -50,15 +43,15 @@ Typing a sum with no prefix (`12*4.5`) shows the answer, and Enter copies it.
 
 ## Color presets
 
-Appearance → Colors lists the built-in presets. To add your own, drop a JSON file into `Assets/ColorSchemes/` in the crux directory and it shows up in the picker. Copy an existing file there for the format.
+Look → Color presets lists the built-in presets. To add your own, drop a JSON file into `Assets/ColorSchemes/` in the crux directory and it shows up in the picker. Copy an existing file there for the format.
 
 ## Window corners
 
-Appearance → General chooses which window corners Hyprland cuts, through a shader override. The cut follows Hyprland's `decoration:rounding` (`rounding = 30` cuts about 14px), so keep rounding above 0. Turning window corners off restores Hyprland's stock shaders.
+Look → Fonts & corners chooses which window corners Hyprland cuts, through a shader override. The cut follows Hyprland's `decoration:rounding` (`rounding = 30` cuts about 14px), so keep rounding above 0. Turning window corners off restores Hyprland's stock shaders.
 
 ## Hooks
 
-Hooks → Hooks runs your own shell commands (through `sh -lc`) when something happens. The master switch is on Hooks → General.
+Advanced → Hook commands runs your own shell commands (through `sh -lc`) when something happens. The master switch is on Advanced → Hooks.
 
 | Hook | When | Placeholders |
 | --- | --- | --- |
@@ -73,7 +66,7 @@ Example: `notify-send "new wallpaper" "$1 on $2"`
 
 ## Session menu
 
-Session Menu renames the built-in actions (the lock screen's buttons follow) and adds your own. A custom action has a name, an optional one-character key and a shell command, run with `sh -c`. It's shown before Reboot, and never on the lock screen. For example, to boot into Windows once on a UEFI dual boot, with `0000` being the Windows entry in `efibootmgr`:
+Lock & Power → Power menu renames the built-in actions (the lock screen's buttons follow) and adds your own. A custom action has a name, an optional one-character key and a shell command, run with `sh -c`. It's shown before Reboot, and never on the lock screen. For example, to boot into Windows once on a UEFI dual boot, with `0000` being the Windows entry in `efibootmgr`:
 
 ```
 sudo -n efibootmgr --bootnext 0000 && systemctl reboot
@@ -82,6 +75,12 @@ sudo -n efibootmgr --bootnext 0000 && systemctl reboot
 `sudo -n` needs a sudoers rule that allows that exact command.
 
 ## Plugins
+
+Crux includes three plugins. Turn them on in Plugins → Installed:
+
+- **Philips Hue:** a bar button and popup for a room's lights. Pair the bridge on its page, then add it in Bar → Widgets
+- **Homelab:** a Control Center card that shows which of your servers are online
+- **Tailscale:** your devices and their addresses, the common switches, and the Control Center's VPN button. Run `sudo tailscale set --operator=$USER` once so it can connect and disconnect without a password
 
 A plugin adds your own widgets to crux. Make a directory `~/.config/crux/plugins/<name>/` with:
 
@@ -92,7 +91,10 @@ A plugin adds your own widgets to crux. Make a directory `~/.config/crux/plugins
 | --- | --- | --- |
 | `Widget.qml` | The bar, loaded like a built-in widget | Bar → Widgets |
 | `ControlCenter.qml` | A card in the Control Center, above the notifications | Control Center → Cards |
-| `Desktop.qml` | A card on the desktop that moves and resizes like the built-in ones | Desktop Widgets → General |
+| `Desktop.qml` | A card on the desktop that moves and resizes like the built-in ones | Desktop → Widgets |
+| `BarPopup.qml` | A popup that opens from the bar | Nothing to turn on; your widget opens it |
+| `SettingsPage.qml` | A page under Plugins in the settings panel | Nothing to turn on |
+| `Service.qml` | Nowhere: it runs in the background | The switch in Plugins → Installed |
 
 It then shows up in Plugins → Installed. Press Rescan there after adding a file.
 
@@ -100,5 +102,10 @@ Crux fills in these properties if the file's root item declares them:
 
 - `ControlCenter.qml`: `property var screen`, and `property bool active`, true while the card is on screen. Only poll while it's true. A `signal requestClose` closes the Control Center. Use a `CcCard` (from `qs.Modules.ControlCenter`) as the root to match the other cards, and set its `implicitHeight` to 0 to hide it
 - `Desktop.qml`: `property var screen`, and `property bool covered`, true while windows hide the desktop. Crux draws the card around it, so the root only needs an `implicitWidth` and `implicitHeight`
+- `BarPopup.qml`: `property bool active`, true while it's open, `property var screen`, `property real cardWidth` (300 by default) and `signal requestClose`. Its name is the plugin id with a lowercase first letter: open it with `Popups.openFrom("myWidget", screen, x, y, width, height)`, or from a keybind with `qs ipc -c crux call myWidget toggle`
 
-Plugins → Sources takes git repos to browse in Plugins → Available. A source needs a `registry.json` at its root, `{"plugins": [{"id": "...", "label": "...", "description": "..."}]}`, with each plugin in a subdirectory named after its id.
+To save settings, call `Plugins.save("my-widget", {"key": value})` (from `qs.Services`) and bind to `Plugins.config("my-widget").key`. For state the files share, add a `qmldir` with `singleton MyState 1.0 MyState.qml` and `import "."`. The included plugins in crux's `plugins/` directory are working examples.
+- `SettingsPage.qml`: `property bool active`, true while the page is open
+- `Service.qml`: a `QtObject`. If it has a `vpn` property, the Control Center's VPN button uses it when NetworkManager has no VPN. That object needs `available`, `active`, `busy` and `watched` properties and `refresh()` and `toggle()` functions
+
+Plugins → Sources takes git repos to browse in Plugins → Get plugins. A source needs a `registry.json` at its root, `{"plugins": [{"id": "...", "label": "...", "description": "..."}]}`, with each plugin in a subdirectory named after its id.

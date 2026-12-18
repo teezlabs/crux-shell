@@ -11,11 +11,9 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
   SettingsSection {
-    title: "Sampling"
-    description: "How often system stats are polled for the bar, the stats popup and Control Center, and the usage level that flags them as high."
 
     SettingRow {
       label: "Refresh"
@@ -33,8 +31,8 @@ NScrollView {
   }
 
   SettingsSection {
-    title: "Thresholds"
-    description: "Per-metric warning/critical usage levels — CPU, RAM, disk, and temperature don't all warrant the same cutoff."
+    title: "Color levels"
+    description: "When a reading turns to the warning and critical colors."
 
     ColumnLayout {
       Layout.fillWidth: true
@@ -43,8 +41,8 @@ NScrollView {
       NText {
         tracking: true
         text: "CPU"
-        color: Colors.labelText
-        size: NText.Size.LabelXs
+        color: Colors.hintText
+        size: NText.Size.Caption
       }
       SettingRow {
         label: "Warning"
@@ -80,8 +78,8 @@ NScrollView {
       NText {
         tracking: true
         text: "RAM"
-        color: Colors.labelText
-        size: NText.Size.LabelXs
+        color: Colors.hintText
+        size: NText.Size.Caption
       }
       SettingRow {
         label: "Warning"
@@ -117,8 +115,8 @@ NScrollView {
       NText {
         tracking: true
         text: "DISK"
-        color: Colors.labelText
-        size: NText.Size.LabelXs
+        color: Colors.hintText
+        size: NText.Size.Caption
       }
       SettingRow {
         label: "Warning"
@@ -154,8 +152,8 @@ NScrollView {
       NText {
         tracking: true
         text: "TEMP"
-        color: Colors.labelText
-        size: NText.Size.LabelXs
+        color: Colors.hintText
+        size: NText.Size.Caption
       }
       SettingRow {
         label: "Warning"
