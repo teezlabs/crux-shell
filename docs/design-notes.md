@@ -953,6 +953,8 @@ The panel was also restyled after the bar, because it read as a different progra
 
 Order is set by dragging, after noctalia's section editor and its Control Center card list; the up and down buttons were slow and hid the layout. `Controls/DragTiles.qml` does both, as a grid or as one column with switches. It previews the drop by sliding tiles into place, and always keeps a slot for the add tile so a section doesn't resize under the pointer. A bar widget's cog opens the page that holds its settings when they're shared with the rest of crux, and edits in place when they belong to that one widget (custom button, spacer, tray).
 
+The page for arranging screens was removed on 2026-12-18 at the user's request; monitors are set in the Hyprland config. A `~/.config/hypr/crux-monitors.lua` it saved earlier still works, since `hyprland.lua` loads it without crux.
+
 ## Launcher SSH and web search
 
 `@` lists SSH hosts and `?` searches the web; both prefixes are settings, like `>` for run-command. They're single characters with no space, so they never collide with an app name the way a word prefix like `ssh ` would. SSH hosts come only from `~/.ssh/config`, watched by `Services/SshHosts.qml`; the Control Center's homelab list isn't merged in, so the launcher shows exactly what ssh knows. Hosts connect by name, so ssh still applies their `User` and `IdentityFile`. A query that matches no host is offered as `ssh <query>`, which covers one-off `user@address` connections. Web search opens through `xdg-open`, and a query that looks like a domain also gets an "Open" row.

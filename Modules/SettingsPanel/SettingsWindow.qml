@@ -141,7 +141,6 @@ NPanelWindow {
         { "id": "volume", "label": "Volume" },
         { "id": "devices", "label": "Audio devices" },
         { "id": "media", "label": "Media player" },
-        { "id": "monitors", "label": "Monitors" },
         { "id": "brightness", "label": "Brightness" },
         { "id": "nightLight", "label": "Night light" }
       ]

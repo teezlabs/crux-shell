@@ -20,7 +20,7 @@ The panel saves to `~/.config/crux/settings.json` as you change things. You shou
 | Control Center | `controlCenter` | Cards, Tiles & shortcuts |
 | Launcher & Clipboard | `launcher` | |
 | Notifications | `notifications` | Popups, Duration, History, Volume overlay |
-| Sound & Display | `soundDisplay` | Volume, Audio devices, Media player, Monitors, Brightness, Night light |
+| Sound & Display | `soundDisplay` | Volume, Audio devices, Media player, Brightness, Night light |
 | Network & Devices | `devices` | Wi-Fi, Bluetooth, VPN, Hue lights, Keyboard & scrolling |
 | Lock & Power | `lockPower` | Lock screen, Unlocking, Lock monitors, Idle, Idle commands, Power menu |
 | Advanced | `advanced` | Region & units, Keybinds, System stats, Updates, Hooks, Hook commands, Plugins, Get plugins, Plugin sources |

@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
 import qs.Commons
-import qs.Services
 import qs.Widgets
 
 // Every page binds eagerly and is shown by visible, so a warning-free boot covers all of them.
@@ -76,10 +75,6 @@ ColumnLayout {
         onTapped: panel.closeRequested()
       }
     }
-  }
-
-  MonitorsTrialBar {
-    Layout.fillWidth: true
   }
 
   Item {
@@ -228,11 +223,6 @@ ColumnLayout {
     AudioMediaSubTab {
       anchors.fill: parent
       visible: panel.path === "soundDisplay/media"
-    }
-
-    DisplayMonitorsSubTab {
-      anchors.fill: parent
-      visible: panel.path === "soundDisplay/monitors"
     }
 
     DisplayBrightnessSubTab {
