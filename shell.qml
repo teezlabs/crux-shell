@@ -390,13 +390,14 @@ ShellRoot {
           strokeWidth: Tokens.borderPanel
         }
 
-        // Outline following the background's chamfered shape.
+        // The border option, following the floating bar's chamfered shape. Docked, only the inner edge below has a line:
+        // the other sides are the screen's own edges.
         Chamfer {
-          visible: Settings.data.bar.showBorder
+          visible: Settings.data.bar.showBorder && Settings.data.bar.floating
           anchors.fill: parent
-          chamferSize: Settings.data.bar.floating ? Tokens.chamferBarFloating : 0
-          cutTopRight: Settings.data.bar.floating
-          cutBottomLeft: Settings.data.bar.floating
+          chamferSize: Tokens.chamferBarFloating
+          cutTopRight: true
+          cutBottomLeft: true
           fillColor: "transparent"
           strokeColor: Colors.alpha(Colors.primary, 0.32)
           strokeWidth: Settings.data.bar.borderWidth
@@ -404,18 +405,20 @@ ShellRoot {
 
         // Inner edge line that SlideCard drawers overlap and join into.
         Rectangle {
-          visible: Tokens.barDocked && !Settings.data.bar.showBorder
+          readonly property bool bordered: Settings.data.bar.showBorder
+          readonly property real line: bordered ? Settings.data.bar.borderWidth : Tokens.borderPanel
+          visible: !Settings.data.bar.floating && (bordered || Tokens.barDocked)
           x: root.barPosition === "left" ? parent.width - width : 0
           y: root.barPosition === "top" ? parent.height - height : 0
-          width: root.barIsVertical ? Tokens.borderPanel : parent.width
-          height: root.barIsVertical ? parent.height : Tokens.borderPanel
-          color: Colors.outline
+          width: root.barIsVertical ? line : parent.width
+          height: root.barIsVertical ? parent.height : line
+          color: bordered ? Colors.alpha(Colors.primary, 0.32) : Colors.outline
         }
 
-        // Modules keep the configured thickness; joinGap is extra strip on the inner side.
+        // Modules keep the configured thickness, centred in the strip that joinGap widens.
         Item {
-          x: root.barPosition === "right" ? root.joinGap : 0
-          y: root.barPosition === "bottom" ? root.joinGap : 0
+          x: root.barIsVertical ? root.joinGap / 2 : 0
+          y: root.barIsVertical ? 0 : root.joinGap / 2
           width: root.barIsVertical ? root.effectiveThickness : parent.width
           height: root.barIsVertical ? parent.height : root.effectiveThickness
 
