@@ -28,7 +28,7 @@ Item {
     { "label": "Per-monitor bar overrides", "description": "Position and widgets per screen", "tab": "bar", "subTab": "monitors", "keywords": "monitor screens dp-1 dp-2 override" },
     { "label": "Bar monitors", "description": "Which screens show the bar", "tab": "bar", "subTab": "monitors", "keywords": "screens displays dp-1 dp-2 hide show" },
     { "label": "Bar widgets", "description": "Add, remove and drag-reorder widgets on the bar", "tab": "bar", "subTab": "widgets", "keywords": "add remove reorder drag" },
-    { "label": "Widget settings", "description": "Per-instance config for widgets like CustomButton and Spacer", "tab": "bar", "subTab": "widgets", "keywords": "edit custom button spacer" },
+    { "label": "Widget settings", "description": "Options for custom buttons, spacers, the tray and other widgets", "tab": "bar", "subTab": "widgets", "keywords": "edit custom button spacer" },
 
     // ---- Appearance > General / Colors ----
     { "label": "Window corners", "description": "Which corners Hyprland chamfers on every window", "tab": "look", "subTab": "interface", "keywords": "chamfer rounding border hyprland cut" },
@@ -78,9 +78,10 @@ Item {
     // ---- Control Center ----
     { "label": "Show weather card", "description": "Toggle the forecast card in the Control Center popup", "tab": "controlCenter", "subTab": "cards", "keywords": "forecast weather" },
     { "label": "Temperature unit", "description": "Fahrenheit or Celsius for the weather card", "tab": "advanced", "subTab": "region", "keywords": "fahrenheit celsius degrees" },
-    { "label": "Shortcut buttons", "description": "Choose and order the Control Center's shortcut buttons", "tab": "controlCenter", "subTab": "shortcuts", "keywords": "control center shortcuts buttons actions record lock clipboard" },
-    { "label": "Toggle tiles", "description": "Choose and order the Control Center's toggle tiles", "tab": "controlCenter", "subTab": "tiles", "keywords": "control center quick toggles tiles wifi bluetooth" },
-    { "label": "Screenshot command", "description": "Command run by the screenshot shortcut", "tab": "controlCenter", "subTab": "shortcuts", "keywords": "capture rishot screenshot" },
+    { "label": "Control Center cards", "description": "Reorder or hide the cards in the Control Center", "tab": "controlCenter", "subTab": "cards", "keywords": "order hide drag reorder media notifications homelab stats" },
+    { "label": "Shortcut buttons", "description": "Choose and order the Control Center's shortcut buttons", "tab": "controlCenter", "subTab": "buttons", "keywords": "control center shortcuts buttons actions record lock clipboard" },
+    { "label": "Toggle tiles", "description": "Choose and order the Control Center's toggle tiles", "tab": "controlCenter", "subTab": "buttons", "keywords": "control center quick toggles tiles wifi bluetooth" },
+    { "label": "Screenshot command", "description": "Command run by the screenshot shortcut", "tab": "controlCenter", "subTab": "buttons", "keywords": "capture rishot screenshot" },
     { "label": "Homelab hosts", "description": "Hosts the Control Center pings while open", "tab": "controlCenter", "subTab": "cards", "keywords": "server ping status lab homelab proxmox" },
     { "label": "Homelab dashboard", "description": "Link opened from the Control Center's homelab card", "tab": "controlCenter", "subTab": "cards", "keywords": "dashboard url homelab" },
 
@@ -103,7 +104,7 @@ Item {
     { "label": "Theme generation", "description": "Matugen scheme and source-color index", "tab": "look", "subTab": "theme", "keywords": "matugen scheme color index" },
     { "label": "System templates", "description": "Write theme colors into app configs (kitty, GTK, Qt, yazi, ...)", "tab": "look", "subTab": "theme", "keywords": "kitty gtk qt yazi discord pywalfox btop starship hyprland neovim nvim cava" },
     { "label": "Sync system theme (gsettings)", "description": "Sets color-scheme prefer-dark so GTK4/libadwaita apps render dark", "tab": "look", "subTab": "theme", "keywords": "gnome gtk dark mode adwaita" },
-    { "label": "Switch transition", "description": "Which shader plays when the wallpaper changes", "tab": "look", "subTab": "transition", "keywords": "fade wipe disc stripes pixelate honeycomb animation" },
+    { "label": "Switch transition", "description": "Which shader plays when the wallpaper changes", "tab": "look", "subTab": "library", "keywords": "fade wipe disc stripes pixelate honeycomb animation" },
 
     // ---- Desktop Widgets ----
     { "label": "Monitors", "description": "Arrange screens, resolution, refresh rate, scale and rotation", "tab": "soundDisplay", "subTab": "monitors", "keywords": "monitors displays screens resolution refresh hz scale rotation layout arrange position" },

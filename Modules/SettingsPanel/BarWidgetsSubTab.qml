@@ -6,41 +6,64 @@ import qs.Modules.Bar.Extras
 import qs.Modules.SettingsPanel.Controls
 import qs.Services
 
-// Add, remove and reorder bar widgets per section; long-press dragging on the bar does the same live.
+// Add, remove, reorder and set up bar widgets per section; long-press dragging on the bar does the moving live.
 NScrollView {
   id: root
   property string screenName: ""
   contentHeight: col.implicitHeight
+
+  signal navigate(string tab, string page)
 
   readonly property var barWidgets: Settings.isLoaded ? Settings.getBarWidgetsForScreen(screenName) : ({
                                                                                                           "left": [],
                                                                                                           "center": [],
                                                                                                           "right": []
                                                                                                         })
+  readonly property bool barVertical: ["left", "right"].indexOf(Settings.getBarPositionForScreen(screenName)) !== -1
   readonly property var sections: [
     {
       "id": "left",
-      "title": "Start",
-      "description": "Left on a horizontal bar, top on a vertical one."
+      "title": root.barVertical ? "Top" : "Left"
     },
     {
       "id": "center",
-      "title": "Center",
-      "description": "Centred on the bar, and pushed aside if the ends grow into it."
+      "title": "Center"
     },
     {
       "id": "right",
-      "title": "End",
-      "description": "Right on a horizontal bar, bottom on a vertical one."
+      "title": root.barVertical ? "Bottom" : "Right"
     }
   ]
 
-  property string addId: ""
-  property string addSection: "left"
+  // Widgets whose settings are shared with the rest of crux: the cog opens that page.
+  readonly property var pages: ({
+      "Bluetooth": ["devices", "bluetooth"],
+      "Brightness": ["soundDisplay", "brightness"],
+      "Clipboard": ["launcher", ""],
+      "Clock": ["advanced", "region"],
+      "ControlCenter": ["controlCenter", ""],
+      "Hue": ["devices", "hue"],
+      "KeyboardLayout": ["devices", "keyboard"],
+      "Launcher": ["launcher", ""],
+      "LockKeys": ["devices", "keyboard"],
+      "Media": ["soundDisplay", "media"],
+      "Network": ["devices", "wifi"],
+      "NightLight": ["soundDisplay", "nightLight"],
+      "NotificationHistory": ["notifications", ""],
+      "PowerButton": ["lockPower", "powerMenu"],
+      "Sound": ["soundDisplay", "volume"],
+      "SystemMonitor": ["advanced", "stats"],
+      "Updates": ["advanced", "updates"],
+      "VPN": ["devices", "vpn"],
+      "Wallpaper": ["look", "library"],
+      "Wifi": ["devices", "wifi"]
+    })
+  // Widgets with options of their own, edited under the section.
+  readonly property var ownOptions: ["CustomButton", "Spacer", "Tray"]
 
   // "NotificationHistory" -> "Notification History"; acronyms like VPN stay whole.
   function displayName(id: string): string {
-    return id.replace(/([a-z])([A-Z])/g, "$1 $2");
+    return Plugins.ids.indexOf(id) !== -1 ? Plugins.labelFor(id) : id.replace(/([a-z])([A-Z])/g, "$1 $2");
   }
 
   readonly property var addModel: BarWidgetRegistry.ids.concat(Plugins.ids).map(id => ({
@@ -48,46 +71,21 @@ NScrollView {
                                                                                          "label": root.displayName(id)
                                                                                        }))
 
+  DragTiles.Group {
+    id: dragGroup
+  }
+
   ColumnLayout {
     id: col
     width: parent.width - 4
     spacing: Tokens.spaceXl * 2
 
-    SettingsSection {
-      title: "Add a widget"
-      description: "To move a widget, long-press it on the bar and drag."
-
-      RowLayout {
-        spacing: Tokens.spaceMd
-
-        FlatComboBox {
-          Layout.preferredWidth: 220
-          height: 28
-          searchable: true
-          popupMaxHeight: 260
-          model: root.addModel
-          currentKey: root.addId
-          placeholder: "Choose a widget"
-          onSelected: key => root.addId = key
-        }
-
-        NSegmented {
-          model: root.sections.map(s => ({
-                                           "key": s.id,
-                                           "label": s.title
-                                         }))
-          currentKey: root.addSection
-          onSelected: key => root.addSection = key
-        }
-
-        FlatButton {
-          text: "Add"
-          variant: "accent"
-          enabled: root.addId !== ""
-          opacity: enabled ? 1 : 0.4
-          onClicked: Settings.addBarWidget(root.screenName, root.addSection, root.addId)
-        }
-      }
+    NText {
+      text: "Drag widgets to reorder them or move them to another section."
+      color: Colors.labelText
+      size: NText.Size.Caption
+      Layout.fillWidth: true
+      Layout.bottomMargin: -Tokens.spaceLg
     }
 
     Repeater {
@@ -96,73 +94,46 @@ NScrollView {
       delegate: SettingsSection {
         id: sectionBlock
         required property var modelData
-        readonly property var widgets: root.barWidgets[modelData.id] || []
-        Layout.fillWidth: true
-        title: modelData.title + " · " + widgets.length
-        description: modelData.description
+        readonly property string sectionId: modelData.id
+        readonly property var widgets: root.barWidgets[sectionId] || []
+        title: modelData.title
+        z: tiles.dragging ? 1 : 0
 
-        NText {
-          visible: sectionBlock.widgets.length === 0
-          text: "Nothing here yet."
-          color: Colors.labelText
-          size: NText.Size.BodySm
+        DragTiles {
+          id: tiles
+          readonly property string sectionId: sectionBlock.sectionId
+          Layout.fillWidth: true
+          group: dragGroup
+          addText: "Add widget"
+          addModel: root.addModel
+          items: sectionBlock.widgets.map(w => ({
+                                                  "label": root.displayName(w.id || ""),
+                                                  "options": root.pages[w.id] !== undefined || root.ownOptions.indexOf(w.id) !== -1
+                                                }))
+          onAdded: key => Settings.addBarWidget(root.screenName, sectionId, key)
+          onRemoved: index => {
+            openIndex = -1;
+            Settings.removeBarWidget(root.screenName, sectionId, index);
+          }
+          onMoved: (from, target, to) => {
+            openIndex = -1;
+            target.openIndex = -1;
+            Settings.moveBarWidget(root.screenName, sectionId, from, target.sectionId, to);
+          }
+          onOptionsRequested: index => {
+            const page = root.pages[sectionBlock.widgets[index].id];
+            if (page)
+              root.navigate(page[0], page[1]);
+            else
+              openIndex = openIndex === index ? -1 : index;
+          }
         }
 
-        Repeater {
-          model: sectionBlock.widgets
-
-          delegate: Item {
-            id: row
-            required property var modelData
-            required property int index
-            Layout.fillWidth: true
-            Layout.preferredHeight: 34
-
-            Rectangle {
-              anchors.fill: parent
-              color: rowHover.hovered ? Colors.flatFill : "transparent"
-            }
-
-            RowLayout {
-              anchors.fill: parent
-              anchors.leftMargin: Tokens.spaceMd
-              anchors.rightMargin: Tokens.spaceXs
-              spacing: Tokens.spaceSm
-
-              NText {
-                text: root.displayName(row.modelData.id || "")
-                color: Colors.surfaceText
-                size: NText.Size.BodySm
-                elide: Text.ElideRight
-                Layout.fillWidth: true
-              }
-
-              FlatButton {
-                text: "Up"
-                textSize: NText.Size.LabelXs
-                enabled: row.index > 0
-                opacity: enabled ? 1 : 0.35
-                onClicked: Settings.reorderBarWidget(root.screenName, sectionBlock.modelData.id, row.index, row.index - 1)
-              }
-              FlatButton {
-                text: "Down"
-                textSize: NText.Size.LabelXs
-                enabled: row.index < sectionBlock.widgets.length - 1
-                opacity: enabled ? 1 : 0.35
-                onClicked: Settings.reorderBarWidget(root.screenName, sectionBlock.modelData.id, row.index, row.index + 1)
-              }
-              FlatButton {
-                text: "Remove"
-                variant: "destructive"
-                textSize: NText.Size.LabelXs
-                onClicked: Settings.removeBarWidget(root.screenName, sectionBlock.modelData.id, row.index)
-              }
-            }
-
-            HoverHandler {
-              id: rowHover
-            }
-          }
+        BarWidgetOptions {
+          readonly property var entry: sectionBlock.widgets[tiles.openIndex]
+          visible: entry !== undefined
+          widget: entry || ({})
+          onChanged: patch => Settings.updateBarWidget(root.screenName, sectionBlock.sectionId, tiles.openIndex, patch)
         }
       }
     }

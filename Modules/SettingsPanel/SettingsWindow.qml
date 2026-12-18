@@ -76,8 +76,7 @@ NPanelWindow {
         { "id": "library", "label": "Wallpaper" },
         { "id": "theme", "label": "Wallpaper colors" },
         { "id": "presets", "label": "Color presets" },
-        { "id": "interface", "label": "Fonts & corners" },
-        { "id": "transition", "label": "Transition", "title": "Wallpaper transition" }
+        { "id": "interface", "label": "Fonts & corners" }
       ]
     },
     {
@@ -110,9 +109,8 @@ NPanelWindow {
       "section": "Shell",
       "icon": "dashboard-show",
       "pages": [
-        { "id": "tiles", "label": "Tiles", "title": "Control Center tiles" },
-        { "id": "shortcuts", "label": "Shortcuts", "title": "Control Center shortcuts" },
-        { "id": "cards", "label": "Cards", "title": "Control Center cards" }
+        { "id": "cards", "label": "Cards", "title": "Control Center cards" },
+        { "id": "buttons", "label": "Tiles & shortcuts" }
       ]
     },
     {

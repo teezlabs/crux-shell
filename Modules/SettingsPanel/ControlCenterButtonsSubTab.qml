@@ -5,7 +5,7 @@ import qs.Modules.ControlCenter
 import qs.Modules.SettingsPanel.Controls
 import qs.Widgets
 
-// Which shortcut buttons the Control Center shows, and in what order.
+// Which toggle tiles and shortcut buttons the Control Center shows, and in what order.
 NScrollView {
   id: root
   contentHeight: col.implicitHeight
@@ -16,12 +16,25 @@ NScrollView {
     spacing: Tokens.spaceXl * 2
 
   SettingsSection {
-    description: "The icon buttons under your name, left to right."
+    title: "Toggle tiles"
+    description: "Laid out as they are in the Control Center."
+
+    CcIdListEditor {
+      key: "toggles"
+      registry: CcToggleRegistry
+      columns: 2
+      addText: "Add tile"
+    }
+  }
+
+  SettingsSection {
+    title: "Shortcuts"
+    description: "The icon buttons under your name."
 
     CcIdListEditor {
       key: "shortcuts"
       registry: CcShortcutRegistry
-      emptyText: "No shortcuts. The row is hidden."
+      addText: "Add shortcut"
     }
 
     SettingRow {

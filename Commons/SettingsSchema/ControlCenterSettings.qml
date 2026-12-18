@@ -2,6 +2,9 @@ import Quickshell.Io
 
 // Control Center cards: which shortcuts and toggles, weather units, screenshot command.
 JsonObject {
+    // Cards top to bottom, and the ones switched off. Ids from Modules/ControlCenter/CcCardRegistry.qml.
+    property list<string> cardOrder: []
+    property list<string> hiddenCards: []
     property bool showWeather: true
     property string tempUnit: "fahrenheit" // "fahrenheit" | "celsius" — passed straight to open-meteo
     property string screenshotCommand: "rishot" // run (via sh -c) by the Screenshot shortcut button

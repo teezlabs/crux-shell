@@ -24,6 +24,7 @@ Read this before adding a setting or touching the settings panel.
 
 - The panel matches the bar: one `Colors.barSurface` surface with one outline. No cards or outlines inside it
 - Use the `Flat*` controls from `Controls/` (`FlatToggle`, `FlatButton`, `FlatTextInput`, `FlatSlider`, `FlatComboBox`), and `Colors.flatFill`, `flatHover` and `flatActive` for anything custom. An outline means keyboard focus, or a shape the user is editing
+- Ordered lists use `Controls/DragTiles.qml`, never up/down buttons. Grids that share a `DragTiles.Group` take each other's tiles
 - Accent color marks the open page, section titles and what's on
 - Skip a section title that repeats the page title. Write a description only when the label isn't enough, in words someone who hasn't read the code would use
 

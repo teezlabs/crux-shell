@@ -231,7 +231,7 @@ Singleton {
 
   // Control Center toggles are one plain list, with no per-screen overrides.
   // Reassign the whole list<string>; mutating it in place doesn't persist.
-  // Control Center id lists ("toggles", "shortcuts"): add once, remove by index, move by one.
+  // Control Center id lists ("toggles", "shortcuts"): add once, remove by index, move to an index.
   function addCcItem(key, id) {
     const list = data.controlCenter[key].slice();
     if (list.indexOf(id) !== -1)
@@ -248,12 +248,11 @@ Singleton {
     data.controlCenter[key] = list;
   }
 
-  function moveCcItem(key, index, delta) {
+  function moveCcItem(key, from, to) {
     const list = data.controlCenter[key].slice();
-    const to = index + delta;
-    if (index < 0 || index >= list.length || to < 0 || to >= list.length)
+    if (from < 0 || from >= list.length || to < 0 || to >= list.length)
       return;
-    const item = list.splice(index, 1)[0];
+    const item = list.splice(from, 1)[0];
     list.splice(to, 0, item);
     data.controlCenter[key] = list;
   }

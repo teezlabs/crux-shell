@@ -138,11 +138,6 @@ ColumnLayout {
       visible: panel.path === "look/interface"
     }
 
-    WallpaperTransitionSubTab {
-      anchors.fill: parent
-      visible: panel.path === "look/transition"
-    }
-
     BarLayoutSubTab {
       anchors.fill: parent
       visible: panel.path === "bar/layout"
@@ -157,6 +152,7 @@ ColumnLayout {
       anchors.fill: parent
       visible: panel.path === "bar/widgets"
       screenName: panel.screenName
+      onNavigate: (tab, page) => panel.navigate(tab, page)
     }
 
     BarMonitorsSubTab {
@@ -184,14 +180,9 @@ ColumnLayout {
       visible: panel.path === "desktopWidgets/weather"
     }
 
-    ControlCenterTilesSubTab {
+    ControlCenterButtonsSubTab {
       anchors.fill: parent
-      visible: panel.path === "controlCenter/tiles"
-    }
-
-    ControlCenterShortcutsSubTab {
-      anchors.fill: parent
-      visible: panel.path === "controlCenter/shortcuts"
+      visible: panel.path === "controlCenter/buttons"
     }
 
     ControlCenterCardsSubTab {

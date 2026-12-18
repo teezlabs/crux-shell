@@ -1,11 +1,12 @@
 import QtQuick
 import QtQuick.Layouts
 import qs.Commons
+import qs.Modules.ControlCenter
 import qs.Modules.SettingsPanel.Controls
 import qs.Services
 import qs.Widgets
 
-// The Control Center's weather, homelab and plugin cards.
+// The Control Center's cards: order, visibility, and the weather, homelab and plugin ones' settings.
 NScrollView {
   id: root
   contentHeight: col.implicitHeight
@@ -16,10 +17,37 @@ NScrollView {
     spacing: Tokens.spaceXl * 2
 
   SettingsSection {
+    description: "Drag to reorder. Some cards only show when they have something in them."
+
+    DragTiles {
+      Layout.fillWidth: true
+      columns: 1
+      removable: false
+      toggles: true
+      items: CcCardRegistry.order.map(id => ({
+                                               "label": CcCardRegistry.labels[id],
+                                               "symbol": CcCardRegistry.symbols[id],
+                                               "fixed": !CcCardRegistry.canHide(id),
+                                               "on": CcCardRegistry.hidden.indexOf(id) === -1
+                                             }))
+      onMoved: (from, target, to) => {
+        const list = CcCardRegistry.order.slice();
+        list.splice(to, 0, list.splice(from, 1)[0]);
+        Settings.data.controlCenter.cardOrder = list;
+      }
+      onToggled: (index, on) => {
+        const id = CcCardRegistry.order[index];
+        const rest = Array.from(CcCardRegistry.hidden).filter(h => h !== id);
+        Settings.data.controlCenter.hiddenCards = on ? rest : rest.concat([id]);
+      }
+    }
+  }
+
+  SettingsSection {
     title: "Weather"
 
     SettingRow {
-      label: "Show weather card"
+      label: "Show weather"
       FlatToggle {
         checked: Settings.data.controlCenter.showWeather
         onToggled: checked => Settings.data.controlCenter.showWeather = checked

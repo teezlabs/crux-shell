@@ -45,6 +45,10 @@ Item {
   // Height a list sub-page may take; its list scrolls inside that.
   readonly property real subPageMax: 560
 
+  function cardOn(id: string): bool {
+    return CcCardRegistry.hidden.indexOf(id) === -1;
+  }
+
   function closeAndOpen(name) {
     root.requestClose();
     Popups.open(name, root.targetScreen);
@@ -220,10 +224,12 @@ Item {
   }
 
   // Pages slide a short way sideways and fade: forward to a sub-page, back to the main one.
-  ColumnLayout {
+  // One column; each card takes the row the user dragged it to.
+  GridLayout {
     id: mainPage
     width: root.width
-    spacing: Tokens.spaceMd
+    columns: 1
+    rowSpacing: Tokens.spaceMd
     visible: opacity > 0
     opacity: root.page === "" ? 1 : 0
     x: root.page === "" ? 0 : -Tokens.spaceXl * 2
@@ -243,6 +249,7 @@ Item {
 
     // ======== Profile and shortcuts ========
     CcCard {
+      Layout.row: CcCardRegistry.order.indexOf("profile")
       spacing: Tokens.spaceLg
 
       RowLayout {
@@ -344,7 +351,8 @@ Item {
 
     // ======== Toggle tiles from Settings.data.controlCenter.toggles (CcToggleRegistry) ========
     CcCard {
-      visible: Settings.data.controlCenter.toggles.length > 0
+      Layout.row: CcCardRegistry.order.indexOf("tiles")
+      visible: root.cardOn("tiles") && Settings.data.controlCenter.toggles.length > 0
 
       GridLayout {
         Layout.fillWidth: true
@@ -383,6 +391,8 @@ Item {
 
     // ======== Audio and brightness ========
     CcCard {
+      Layout.row: CcCardRegistry.order.indexOf("audio")
+      visible: root.cardOn("audio")
       spacing: Tokens.spaceMd
 
       // The whole header row opens the audio page.
@@ -499,7 +509,8 @@ Item {
 
     // ======== Media (only while a player exists); the art and title open the now-playing page ========
     CcCard {
-      visible: !!MediaService.activePlayer
+      Layout.row: CcCardRegistry.order.indexOf("media")
+      visible: root.cardOn("media") && !!MediaService.activePlayer
 
       RowLayout {
         Layout.fillWidth: true
@@ -608,6 +619,8 @@ Item {
 
     // ======== Weather and system stats ========
     RowLayout {
+      Layout.row: CcCardRegistry.order.indexOf("weather")
+      visible: root.cardOn("weather")
       Layout.fillWidth: true
       spacing: Tokens.spaceMd
 
@@ -736,7 +749,8 @@ Item {
 
     // ======== Homelab: hosts from Settings.data.homelab, pinged while open ========
     CcCard {
-      visible: Homelab.hosts.length > 0
+      Layout.row: CcCardRegistry.order.indexOf("homelab")
+      visible: root.cardOn("homelab") && Homelab.hosts.length > 0
       spacing: Tokens.spaceSm
 
       RowLayout {
@@ -842,27 +856,34 @@ Item {
     }
 
     // ======== Plugin cards (ControlCenter.qml), usually a CcCard ========
-    Repeater {
-      model: Settings.data.controlCenter.plugins.filter(id => Plugins.has(id, "controlCenter"))
+    ColumnLayout {
+      Layout.row: CcCardRegistry.order.indexOf("plugins")
+      visible: root.cardOn("plugins") && pluginCards.count > 0
+      spacing: Tokens.spaceMd
 
-      delegate: Loader {
-        id: pluginLoader
-        required property string modelData
-        Layout.fillWidth: true
-        visible: status === Loader.Ready && item.implicitHeight > 0
-        source: Plugins.path(modelData, "controlCenter")
-        onLoaded: {
-          if (item.screen !== undefined)
-            item.screen = Qt.binding(() => root.targetScreen);
-          if (item.active !== undefined)
-            item.active = Qt.binding(() => root.active && root.page === "");
-        }
+      Repeater {
+        id: pluginCards
+        model: Settings.data.controlCenter.plugins.filter(id => Plugins.has(id, "controlCenter"))
 
-        Connections {
-          target: pluginLoader.item
-          ignoreUnknownSignals: true
-          function onRequestClose() {
-            root.requestClose();
+        delegate: Loader {
+          id: pluginLoader
+          required property string modelData
+          Layout.fillWidth: true
+          visible: status === Loader.Ready && item.implicitHeight > 0
+          source: Plugins.path(modelData, "controlCenter")
+          onLoaded: {
+            if (item.screen !== undefined)
+              item.screen = Qt.binding(() => root.targetScreen);
+            if (item.active !== undefined)
+              item.active = Qt.binding(() => root.active && root.page === "");
+          }
+
+          Connections {
+            target: pluginLoader.item
+            ignoreUnknownSignals: true
+            function onRequestClose() {
+              root.requestClose();
+            }
           }
         }
       }
@@ -870,6 +891,8 @@ Item {
 
     // ======== Recent notifications ========
     CcCard {
+      Layout.row: CcCardRegistry.order.indexOf("notifications")
+      visible: root.cardOn("notifications")
       spacing: Tokens.spaceSm
 
       RowLayout {

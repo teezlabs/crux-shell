@@ -18,12 +18,28 @@ QtObject {
       "Tailscale": "VPN"
     })
 
+  readonly property var symbols: ({
+      "Wifi": "wifi",
+      "Bluetooth": "bluetooth",
+      "Microphone": "mic",
+      "NightLight": "nightlight",
+      "KeepAwake": "coffee",
+      "PowerProfile": "speed",
+      "DoNotDisturb": "do_not_disturb_on",
+      "GameMode": "sports_esports",
+      "Tailscale": "vpn_lock"
+    })
+
   function has(id) {
     return ids.indexOf(id) !== -1;
   }
 
   function labelFor(id) {
     return labels[id] || id;
+  }
+
+  function symbolFor(id) {
+    return symbols[id] || "";
   }
 
   // Resolved here: Qt.resolvedUrl is relative to the calling file, which lives in Modules/Popups/Contents.
