@@ -3,7 +3,7 @@ import QtQuick.Controls
 import QtQuick.Effects
 import qs.Commons
 
-// Flickable with a thin scrollbar shown on overflow. The bar sets its own implicitWidth (docs/qml-gotchas.md).
+// Flickable with a thin scrollbar shown on overflow.
 Flickable {
   id: root
 
@@ -42,16 +42,8 @@ Flickable {
     maskSpreadAtMin: 1
   }
 
-  ScrollBar.vertical: ScrollBar {
-    id: bar
-    policy: root.scrollable ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
-    implicitWidth: root.handleWidth
-    padding: 0
-
-    contentItem: Rectangle {
-      implicitWidth: root.handleWidth
-      implicitHeight: 40
-      color: bar.pressed ? Colors.primary : Colors.alpha(Colors.surfaceTextMuted, bar.hovered ? 0.6 : 0.35)
-    }
+  ScrollBar.vertical: NScrollBar {
+    scrollable: root.scrollable
+    handleWidth: root.handleWidth
   }
 }
