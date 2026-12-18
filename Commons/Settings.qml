@@ -11,6 +11,8 @@ Singleton {
 
   property bool isLoaded: false
   property bool directoriesCreated: false
+  // No settings file existed: this is the first run.
+  property bool freshInstall: false
 
   readonly property alias data: adapter // Settings.data.bar.position, etc.
 
@@ -67,6 +69,7 @@ Singleton {
     onLoadFailed: function (error) {
       if (error.toString().includes("No such file") || error === 2) {
         // Fresh install: the defaults are the settings. Write them as the file; that never triggers onLoaded.
+        root.freshInstall = true;
         root.finishLoading();
         writeAdapter();
       }

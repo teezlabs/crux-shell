@@ -931,6 +931,10 @@ A closed `SlideCard` is collapsed on the axis it slides along and full size on t
 
 Changing a mapped bar's anchors makes Hyprland animate the layer from its old box to its new one, about 0.75 seconds at the default speed. Between a vertical and a horizontal edge the box in between is a large rectangle, the bar's buffer covers only a strip of it, and with a blur rule on `crux-bar` the rest fills with solid grey. So `shell.qml` slides the bar into its edge, unmaps it and its backdrop, switches `barPosition`, maps them again and slides the bar out. Hyprland's default fade for a mapping layer was tried first, and read as slow and generic; `Services/HyprRules.qml` turns it off for the bar. It only shows on a real compositor: it was reproduced in a nested Hyprland with a headless output, by taking `grim` stills through the change.
 
+## What's new
+
+The popup shows hand-written notes from `Assets/whats-new.json`, not GitHub's generated ones, which list PR titles. The file ships with the code, so it needs no network and can't describe a version you don't have. Entries are keyed by an `id` rather than the version, because `pkgver` is only raised at release time and `crux-shell-git` users are always between versions. It opens once, on the focused monitor, marks itself seen as soon as it opens, and stays away from first runs and fullscreen windows.
+
 ## The greetd greeter
 
 `greeter.qml` is a second entry point in the crux root, so `qs -p <crux>/greeter.qml` resolves `qs.Commons` and `qs.Widgets` and the login screen is drawn with the same components as the shell, not a copy the way the SDDM theme is. It runs as the `greeter` user, which can't read `/home`, so it takes its settings from `$XDG_CONFIG_HOME/crux/settings.json` in a greeter-owned directory, and the wallpaper path in that copy points at a world-readable file. `Modules/Greeter/GreeterContext.qml` drives Quickshell's `Greetd` service: Enter starts a session for the selected user and answers the first secret prompt with the typed text, and any further prompt (a second factor) hands the field back to the user. `Greetd.launch(..., true)` quits the greeter once the session starts.

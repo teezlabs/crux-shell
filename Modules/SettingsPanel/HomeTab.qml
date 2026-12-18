@@ -14,6 +14,8 @@ NScrollView {
 
   // Asks the window to open another tab (and optionally one of its subtabs).
   signal navigate(string tab, string subTab)
+  // Asks the window to make way for the release notes.
+  signal openWhatsNew
 
   readonly property string repoUrl: "https://github.com/teezlabs/crux-shell"
   property string commit: packageVersion === "" ? "…" : ""
@@ -272,6 +274,10 @@ NScrollView {
           text: "Restart crux"
           variant: "accent"
           onClicked: Quickshell.execDetached([Quickshell.shellDir + "/bin/crux-restart"])
+        }
+        FlatButton {
+          text: "What's new"
+          onClicked: root.openWhatsNew()
         }
         FlatButton {
           text: "GitHub"

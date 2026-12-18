@@ -55,6 +55,7 @@ They open on the focused monitor. Each one also has a per-monitor target, `<name
 | `clipboard` | Clipboard history |
 | `hue` | Philips Hue lights, while that plugin is on |
 | `claudeUsage` | Claude usage |
+| `whatsNew` | What changed in this version |
 | `power` | Session menu (lock, suspend, log out, reboot, shut down) |
 
 Example: `qs ipc -c crux call settings openTab audio`

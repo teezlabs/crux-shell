@@ -295,6 +295,10 @@ NPanelWindow {
         open: root.visible
         onNavigate: (tab, page) => root.goTo(tab, page)
         onCloseRequested: root.visible = false
+        onOpenWhatsNew: {
+          root.visible = false;
+          Popups.open("whatsNew", root.targetScreen);
+        }
         targetScreen: root.targetScreen
         screenName: root.screenName
       }

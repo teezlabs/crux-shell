@@ -117,6 +117,7 @@ Item {
     { "label": "Plugins", "description": "Discovered and enabled local plugins", "tab": "plugins", "subTab": "installed", "keywords": "extensions add hue philips lights homelab servers ping tailscale tailnet vpn" },
 
     // ---- About ----
+    { "label": "What's new", "description": "What changed in this version", "tab": "about", "subTab": "", "keywords": "release notes changelog changes update" },
     { "label": "About crux", "description": "Version, config paths, restart the shell", "tab": "about", "subTab": "", "keywords": "version info restart reload" },
 
     // ---- Lock Screen ----

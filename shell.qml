@@ -20,6 +20,7 @@ import qs.Modules.LockScreen
 import qs.Modules.OSD
 import qs.Modules.Polkit
 import qs.Modules.Tooltip
+import qs.Modules.WhatsNew
 // Imported, not instantiated: a module reached only from a Loader-loaded bar widget needs one static import to register.
 import qs.Modules.Launcher
 import qs.Modules.Popups.Contents
@@ -439,6 +440,10 @@ ShellRoot {
       }
 
       SidebarWindow {
+        targetScreen: root.screen
+      }
+
+      WhatsNewWindow {
         targetScreen: root.screen
       }
 

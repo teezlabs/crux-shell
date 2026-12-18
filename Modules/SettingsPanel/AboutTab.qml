@@ -11,6 +11,9 @@ NScrollView {
   id: root
   contentHeight: col.implicitHeight
 
+  // Asks the window to make way for the release notes.
+  signal openWhatsNew
+
   property string commitHash: "…"
   property string commitDate: "…"
   property string qsVersion: "…"
@@ -130,6 +133,11 @@ NScrollView {
         size: NText.Size.BodyLg
         wrapMode: Text.WrapAnywhere
       }
+    }
+
+    FlatButton {
+      text: "What's new"
+      onClicked: root.openWhatsNew()
     }
   }
   }
