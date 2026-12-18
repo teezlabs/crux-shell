@@ -51,16 +51,16 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
     SettingsSection {
       title: "Add a widget"
-      description: "Pick a widget and the section it goes in. Long-press and drag on the bar to move widgets around live."
+      description: "To move a widget, long-press it on the bar and drag."
 
       RowLayout {
         spacing: Tokens.spaceMd
 
-        NComboBox {
+        FlatComboBox {
           Layout.preferredWidth: 220
           height: 28
           searchable: true
@@ -80,7 +80,7 @@ NScrollView {
           onSelected: key => root.addSection = key
         }
 
-        NButton {
+        FlatButton {
           text: "Add"
           variant: "accent"
           enabled: root.addId !== ""
@@ -120,7 +120,7 @@ NScrollView {
 
             Rectangle {
               anchors.fill: parent
-              color: rowHover.hovered ? Colors.surfaceContainerHigh : "transparent"
+              color: rowHover.hovered ? Colors.flatFill : "transparent"
             }
 
             RowLayout {
@@ -137,21 +137,21 @@ NScrollView {
                 Layout.fillWidth: true
               }
 
-              NButton {
+              FlatButton {
                 text: "Up"
                 textSize: NText.Size.LabelXs
                 enabled: row.index > 0
                 opacity: enabled ? 1 : 0.35
                 onClicked: Settings.reorderBarWidget(root.screenName, sectionBlock.modelData.id, row.index, row.index - 1)
               }
-              NButton {
+              FlatButton {
                 text: "Down"
                 textSize: NText.Size.LabelXs
                 enabled: row.index < sectionBlock.widgets.length - 1
                 opacity: enabled ? 1 : 0.35
                 onClicked: Settings.reorderBarWidget(root.screenName, sectionBlock.modelData.id, row.index, row.index + 1)
               }
-              NButton {
+              FlatButton {
                 text: "Remove"
                 variant: "destructive"
                 textSize: NText.Size.LabelXs

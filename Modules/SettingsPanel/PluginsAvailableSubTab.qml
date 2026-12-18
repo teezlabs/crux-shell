@@ -13,11 +13,10 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
     SettingsSection {
-      title: "Available plugins"
-      description: "Pulled from every enabled source in the Sources tab."
+      description: "From the sources you have turned on under Plugin sources."
 
       RowLayout {
         Layout.fillWidth: true
@@ -30,7 +29,7 @@ NScrollView {
           Layout.fillWidth: true
         }
 
-        NButton {
+        FlatButton {
           height: 28
           text: "Refresh"
           onClicked: Plugins.refreshAvailable()
@@ -66,9 +65,7 @@ NScrollView {
             chamferSize: Tokens.chamferIcon
             cutTopRight: true
             cutBottomLeft: true
-            fillColor: Colors.surfaceContainer
-            strokeColor: Colors.outline
-            strokeWidth: Tokens.borderModule
+            fillColor: Colors.flatFill
           }
 
           RowLayout {
@@ -105,9 +102,7 @@ NScrollView {
                 chamferSize: Tokens.chamferIcon
                 cutTopRight: true
                 cutBottomLeft: true
-                fillColor: installHover.hovered ? Colors.primaryContainer : Colors.surfaceContainerHigh
-                strokeColor: Colors.primary
-                strokeWidth: Tokens.borderModule
+                fillColor: installHover.hovered ? Colors.flatHover : Colors.flatFill
               }
               NText {
                 tracking: true
@@ -141,7 +136,7 @@ NScrollView {
 
       NText {
         visible: !Plugins.fetching && Plugins.availablePlugins.length === 0 && Settings.data.plugins.sources.length > 0
-        text: "No plugins found from configured sources yet — try Refresh."
+        text: "No plugins found. Try Refresh."
         color: Colors.labelText
         size: NText.Size.BodySm
       }

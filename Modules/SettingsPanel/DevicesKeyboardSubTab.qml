@@ -18,11 +18,11 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
     SettingsSection {
       title: "Keyboard"
-      description: "Which physical keyboard the KeyboardLayout and LockKeys bar widgets track — auto-detects Hyprland's \"main\" device when left on Auto."
+      description: "The one the layout and lock key widgets follow."
 
       ColumnLayout {
         Layout.fillWidth: true
@@ -48,7 +48,7 @@ NScrollView {
 
             Rectangle {
               anchors.fill: parent
-              color: kbRow.isSelected ? Colors.primaryContainer : (kbHover.hovered ? Colors.surfaceContainerHigh : "transparent")
+              color: kbRow.isSelected ? "transparent" : (kbHover.hovered ? Colors.flatFill : "transparent")
             }
 
             RowLayout {
@@ -63,7 +63,7 @@ NScrollView {
               }
               NText {
                 text: kbRow.modelData.label
-                color: kbRow.isSelected ? Colors.primaryContainerText : Colors.surfaceText
+                color: kbRow.isSelected ? Colors.primary : Colors.surfaceText
                 size: NText.Size.BodySm
                 elide: Text.ElideRight
                 Layout.fillWidth: true
@@ -82,7 +82,7 @@ NScrollView {
 
         NText {
           visible: root.keyboards.length === 0
-          text: "hyprctl reported no keyboard devices."
+          text: "No keyboards found."
           color: Colors.labelText
           size: NText.Size.BodySm
         }
@@ -92,32 +92,32 @@ NScrollView {
     // -------------------- Lock keys --------------------
     SettingsSection {
       title: "Lock keys"
-      description: "Caps/Num Lock come from Hyprland's own device state. Scroll Lock has no data source on this system (no LED sysfs node), so its indicator always shows as unavailable."
+      description: "Shown by the bar's lock keys widget. Scroll Lock can't be read on every system."
 
       SettingRow {
         label: "Show Caps Lock"
-        NToggle {
+        FlatToggle {
           checked: Settings.data.lockKeys.showCapsLock
           onToggled: checked => Settings.data.lockKeys.showCapsLock = checked
         }
       }
       SettingRow {
         label: "Show Num Lock"
-        NToggle {
+        FlatToggle {
           checked: Settings.data.lockKeys.showNumLock
           onToggled: checked => Settings.data.lockKeys.showNumLock = checked
         }
       }
       SettingRow {
         label: "Show Scroll Lock"
-        NToggle {
+        FlatToggle {
           checked: Settings.data.lockKeys.showScrollLock
           onToggled: checked => Settings.data.lockKeys.showScrollLock = checked
         }
       }
       SettingRow {
         label: "Hide when off"
-        NToggle {
+        FlatToggle {
           checked: Settings.data.lockKeys.hideWhenOff
           onToggled: checked => Settings.data.lockKeys.hideWhenOff = checked
         }
@@ -126,16 +126,15 @@ NScrollView {
 
     SettingsSection {
       title: "Scrolling"
-      description: "Applied live via hyprctl — takes effect immediately, no reload needed."
 
       SettingRow {
         label: "Reverse scrolling"
-        NToggle {
+        FlatToggle {
           checked: Settings.data.general.reverseScroll
           onToggled: checked => Settings.data.general.reverseScroll = checked
         }
         NText {
-          text: "Natural scroll direction (input:natural_scroll)"
+          text: "Content follows your fingers"
           color: Colors.labelText
           size: NText.Size.Caption
         }

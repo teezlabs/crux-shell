@@ -14,7 +14,7 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
   SettingsSection {
     title: "Bridge"
@@ -25,7 +25,7 @@ NScrollView {
       label: "Bridge IP"
       visible: !Hue.paired
 
-      NTextInput {
+      FlatTextInput {
         id: ipInput
         Layout.fillWidth: true
         height: 28
@@ -36,9 +36,7 @@ NScrollView {
       Rectangle {
         implicitWidth: discoverLabel.implicitWidth + 20
         implicitHeight: 28
-        color: "transparent"
-        border.width: Tokens.borderModule
-        border.color: Colors.outline
+        color: Colors.flatFill
 
         NText {
           id: discoverLabel
@@ -80,15 +78,13 @@ NScrollView {
       Rectangle {
         implicitWidth: pairLabel.implicitWidth + 20
         implicitHeight: 28
-        color: root.ipField.trim() !== "" ? Colors.primaryContainer : Colors.surfaceContainerHigh
-        border.width: Tokens.borderModule
-        border.color: root.ipField.trim() !== "" ? Colors.primary : Colors.outline
+        color: root.ipField.trim() !== "" ? Colors.flatActive : Colors.flatFill
 
         NText {
           id: pairLabel
           anchors.centerIn: parent
           text: "Pair"
-          color: root.ipField.trim() !== "" ? Colors.primaryContainerText : Colors.disabledText
+          color: root.ipField.trim() !== "" ? Colors.primary : Colors.disabledText
           size: NText.Size.BodySm
         }
 
@@ -167,7 +163,7 @@ NScrollView {
 
   SettingsSection {
     title: "Rooms & zones"
-    description: "Which room or zone the bar's Hue widget controls."
+    description: "The one the bar widget controls."
     visible: Hue.paired
 
     ColumnLayout {
@@ -183,7 +179,7 @@ NScrollView {
           Layout.fillWidth: true
           height: 34
           readonly property bool isSelected: Settings.data.hue.selectedGroupId === modelData.groupId
-          color: groupRow.isSelected ? Colors.primaryContainer : (hoverGroup.hovered ? Colors.surfaceContainerHigh : "transparent")
+          color: groupRow.isSelected ? "transparent" : (hoverGroup.hovered ? Colors.flatFill : "transparent")
 
           RowLayout {
             anchors.fill: parent
@@ -198,7 +194,7 @@ NScrollView {
 
             NText {
               text: groupRow.modelData.name
-              color: groupRow.isSelected ? Colors.primaryContainerText : Colors.surfaceText
+              color: groupRow.isSelected ? Colors.primary : Colors.surfaceText
               size: NText.Size.BodySm
               elide: Text.ElideRight
               Layout.fillWidth: true

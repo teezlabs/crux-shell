@@ -11,11 +11,10 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
     SettingsSection {
-    title: "Brightness"
-    description: "Internal backlight only, via brightnessctl — no DDC/external-monitor or Apple Display control."
+    description: "For built-in screens. External monitors aren't supported."
 
     SettingRow {
       label: "Scroll step"
@@ -32,14 +31,14 @@ NScrollView {
 
     SettingRow {
       label: "Enforce minimum"
-      NToggle {
+      FlatToggle {
         checked: Settings.data.brightness.enforceMinimum
         onToggled: checked => Settings.data.brightness.enforceMinimum = checked
       }
     }
 
     NText {
-      text: "Keeps brightnessctl from ever setting the backlight all the way to 0% — a scroll-down that overshoots can't leave the screen unrecoverably black."
+      text: "Never let the screen go fully black"
       color: Colors.labelText
       size: NText.Size.Caption
       wrapMode: Text.WordWrap

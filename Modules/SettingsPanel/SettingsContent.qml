@@ -1,171 +1,92 @@
 import QtQuick
 import QtQuick.Layouts
-import Quickshell
 import qs.Commons
-import qs.Modules.ControlCenter
-import qs.Modules.SettingsPanel.Controls
+import qs.Services
 import qs.Widgets
 
-// Every tab binds eagerly and is shown by visible, so a warning-free boot covers all of them.
+// Every page binds eagerly and is shown by visible, so a warning-free boot covers all of them.
 ColumnLayout {
   id: panel
 
   // Supplied by SettingsWindow.
   property var tabs: []
   property string activeTab: ""
-  property string jumpSubTab: ""
+  property string activePage: ""
   property var targetScreen: null
   property string screenName: ""
 
-  readonly property var activeTabInfo: panel.tabs.find(t => t.id === panel.activeTab) || {}
+  readonly property string path: panel.activePage === "" ? panel.activeTab : panel.activeTab + "/" + panel.activePage
+  // Every page in sidebar order, as {path, title}.
+  readonly property var flatPages: {
+    const out = [];
+    for (const t of panel.tabs) {
+      if (t.pages.length === 0)
+        out.push({
+          "path": t.id,
+          "title": t.label
+        });
+      for (const p of t.pages)
+        out.push({
+          "path": t.id + "/" + p.id,
+          "title": p.title || p.label
+        });
+    }
+    return out;
+  }
 
-  signal navigate(string tab, string subTab)
+  signal navigate(string tab, string page)
   signal closeRequested
 
-  // [tab, opening sub-tab] pairs, held by reference: layer effects join tabContentArea.children and shift indexes.
-  property var _firstSubTabs: []
-  Component.onCompleted: {
-    const first = [];
-    for (let i = 0; i < tabContentArea.children.length; i++) {
-      const tab = tabContentArea.children[i];
-      if (tab.subTab !== undefined)
-        first.push([tab, tab.subTab]);
-    }
-    panel._firstSubTabs = first;
-  }
   // Sidebar index of the page on screen, so the next one can slide in from the side it sits on.
   property int _pageIndex: -1
-  onActiveTabChanged: {
-    const next = panel.tabs.findIndex(t => t.id === panel.activeTab);
+  onPathChanged: {
+    const next = panel.flatPages.findIndex(p => p.path === panel.path);
     if (panel._pageIndex >= 0 && next !== panel._pageIndex) {
       pageSlideFrom.from = next > panel._pageIndex ? Tokens.spaceXl : -Tokens.spaceXl;
       pageIn.restart();
     }
     panel._pageIndex = next;
-    if (panel.jumpSubTab !== "")
-      return;
-    for (const [tab, first] of panel._firstSubTabs)
-      tab.subTab = first;
   }
 
-  Layout.margins: 16
-  spacing: 12
+  Layout.margins: 32
+  Layout.topMargin: 24
+  spacing: 24
 
-  ColumnLayout {
+  RowLayout {
     Layout.fillWidth: true
-    spacing: 8
 
-    RowLayout {
+    NText {
+      text: (panel.flatPages.find(p => p.path === panel.path) || {}).title || ""
+      size: NText.Size.Title
+      font.pixelSize: Math.round(Tokens.titleSize * 0.75)
       Layout.fillWidth: true
-      spacing: Tokens.spaceLg
-
-      // Icon tile: the tab's sidebar icon at heading size.
-      Item {
-        Layout.preferredWidth: 44
-        Layout.preferredHeight: 44
-        Layout.alignment: Qt.AlignTop
-
-        Chamfer {
-          anchors.fill: parent
-          chamferSize: Tokens.chamferModule
-          cutTopRight: true
-          cutBottomLeft: true
-          fillColor: Colors.alpha(Colors.primary, 0.14)
-          strokeColor: Colors.alpha(Colors.primary, 0.45)
-          strokeWidth: Tokens.borderModule
-        }
-
-        NIcon {
-          anchors.centerIn: parent
-          width: 22
-          height: 22
-          iconName: panel.activeTabInfo.icon || ""
-          color: Colors.primary
-        }
-      }
-
-      ColumnLayout {
-        Layout.fillWidth: true
-        Layout.alignment: Qt.AlignVCenter
-        spacing: Tokens.spaceXs
-
-        NText {
-          text: panel.activeTabInfo.label || ""
-          color: Colors.surfaceText
-          size: NText.Size.Title
-          Layout.fillWidth: true
-        }
-
-        NText {
-          visible: text !== ""
-          text: panel.activeTabInfo.description || ""
-          color: Colors.labelText
-          size: NText.Size.BodySm
-          Layout.fillWidth: true
-        }
-      }
-
-      // Chamfered close tile with a drawn X.
-      Item {
-        id: closeBtn
-        width: 26
-        height: 26
-        Layout.alignment: Qt.AlignTop
-
-        Chamfer {
-          anchors.fill: parent
-          chamferSize: Tokens.chamferIcon
-          cutTopRight: true
-          cutBottomLeft: true
-          fillColor: closeHover.hovered ? Colors.alpha(Colors.error, 0.16) : "transparent"
-          strokeColor: Colors.alpha(Colors.error, closeHover.hovered ? 0.7 : Tokens.destructiveBorderAlpha)
-          strokeWidth: Tokens.borderModule
-        }
-
-        Canvas {
-          id: closeGlyph
-          anchors.centerIn: parent
-          width: 10
-          height: 10
-          readonly property color strokeColor: closeHover.hovered ? Colors.error : Colors.surfaceTextMuted
-          onStrokeColorChanged: requestPaint()
-          onPaint: {
-            var ctx = getContext("2d");
-            ctx.reset();
-            ctx.strokeStyle = strokeColor;
-            ctx.lineWidth = 1.6;
-            ctx.lineCap = "round";
-            ctx.beginPath();
-            ctx.moveTo(0, 0);
-            ctx.lineTo(width, height);
-            ctx.moveTo(width, 0);
-            ctx.lineTo(0, height);
-            ctx.stroke();
-          }
-        }
-
-        HoverHandler {
-          id: closeHover
-          cursorShape: Qt.PointingHandCursor
-        }
-        TapHandler {
-          onTapped: panel.closeRequested()
-        }
-      }
     }
 
-    Rectangle {
-      Layout.fillWidth: true
-      Layout.preferredHeight: Tokens.borderDivider
-      color: Colors.surfaceContainerHigh
+    NSymbol {
+      name: "close"
+      color: closeHover.hovered ? Colors.error : Colors.surfaceTextMuted
+
+      HoverHandler {
+        id: closeHover
+        margin: Tokens.spaceMd
+        cursorShape: Qt.PointingHandCursor
+      }
+      TapHandler {
+        margin: Tokens.spaceMd
+        onTapped: panel.closeRequested()
+      }
     }
+  }
+
+  MonitorsTrialBar {
+    Layout.fillWidth: true
   }
 
   Item {
-    id: tabContentArea
+    id: pageArea
     Layout.fillWidth: true
     Layout.fillHeight: true
-    // Defensive: clips tabs taller than the card.
+    // Defensive: clips pages taller than the card.
     clip: true
     transform: Translate {
       id: pageShift
@@ -174,7 +95,7 @@ ColumnLayout {
     ParallelAnimation {
       id: pageIn
       NumberAnimation {
-        target: tabContentArea
+        target: pageArea
         property: "opacity"
         from: 0
         to: 1
@@ -193,74 +114,250 @@ ColumnLayout {
 
     HomeTab {
       anchors.fill: parent
-      visible: panel.activeTab === "home"
-      onNavigate: (tab, subTab) => panel.navigate(tab, subTab)
+      visible: panel.path === "home"
+      onNavigate: (tab, page) => panel.navigate(tab, page)
     }
 
-    LookTab {
+    WallpaperLibrarySubTab {
       anchors.fill: parent
-      visible: panel.activeTab === "look"
-      initialSubTab: panel.activeTab === "look" ? panel.jumpSubTab : ""
+      visible: panel.path === "look/library"
     }
 
-    BarTab {
+    WallpaperThemeSubTab {
       anchors.fill: parent
-      visible: panel.activeTab === "bar"
+      visible: panel.path === "look/theme"
+    }
+
+    AppearanceColorsSubTab {
+      anchors.fill: parent
+      visible: panel.path === "look/presets"
+    }
+
+    AppearanceGeneralSubTab {
+      anchors.fill: parent
+      visible: panel.path === "look/interface"
+    }
+
+    WallpaperTransitionSubTab {
+      anchors.fill: parent
+      visible: panel.path === "look/transition"
+    }
+
+    BarLayoutSubTab {
+      anchors.fill: parent
+      visible: panel.path === "bar/layout"
+    }
+
+    BarAppearanceSubTab {
+      anchors.fill: parent
+      visible: panel.path === "bar/appearance"
+    }
+
+    BarWidgetsSubTab {
+      anchors.fill: parent
+      visible: panel.path === "bar/widgets"
       screenName: panel.screenName
-      initialSubTab: panel.activeTab === "bar" ? panel.jumpSubTab : ""
     }
 
-    DesktopWidgetsTab {
+    BarMonitorsSubTab {
       anchors.fill: parent
-      visible: panel.activeTab === "desktopWidgets"
-      initialSubTab: panel.activeTab === "desktopWidgets" ? panel.jumpSubTab : ""
+      visible: panel.path === "bar/monitors"
     }
 
-    ControlCenterTab {
+    DesktopWidgetsGeneralSubTab {
       anchors.fill: parent
-      visible: panel.activeTab === "controlCenter"
-      initialSubTab: panel.activeTab === "controlCenter" ? panel.jumpSubTab : ""
+      visible: panel.path === "desktopWidgets/general"
+    }
+
+    DesktopWidgetsClockSubTab {
+      anchors.fill: parent
+      visible: panel.path === "desktopWidgets/clock"
+    }
+
+    DesktopWidgetsMusicSubTab {
+      anchors.fill: parent
+      visible: panel.path === "desktopWidgets/music"
+    }
+
+    DesktopWidgetsWeatherSubTab {
+      anchors.fill: parent
+      visible: panel.path === "desktopWidgets/weather"
+    }
+
+    ControlCenterTilesSubTab {
+      anchors.fill: parent
+      visible: panel.path === "controlCenter/tiles"
+    }
+
+    ControlCenterShortcutsSubTab {
+      anchors.fill: parent
+      visible: panel.path === "controlCenter/shortcuts"
+    }
+
+    ControlCenterCardsSubTab {
+      anchors.fill: parent
+      visible: panel.path === "controlCenter/cards"
     }
 
     LauncherTab {
       anchors.fill: parent
-      visible: panel.activeTab === "launcher"
+      visible: panel.path === "launcher"
     }
 
-    NotificationsTab {
+    NotificationsGeneralSubTab {
       anchors.fill: parent
-      visible: panel.activeTab === "notifications"
-      initialSubTab: panel.activeTab === "notifications" ? panel.jumpSubTab : ""
+      visible: panel.path === "notifications/general"
     }
 
-    SoundDisplayTab {
+    NotificationsDurationSubTab {
       anchors.fill: parent
-      visible: panel.activeTab === "soundDisplay"
-      initialSubTab: panel.activeTab === "soundDisplay" ? panel.jumpSubTab : ""
+      visible: panel.path === "notifications/duration"
     }
 
-    DevicesTab {
+    NotificationsHistorySubTab {
       anchors.fill: parent
-      visible: panel.activeTab === "devices"
-      initialSubTab: panel.activeTab === "devices" ? panel.jumpSubTab : ""
+      visible: panel.path === "notifications/history"
     }
 
-    LockPowerTab {
+    OsdTab {
       anchors.fill: parent
-      visible: panel.activeTab === "lockPower"
-      initialSubTab: panel.activeTab === "lockPower" ? panel.jumpSubTab : ""
+      visible: panel.path === "notifications/osd"
     }
 
-    AdvancedTab {
+    AudioVolumeSubTab {
       anchors.fill: parent
-      visible: panel.activeTab === "advanced"
+      visible: panel.path === "soundDisplay/volume"
+    }
+
+    AudioDevicesSubTab {
+      anchors.fill: parent
+      visible: panel.path === "soundDisplay/devices"
+    }
+
+    AudioMediaSubTab {
+      anchors.fill: parent
+      visible: panel.path === "soundDisplay/media"
+    }
+
+    DisplayMonitorsSubTab {
+      anchors.fill: parent
+      visible: panel.path === "soundDisplay/monitors"
+    }
+
+    DisplayBrightnessSubTab {
+      anchors.fill: parent
+      visible: panel.path === "soundDisplay/brightness"
+    }
+
+    DisplayNightLightSubTab {
+      anchors.fill: parent
+      visible: panel.path === "soundDisplay/nightLight"
+    }
+
+    ConnectionsWifiSubTab {
+      anchors.fill: parent
+      visible: panel.path === "devices/wifi"
+    }
+
+    ConnectionsBluetoothSubTab {
+      anchors.fill: parent
+      visible: panel.path === "devices/bluetooth"
+    }
+
+    DevicesVpnSubTab {
+      anchors.fill: parent
+      visible: panel.path === "devices/vpn"
+    }
+
+    ConnectionsHueSubTab {
+      anchors.fill: parent
+      visible: panel.path === "devices/hue"
+    }
+
+    DevicesKeyboardSubTab {
+      anchors.fill: parent
+      visible: panel.path === "devices/keyboard"
+    }
+
+    LockScreenAppearanceSubTab {
+      anchors.fill: parent
+      visible: panel.path === "lockPower/lockScreen"
+    }
+
+    LockScreenBehaviorSubTab {
+      anchors.fill: parent
+      visible: panel.path === "lockPower/unlocking"
+    }
+
+    LockScreenMonitorsSubTab {
+      anchors.fill: parent
+      visible: panel.path === "lockPower/lockMonitors"
+    }
+
+    IdleBehaviorSubTab {
+      anchors.fill: parent
+      visible: panel.path === "lockPower/idle"
+    }
+
+    IdleCustomSubTab {
+      anchors.fill: parent
+      visible: panel.path === "lockPower/idleCommands"
+    }
+
+    SessionMenuTab {
+      anchors.fill: parent
+      visible: panel.path === "lockPower/powerMenu"
+    }
+
+    AdvancedRegionSubTab {
+      anchors.fill: parent
+      visible: panel.path === "advanced/region"
+    }
+
+    GeneralKeybindsSubTab {
+      anchors.fill: parent
+      visible: panel.path === "advanced/keybinds"
+    }
+
+    SystemMonitorTab {
+      anchors.fill: parent
+      visible: panel.path === "advanced/stats"
+    }
+
+    UpdatesTab {
+      anchors.fill: parent
+      visible: panel.path === "advanced/updates"
+    }
+
+    HooksGeneralSubTab {
+      anchors.fill: parent
+      visible: panel.path === "advanced/hooks"
+    }
+
+    HooksListSubTab {
+      anchors.fill: parent
+      visible: panel.path === "advanced/hookCommands"
       targetScreen: panel.targetScreen
-      initialSubTab: panel.activeTab === "advanced" ? panel.jumpSubTab : ""
+    }
+
+    PluginsInstalledSubTab {
+      anchors.fill: parent
+      visible: panel.path === "advanced/plugins"
+    }
+
+    PluginsAvailableSubTab {
+      anchors.fill: parent
+      visible: panel.path === "advanced/pluginsAvailable"
+    }
+
+    PluginsSourcesSubTab {
+      anchors.fill: parent
+      visible: panel.path === "advanced/pluginSources"
     }
 
     AboutTab {
       anchors.fill: parent
-      visible: panel.activeTab === "about"
+      visible: panel.path === "about"
     }
   }
 }

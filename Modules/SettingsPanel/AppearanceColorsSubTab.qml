@@ -55,11 +55,11 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
   SettingsSection {
     title: "Presets"
-    description: "One-click full palette swap. Live-updated by wallpaper-derived theming too (see Wallpaper colors) — presets and manual edits below are both overwritten the next time a wallpaper is applied."
+    description: "Picking a new wallpaper replaces these while Auto-theme is on."
 
     Flow {
       Layout.fillWidth: true
@@ -80,9 +80,7 @@ NScrollView {
             chamferSize: Tokens.chamferIcon
             cutTopRight: true
             cutBottomLeft: true
-            fillColor: swatch.applied ? Colors.primaryContainer : (swatchHover.hovered ? Colors.surfaceContainerHigh : Colors.surfaceContainer)
-            strokeColor: swatch.applied ? Colors.primary : Colors.outline
-            strokeWidth: Tokens.borderModule
+            fillColor: swatch.applied ? Colors.flatActive : (swatchHover.hovered ? Colors.flatHover : Colors.flatFill)
           }
 
           RowLayout {
@@ -125,8 +123,7 @@ NScrollView {
   }
 
   SettingsSection {
-    title: "Manual"
-    description: "Edit each color role directly by hex code."
+    title: "Custom colors"
 
     GridLayout {
       columns: 2
@@ -165,8 +162,8 @@ NScrollView {
               chamferSize: Tokens.chamferIcon
               cutTopRight: true
               cutBottomLeft: true
-              fillColor: Colors.surface
-              strokeColor: fieldInput.activeFocus ? Colors.primary : Colors.outline
+              fillColor: Colors.flatFill
+              strokeColor: fieldInput.activeFocus ? Colors.primary : "transparent"
               strokeWidth: Tokens.borderModule
             }
 

@@ -12,11 +12,9 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
   SettingsSection {
-    title: "Volume"
-    description: "How much each step changes the volume by."
 
     SettingRow {
       label: "Scroll step"
@@ -32,7 +30,7 @@ NScrollView {
     }
 
     NText {
-      text: "Per scroll notch on the bar's Status module, and per hardware volume key press."
+      text: "For scrolling and the volume keys"
       color: Colors.labelText
       size: NText.Size.Caption
       wrapMode: Text.WordWrap
@@ -41,12 +39,12 @@ NScrollView {
 
     SettingRow {
       label: "Overdrive"
-      NToggle {
+      FlatToggle {
         checked: Settings.data.audio.volumeOverdrive
         onToggled: checked => Settings.data.audio.volumeOverdrive = checked
       }
       NText {
-        text: "Lets scroll/hardware keys push volume up to 150% — the Sound popup's own slider still caps at 100%."
+        text: "Let scrolling and the volume keys go up to 150%"
         color: Colors.labelText
         size: NText.Size.Caption
         wrapMode: Text.WordWrap

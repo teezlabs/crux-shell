@@ -24,15 +24,13 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
     SettingsSection {
-    title: "Night Light"
-    description: "Blue-light filter via wlsunset."
 
     SettingRow {
       label: "Enabled"
-      NToggle {
+      FlatToggle {
         checked: Settings.data.nightLight.enabled
         onToggled: checked => {
           Settings.data.nightLight.enabled = checked;
@@ -44,7 +42,7 @@ NScrollView {
 
     SettingRow {
       label: "Force now"
-      NToggle {
+      FlatToggle {
         enabled: Settings.data.nightLight.enabled
         checked: Settings.data.nightLight.forced
         onToggled: checked => Settings.data.nightLight.forced = checked
@@ -53,7 +51,7 @@ NScrollView {
 
     SettingRow {
       label: "Use my location"
-      NToggle {
+      FlatToggle {
         checked: Settings.data.nightLight.useLocation
         onToggled: checked => Settings.data.nightLight.useLocation = checked
       }
@@ -66,7 +64,7 @@ NScrollView {
 
     SettingRow {
       label: "Night temp"
-      NSlider {
+      FlatSlider {
         id: nightSlider
         Layout.preferredWidth: 200
         from: 1000
@@ -87,7 +85,7 @@ NScrollView {
 
     SettingRow {
       label: "Day temp"
-      NSlider {
+      FlatSlider {
         id: daySlider
         Layout.preferredWidth: 200
         from: 1000
@@ -109,7 +107,7 @@ NScrollView {
 
   SettingsSection {
     title: "Manual schedule"
-    description: "Ignored while Night Light is forced on, or while \"Use my location\" is on and resolved."
+    description: "Used when your location is off or unknown."
 
     ColumnLayout {
       Layout.fillWidth: true

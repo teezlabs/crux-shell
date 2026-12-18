@@ -15,11 +15,10 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
   SettingsSection {
-    title: "Media"
-    description: "Which MPRIS player the bar's media widget and popover show, when more than one is active."
+    description: "The player the bar shows when more than one is open."
 
     Flow {
       Layout.fillWidth: true
@@ -57,9 +56,7 @@ NScrollView {
             chamferSize: Tokens.chamferIcon
             cutTopRight: true
             cutBottomLeft: true
-            fillColor: playerPill.selected ? Colors.primaryContainer : Colors.surfaceContainer
-            strokeColor: playerPill.selected ? Colors.primary : Colors.outline
-            strokeWidth: Tokens.borderModule
+            fillColor: playerPill.selected ? Colors.flatActive : Colors.flatFill
           }
 
           NText {
@@ -67,7 +64,7 @@ NScrollView {
             id: playerLabel
             anchors.centerIn: parent
             text: playerPill.modelData.label
-            color: playerPill.selected ? Colors.primaryContainerText : Colors.surfaceText
+            color: playerPill.selected ? Colors.primary : Colors.surfaceText
             size: NText.Size.LabelXs
           }
 
@@ -83,7 +80,7 @@ NScrollView {
 
     NText {
       visible: root.mprisPlayers.length === 0
-      text: "No MPRIS players currently detected — open one to pick it here."
+      text: "No players open."
       color: Colors.labelText
       size: NText.Size.BodySm
       wrapMode: Text.WordWrap

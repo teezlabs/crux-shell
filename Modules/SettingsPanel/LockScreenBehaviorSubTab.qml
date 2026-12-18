@@ -11,11 +11,11 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
     SettingsSection {
       title: "Grace period"
-    description: "Within this many seconds of locking, pressing Enter on an empty password field unlocks immediately — no re-auth. 0 disables this (always require a real password)."
+    description: "Right after locking, Enter unlocks without a password for this long."
 
     SettingRow {
       label: "Grace period"
@@ -33,7 +33,7 @@ NScrollView {
 
   SettingsSection {
     title: "Failed attempts"
-    description: "Lock out the password field for a cooldown period after too many wrong attempts in a row. 0 = unlimited attempts, never locks out."
+    description: "Blocks the password field for a while after too many wrong tries."
 
     SettingRow {
       label: "Max attempts"

@@ -15,6 +15,7 @@ Item {
   property real popupMaxHeight: 220
   // A long list (font families run to ~600) needs filtering to be usable.
   property bool searchable: false
+  property bool flat: false
   property string query: ""
 
   signal selected(string key)
@@ -73,9 +74,9 @@ Item {
     chamferSize: Tokens.chamferIcon
     cutTopRight: true
     cutBottomLeft: true
-    fillColor: hover.hovered || popup.opened ? Colors.surfaceContainerHigh : Colors.surfaceContainer
+    fillColor: root.flat ? (hover.hovered || popup.opened ? Colors.flatHover : Colors.flatFill) : (hover.hovered || popup.opened ? Colors.surfaceContainerHigh : Colors.surfaceContainer)
     strokeColor: popup.opened ? Colors.primary : Colors.outline
-    strokeWidth: Tokens.borderModule
+    strokeWidth: root.flat ? 0 : Tokens.borderModule
   }
 
   NText {

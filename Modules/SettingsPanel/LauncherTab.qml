@@ -12,20 +12,19 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
   SettingsSection {
     title: "Launcher"
-    description: "The app launcher opened with SUPER+A."
 
     SettingRow {
       label: "Fuzzy matching"
-      NToggle {
+      FlatToggle {
         checked: Settings.data.launcher.fuzzyMatch
         onToggled: checked => Settings.data.launcher.fuzzyMatch = checked
       }
       NText {
-        text: "Off = plain substring search"
+        text: "Find apps even when you skip letters"
         color: Colors.labelText
         size: NText.Size.Caption
       }
@@ -33,12 +32,12 @@ NScrollView {
 
     SettingRow {
       label: "Sort by most used"
-      NToggle {
+      FlatToggle {
         checked: Settings.data.launcher.sortByMostUsed
         onToggled: checked => Settings.data.launcher.sortByMostUsed = checked
       }
       NText {
-        text: "Empty-query list only — a real search still sorts by match quality"
+        text: "Before you type anything"
         color: Colors.labelText
         size: NText.Size.Caption
       }
@@ -60,7 +59,7 @@ NScrollView {
     SettingRow {
       label: "Run-command prefix"
 
-      NTextInput {
+      FlatTextInput {
         id: prefixInput
         Layout.preferredWidth: 80
         height: 28
@@ -69,7 +68,7 @@ NScrollView {
       }
 
       NText {
-        text: "Typing this first runs the rest as a shell command (sh -c) instead of searching apps. Empty disables it."
+        text: "Type this first to run a command. Leave empty to turn off."
         color: Colors.labelText
         size: NText.Size.Caption
         wrapMode: Text.WordWrap
@@ -80,7 +79,7 @@ NScrollView {
     SettingRow {
       label: "SSH prefix"
 
-      NTextInput {
+      FlatTextInput {
         Layout.preferredWidth: 80
         Layout.minimumWidth: 80
         Layout.maximumWidth: 80
@@ -90,7 +89,7 @@ NScrollView {
       }
 
       NText {
-        text: "Typing this first lists hosts from ~/.ssh/config. Enter opens ssh in the terminal below. Empty disables it."
+        text: "Type this first to list hosts from ~/.ssh/config."
         color: Colors.labelText
         size: NText.Size.Caption
         wrapMode: Text.WordWrap
@@ -101,7 +100,7 @@ NScrollView {
     SettingRow {
       label: "SSH terminal"
 
-      NTextInput {
+      FlatTextInput {
         Layout.preferredWidth: 160
         Layout.minimumWidth: 160
         Layout.maximumWidth: 160
@@ -111,7 +110,7 @@ NScrollView {
       }
 
       NText {
-        text: "Command that runs ssh; ssh <host> is added to the end."
+        text: "Opens the SSH session"
         color: Colors.labelText
         size: NText.Size.Caption
         wrapMode: Text.WordWrap
@@ -122,7 +121,7 @@ NScrollView {
     SettingRow {
       label: "Web search prefix"
 
-      NTextInput {
+      FlatTextInput {
         Layout.preferredWidth: 80
         Layout.minimumWidth: 80
         Layout.maximumWidth: 80
@@ -132,7 +131,7 @@ NScrollView {
       }
 
       NText {
-        text: "Typing this first searches the web, or opens a link. Empty disables it."
+        text: "Type this first to search the web or open a link."
         color: Colors.labelText
         size: NText.Size.Caption
         wrapMode: Text.WordWrap
@@ -143,7 +142,7 @@ NScrollView {
     SettingRow {
       label: "Search URL"
 
-      NTextInput {
+      FlatTextInput {
         Layout.preferredWidth: 260
         Layout.minimumWidth: 260
         Layout.maximumWidth: 260
@@ -153,7 +152,7 @@ NScrollView {
       }
 
       NText {
-        text: "{} is replaced with the search terms."
+        text: "{} becomes your search"
         color: Colors.labelText
         size: NText.Size.Caption
         wrapMode: Text.WordWrap
@@ -164,7 +163,6 @@ NScrollView {
 
   SettingsSection {
     title: "Clipboard"
-    description: "The clipboard history popup opened with SUPER+V, backed by cliphist."
 
     SettingRow {
       label: "History size"
@@ -180,7 +178,7 @@ NScrollView {
     }
 
     NText {
-      text: "Trims how many of cliphist's own entries are shown/kept in the popup — doesn't touch cliphist's own database or run a wipe."
+      text: "Only changes how many are shown. Nothing is deleted."
       color: Colors.labelText
       size: NText.Size.Caption
       wrapMode: Text.WordWrap

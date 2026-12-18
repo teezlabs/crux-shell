@@ -13,11 +13,9 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
   SettingsSection {
-    title: "Toggle tiles"
-    description: "The tiles under the shortcut buttons in the Control Center, in reading order."
 
     CcIdListEditor {
       key: "toggles"

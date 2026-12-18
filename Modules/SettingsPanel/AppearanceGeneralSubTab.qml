@@ -11,16 +11,15 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
   SettingsSection {
-    title: "Interface"
-    description: "The font and overall size used across the shell."
+    title: "Text"
 
     SettingRow {
       label: "Font family"
 
-      NComboBox {
+      FlatComboBox {
         Layout.preferredWidth: 200
         height: 28
         searchable: true
@@ -42,7 +41,7 @@ NScrollView {
     SettingRow {
       label: "Monospaced font"
 
-      NComboBox {
+      FlatComboBox {
         Layout.preferredWidth: 200
         height: 28
         searchable: true
@@ -56,7 +55,7 @@ NScrollView {
       }
 
       NText {
-        text: "Used by the keybinds viewer and hook command fields"
+        text: "Keybinds and commands"
         color: Colors.labelText
         size: NText.Size.Caption
       }
@@ -65,7 +64,7 @@ NScrollView {
     SettingRow {
       label: "Avatar image"
 
-      NTextInput {
+      FlatTextInput {
         id: avatarInput
         Layout.fillWidth: true
         height: 28
@@ -74,7 +73,7 @@ NScrollView {
       }
 
       NText {
-        text: "Empty = the Arch logo in Control Center's header"
+        text: "Leave empty for the Arch logo"
         color: Colors.labelText
         size: NText.Size.Caption
       }
@@ -97,12 +96,11 @@ NScrollView {
 
   SettingsSection {
     title: "Window corners"
-    description: "Which corners Hyprland cuts on every window. Off goes back to Hyprland's own rounding."
 
     SettingRow {
       label: "Chamfer windows"
 
-      NToggle {
+      FlatToggle {
         checked: Settings.data.windowCorners.enabled
         onToggled: checked => Settings.data.windowCorners.enabled = checked
       }
@@ -152,7 +150,7 @@ NScrollView {
       }
 
       NText {
-        text: "Click a corner to cut or square it"
+        text: "Click a corner to change it"
         color: Colors.labelText
         size: NText.Size.Caption
       }

@@ -16,11 +16,10 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
     SettingsSection {
-      title: "Switch transition"
-      description: "Animated shader transition when the wallpaper changes. Check more than one to pick randomly each time."
+      description: "Pick more than one to get a random one each time."
 
       Flow {
         Layout.fillWidth: true
@@ -80,7 +79,7 @@ NScrollView {
           }
         }
 
-        NSlider {
+        FlatSlider {
           Layout.fillWidth: true
           from: 200
           to: 2000
@@ -110,7 +109,7 @@ NScrollView {
           }
         }
 
-        NSlider {
+        FlatSlider {
           Layout.fillWidth: true
           from: 0
           to: 0.3

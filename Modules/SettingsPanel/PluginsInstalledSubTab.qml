@@ -13,11 +13,11 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
   SettingsSection {
-    title: "Plugins"
-    description: "Drop a directory containing manifest.json ({\"id\": \"...\", \"label\": \"...\"}) and at least one of these under the path below: Widget.qml (add it in Bar → Widgets), ControlCenter.qml (turn it on in Control Center → Cards) or Desktop.qml (turn it on in Desktop → General)."
+    title: "Plugin folder"
+    description: "Drop a directory containing manifest.json ({\"id\": \"...\", \"label\": \"...\"}) and at least one of these under the path below: Widget.qml (add it in Bar → Widgets), ControlCenter.qml (turn it on in Control Center → Cards) or Desktop.qml (turn it on in Desktop → Widgets)."
 
     RowLayout {
       Layout.fillWidth: true
@@ -31,7 +31,7 @@ NScrollView {
         Layout.fillWidth: true
       }
 
-      NButton {
+      FlatButton {
         height: 28
         text: "Rescan"
         onClicked: Plugins.rescan()
@@ -40,8 +40,7 @@ NScrollView {
   }
 
   SettingsSection {
-    title: "Discovered"
-    description: "Every plugin found in that folder, and whether it loaded cleanly."
+    title: "Found"
 
     ColumnLayout {
       Layout.fillWidth: true
@@ -63,8 +62,6 @@ NScrollView {
             cutTopRight: true
             cutBottomLeft: true
             fillColor: Colors.alpha(row.entry.error ? Colors.error : Colors.primary, 0.1)
-            strokeColor: Colors.alpha(row.entry.error ? Colors.error : Colors.primary, 0.4)
-            strokeWidth: Tokens.borderModule
           }
 
           RowLayout {

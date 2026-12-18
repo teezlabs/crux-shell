@@ -75,7 +75,7 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
     SettingsSection {
       visible: !Monitors.includeInstalled
@@ -85,7 +85,7 @@ NScrollView {
       SettingRow {
         label: "Add the line to hyprland.lua"
         description: "A backup goes to hyprland.lua.bak-crux first"
-        NButton {
+        FlatButton {
           text: "Add it"
           onClicked: Monitors.installInclude()
         }
@@ -94,7 +94,7 @@ NScrollView {
 
     SettingsSection {
       title: "Layout"
-      description: "Drag screens to arrange them; edges snap together. Click one to edit it below."
+      description: "Drag to arrange. Click a screen to edit it below."
 
       // ---- The map ----
       Item {
@@ -136,8 +136,8 @@ NScrollView {
           chamferSize: Tokens.chamferModule
           cutTopRight: true
           cutBottomLeft: true
-          fillColor: Colors.surfaceContainerLow
-          strokeColor: Colors.outlineVariant
+          fillColor: Colors.flatFill
+          strokeColor: Colors.hairline
           strokeWidth: Tokens.borderModule
         }
 
@@ -253,7 +253,7 @@ NScrollView {
       SettingRow {
         label: "On"
         description: "Turning a screen off moves its workspaces to the others"
-        NToggle {
+        FlatToggle {
           checked: !!root.current && !root.current.disabled
           onToggled: checked => root.updateSelected({
               "disabled": !checked
@@ -263,7 +263,7 @@ NScrollView {
 
       SettingRow {
         label: "Resolution"
-        NComboBox {
+        FlatComboBox {
           Layout.preferredWidth: 220
           readonly property var modes: {
             const seen = {};
@@ -354,12 +354,12 @@ NScrollView {
         Layout.fillWidth: true
         visible: !Monitors.trialActive && Monitors.error === ""
       }
-      NButton {
+      FlatButton {
         text: "Discard"
         visible: root.dirty && !Monitors.trialActive
         onClicked: root.resetDraft()
       }
-      NButton {
+      FlatButton {
         text: "Apply"
         variant: "accent"
         visible: !Monitors.trialActive

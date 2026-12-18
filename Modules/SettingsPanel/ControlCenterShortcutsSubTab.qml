@@ -13,11 +13,10 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
   SettingsSection {
-    title: "Shortcut buttons"
-    description: "The row of icon buttons under your name in the Control Center, left to right."
+    description: "The icon buttons under your name, left to right."
 
     CcIdListEditor {
       key: "shortcuts"
@@ -27,9 +26,9 @@ NScrollView {
 
     SettingRow {
       label: "Screenshot command"
-      description: "Run through sh -c, so flags work (e.g. \"rishot -c\")"
+      description: "Flags work, e.g. rishot -c"
 
-      NTextInput {
+      FlatTextInput {
         Layout.preferredWidth: 220
         height: 28
         text: Settings.data.controlCenter.screenshotCommand

@@ -38,11 +38,10 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
   SettingsSection {
-    title: "Output devices"
-    description: "Pick which speaker or headset gets audio by default."
+    title: "Speakers & headphones"
 
     ColumnLayout {
       Layout.fillWidth: true
@@ -57,7 +56,7 @@ NScrollView {
           Layout.fillWidth: true
           height: 34
           readonly property bool isDefault: root.sink && modelData.id === root.sink.id
-          color: sinkRow.isDefault ? Colors.primaryContainer : (hoverSink.hovered ? Colors.surfaceContainerHigh : "transparent")
+          color: sinkRow.isDefault ? "transparent" : (hoverSink.hovered ? Colors.flatFill : "transparent")
 
           RowLayout {
             anchors.fill: parent
@@ -72,7 +71,7 @@ NScrollView {
 
             NText {
               text: sinkRow.modelData.description || sinkRow.modelData.name || ""
-              color: sinkRow.isDefault ? Colors.primaryContainerText : Colors.surfaceText
+              color: sinkRow.isDefault ? Colors.primary : Colors.surfaceText
               size: NText.Size.BodySm
               elide: Text.ElideRight
               Layout.fillWidth: true
@@ -107,8 +106,7 @@ NScrollView {
   }
 
   SettingsSection {
-    title: "Input devices"
-    description: "Pick which microphone is used by default."
+    title: "Microphones"
 
     ColumnLayout {
       Layout.fillWidth: true
@@ -123,7 +121,7 @@ NScrollView {
           Layout.fillWidth: true
           height: 34
           readonly property bool isDefault: root.source && modelData.id === root.source.id
-          color: sourceRow.isDefault ? Colors.primaryContainer : (hoverSource.hovered ? Colors.surfaceContainerHigh : "transparent")
+          color: sourceRow.isDefault ? "transparent" : (hoverSource.hovered ? Colors.flatFill : "transparent")
 
           RowLayout {
             anchors.fill: parent
@@ -138,7 +136,7 @@ NScrollView {
 
             NText {
               text: sourceRow.modelData.description || sourceRow.modelData.name || ""
-              color: sourceRow.isDefault ? Colors.primaryContainerText : Colors.surfaceText
+              color: sourceRow.isDefault ? Colors.primary : Colors.surfaceText
               size: NText.Size.BodySm
               elide: Text.ElideRight
               Layout.fillWidth: true

@@ -13,15 +13,14 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
   SettingsSection {
     title: "Weather"
-    description: "The forecast card shown in the Control Center popup, when weather data is available."
 
     SettingRow {
       label: "Show weather card"
-      NToggle {
+      FlatToggle {
         checked: Settings.data.controlCenter.showWeather
         onToggled: checked => Settings.data.controlCenter.showWeather = checked
       }
@@ -30,13 +29,13 @@ NScrollView {
 
   SettingsSection {
     title: "Homelab"
-    description: "Hosts the Control Center pings while it's open. The card is hidden while this list is empty."
+    description: "Shows which of these are online. Hidden while the list is empty."
 
     SettingRow {
       label: "Hosts"
       description: "name=address, separated by commas"
 
-      NTextInput {
+      FlatTextInput {
         Layout.fillWidth: true
         height: 28
         text: Settings.data.homelab.hosts.join(", ")
@@ -49,7 +48,7 @@ NScrollView {
       label: "Dashboard"
       description: "Opened by DASHBOARD on the card"
 
-      NTextInput {
+      FlatTextInput {
         Layout.fillWidth: true
         height: 28
         text: Settings.data.homelab.dashboardUrl
@@ -62,7 +61,6 @@ NScrollView {
   SettingsSection {
     visible: Plugins.idsFor("controlCenter").length > 0
     title: "Plugins"
-    description: "Cards from your plugins, shown above the notifications in the order you turn them on."
 
     ColumnLayout {
       Layout.fillWidth: true
@@ -74,7 +72,7 @@ NScrollView {
         delegate: SettingRow {
           required property string modelData
           label: Plugins.labelFor(modelData)
-          NToggle {
+          FlatToggle {
             readonly property int at: Settings.data.controlCenter.plugins.indexOf(modelData)
             checked: at !== -1
             onToggled: checked => checked ? Settings.addCcItem("plugins", modelData) : Settings.removeCcItem("plugins", at)

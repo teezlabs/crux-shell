@@ -15,11 +15,10 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
     SettingsSection {
-      title: "VPN connections"
-      description: "NetworkManager connection profiles of type vpn/wireguard — click to connect or disconnect."
+      description: "Click one to connect or disconnect."
 
       ColumnLayout {
         Layout.fillWidth: true
@@ -36,7 +35,7 @@ NScrollView {
 
             Rectangle {
               anchors.fill: parent
-              color: vpnRow.modelData.active ? Colors.primaryContainer : (vpnHover.hovered ? Colors.surfaceContainerHigh : "transparent")
+              color: vpnRow.modelData.active ? "transparent" : (vpnHover.hovered ? Colors.flatFill : "transparent")
             }
 
             RowLayout {
@@ -51,7 +50,7 @@ NScrollView {
               }
               NText {
                 text: vpnRow.modelData.name
-                color: vpnRow.modelData.active ? Colors.primaryContainerText : Colors.surfaceText
+                color: vpnRow.modelData.active ? Colors.primary : Colors.surfaceText
                 size: NText.Size.BodySm
                 elide: Text.ElideRight
                 Layout.fillWidth: true
@@ -77,7 +76,7 @@ NScrollView {
 
         NText {
           visible: root.vpnList.length === 0
-          text: "No VPN/WireGuard connection profiles found (nmcli connection show)."
+          text: "No VPN connections set up in NetworkManager."
           color: Colors.labelText
           size: NText.Size.BodySm
         }

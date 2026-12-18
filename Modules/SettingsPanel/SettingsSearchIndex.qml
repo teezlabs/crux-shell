@@ -120,7 +120,7 @@ Item {
     { "label": "Session menu actions", "description": "Which power actions show, their names, your own actions, and which need a confirm tap", "tab": "lockPower", "subTab": "powerMenu", "keywords": "power lock suspend logout reboot shutdown confirm custom command rename" },
 
     // ---- Plugins ----
-    { "label": "Plugins", "description": "Discovered and enabled local plugins", "tab": "advanced", "subTab": "plugins/installed", "keywords": "extensions add" },
+    { "label": "Plugins", "description": "Discovered and enabled local plugins", "tab": "advanced", "subTab": "plugins", "keywords": "extensions add" },
 
     // ---- About ----
     { "label": "About crux", "description": "Version, config paths, restart the shell", "tab": "about", "subTab": "", "keywords": "version info restart reload" },
@@ -150,13 +150,13 @@ Item {
     { "label": "Custom idle commands", "description": "Arbitrary commands with their own timeouts", "tab": "lockPower", "subTab": "idleCommands", "keywords": "custom timeouts" },
 
     // ---- Hooks ----
-    { "label": "Hooks", "description": "Master switch for all pre/post-action shell hooks", "tab": "advanced", "subTab": "hooks/general", "keywords": "scripts enable" },
-    { "label": "Hook placeholders", "description": "What $1/$2/$3 mean in each hook", "tab": "advanced", "subTab": "hooks/general", "keywords": "variables args" },
-    { "label": "Startup hook", "description": "Shell command run once when crux boots", "tab": "advanced", "subTab": "hooks/hooks", "keywords": "on start boot" },
-    { "label": "Wallpaper hook", "description": "Shell command run when the wallpaper changes", "tab": "advanced", "subTab": "hooks/hooks", "keywords": "wallpaper changed" },
-    { "label": "Color generation hook", "description": "Shell command run after matugen regenerates colors", "tab": "advanced", "subTab": "hooks/hooks", "keywords": "colors generated matugen" },
-    { "label": "Dark mode hook", "description": "Shell command run when dark/light mode switches", "tab": "advanced", "subTab": "hooks/hooks", "keywords": "theme toggle" },
-    { "label": "Lock/unlock hooks", "description": "Shell commands run when the screen locks and unlocks", "tab": "advanced", "subTab": "hooks/hooks", "keywords": "screen lock unlock" },
-    { "label": "Session hook", "description": "Shell command run before power-menu actions", "tab": "advanced", "subTab": "hooks/hooks", "keywords": "power menu action" }
+    { "label": "Hooks", "description": "Master switch for all pre/post-action shell hooks", "tab": "advanced", "subTab": "hooks", "keywords": "scripts enable" },
+    { "label": "Hook placeholders", "description": "What $1/$2/$3 mean in each hook", "tab": "advanced", "subTab": "hooks", "keywords": "variables args" },
+    { "label": "Startup hook", "description": "Shell command run once when crux boots", "tab": "advanced", "subTab": "hookCommands", "keywords": "on start boot" },
+    { "label": "Wallpaper hook", "description": "Shell command run when the wallpaper changes", "tab": "advanced", "subTab": "hookCommands", "keywords": "wallpaper changed" },
+    { "label": "Color generation hook", "description": "Shell command run after matugen regenerates colors", "tab": "advanced", "subTab": "hookCommands", "keywords": "colors generated matugen" },
+    { "label": "Dark mode hook", "description": "Shell command run when dark/light mode switches", "tab": "advanced", "subTab": "hookCommands", "keywords": "theme toggle" },
+    { "label": "Lock/unlock hooks", "description": "Shell commands run when the screen locks and unlocks", "tab": "advanced", "subTab": "hookCommands", "keywords": "screen lock unlock" },
+    { "label": "Session hook", "description": "Shell command run before power-menu actions", "tab": "advanced", "subTab": "hookCommands", "keywords": "power menu action" }
   ]
 }

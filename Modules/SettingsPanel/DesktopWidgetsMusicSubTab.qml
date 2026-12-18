@@ -12,15 +12,14 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
     SettingsSection {
-      title: "Music"
-      description: "What's playing, with seek, transport and a visualizer. Hidden while nothing is playing."
+      description: "Hidden while nothing is playing."
 
       SettingRow {
         label: "Show"
-        NToggle {
+        FlatToggle {
           checked: Settings.data.desktopWidgets.mediaEnabled
           onToggled: checked => Settings.data.desktopWidgets.mediaEnabled = checked
         }
@@ -28,7 +27,7 @@ NScrollView {
       SettingRow {
         label: "Card background"
         description: "Off draws it straight on the wallpaper"
-        NToggle {
+        FlatToggle {
           checked: Settings.data.desktopWidgets.mediaCard
           onToggled: checked => Settings.data.desktopWidgets.mediaCard = checked
         }

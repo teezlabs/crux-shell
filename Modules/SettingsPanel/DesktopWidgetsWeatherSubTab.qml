@@ -12,15 +12,13 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
     SettingsSection {
-      title: "Weather"
-      description: "Now and the next four days."
 
       SettingRow {
         label: "Show"
-        NToggle {
+        FlatToggle {
           checked: Settings.data.desktopWidgets.weatherEnabled
           onToggled: checked => Settings.data.desktopWidgets.weatherEnabled = checked
         }
@@ -28,7 +26,7 @@ NScrollView {
       SettingRow {
         label: "Card background"
         description: "Off draws it straight on the wallpaper"
-        NToggle {
+        FlatToggle {
           checked: Settings.data.desktopWidgets.weatherCard
           onToggled: checked => Settings.data.desktopWidgets.weatherCard = checked
         }

@@ -12,19 +12,17 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
     SettingsSection {
-      title: "Appearance"
-      description: "Border, auto-hide, and the opacity of the bar strip and its module plates."
 
       SettingRow {
         label: "Border"
-        NToggle {
+        FlatToggle {
           checked: Settings.data.bar.showBorder
           onToggled: checked => Settings.data.bar.showBorder = checked
         }
-        NSlider {
+        FlatSlider {
           Layout.preferredWidth: 140
           Layout.leftMargin: 10
           enabled: Settings.data.bar.showBorder
@@ -45,7 +43,7 @@ NScrollView {
 
       SettingRow {
         label: "Auto-hide"
-        NToggle {
+        FlatToggle {
           checked: Settings.data.bar.autoHide
           onToggled: checked => Settings.data.bar.autoHide = checked
         }
@@ -58,11 +56,11 @@ NScrollView {
 
       SettingRow {
         label: "Background"
-        NToggle {
+        FlatToggle {
           checked: Settings.data.bar.showBackground
           onToggled: checked => Settings.data.bar.showBackground = checked
         }
-        NSlider {
+        FlatSlider {
           Layout.preferredWidth: 140
           Layout.leftMargin: 10
           enabled: Settings.data.bar.showBackground
@@ -83,7 +81,7 @@ NScrollView {
 
       SettingRow {
         label: "Module opacity"
-        NSlider {
+        FlatSlider {
           Layout.preferredWidth: 140
           // Floating pill hides the group plates, so there is nothing for this to tint.
           enabled: !(Tokens.barPill && Settings.data.bar.groupSections)

@@ -12,11 +12,11 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
     SettingsSection {
-      title: "Interactive monitors"
-    description: "Which screens show the clock/password field/status row/notifications. Off on every monitor = show on all. A screen not listed still locks (blurred+dimmed wallpaper, real session grab) — it just shows no unlock form of its own."
+      title: "Show the password field on"
+    description: "With none on, every monitor shows it. The others still lock."
 
     ColumnLayout {
       spacing: 10
@@ -29,7 +29,7 @@ NScrollView {
           readonly property bool enabled_: Settings.data.lockScreen.monitors.length === 0 || Settings.data.lockScreen.monitors.includes(modelData.name)
           spacing: 10
 
-          NToggle {
+          FlatToggle {
             checked: parent.enabled_
             onToggled: {
               var list = Settings.data.lockScreen.monitors.slice();

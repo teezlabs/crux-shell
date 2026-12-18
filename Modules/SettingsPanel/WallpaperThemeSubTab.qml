@@ -16,15 +16,14 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
     SettingsSection {
-      title: "Theme generation"
-      description: "Whenever a wallpaper below is picked, derive the whole color scheme from it via matugen — the same colors the manual pickers under Color presets edit."
+      description: "Match the colors to your wallpaper."
 
       SettingRow {
         label: "Auto-theme"
-        NToggle {
+        FlatToggle {
           checked: Settings.data.wallpaper.autoTheme
           onToggled: checked => Settings.data.wallpaper.autoTheme = checked
         }
@@ -103,9 +102,7 @@ NScrollView {
                 chamferSize: Tokens.chamferIcon
                 cutTopRight: true
                 cutBottomLeft: true
-                fillColor: schemePill.selected ? Colors.primaryContainer : Colors.surfaceContainer
-                strokeColor: schemePill.selected ? Colors.primary : Colors.outline
-                strokeWidth: Tokens.borderModule
+                fillColor: schemePill.selected ? Colors.flatActive : Colors.flatFill
               }
 
               NText {
@@ -113,7 +110,7 @@ NScrollView {
                 id: schemeLabel
                 anchors.centerIn: parent
                 text: schemePill.modelData.label
-                color: schemePill.selected ? Colors.primaryContainerText : Colors.surfaceText
+                color: schemePill.selected ? Colors.primary : Colors.surfaceText
                 size: NText.Size.LabelXs
               }
 
@@ -135,13 +132,13 @@ NScrollView {
       RowLayout {
         spacing: 10
 
-        NButton {
+        FlatButton {
           enabled: Settings.data.wallpaper.path !== "" && !Matugen.running
           text: Matugen.running ? "Generating…" : "Regenerate colors now"
           onClicked: Matugen.generateFrom(Settings.data.wallpaper.path)
         }
 
-        NButton {
+        FlatButton {
           enabled: Settings.data.wallpaper.path !== "" && !Matugen.running
           text: "Cycle color (" + Settings.data.wallpaper.matugenColorIndex + "/4)"
           onClicked: Matugen.cycleColorIndex()
@@ -159,8 +156,8 @@ NScrollView {
     }
 
     SettingsSection {
-      title: "System templates"
-      description: "Also retheme these apps on every regenerate. Each writes a real config file; off means untouched, not reverted."
+      title: "Apps to match"
+      description: "Crux writes a config file for each. Turning one off leaves its current colors."
 
       Flow {
         Layout.fillWidth: true
@@ -234,9 +231,7 @@ NScrollView {
               chamferSize: Tokens.chamferIcon
               cutTopRight: true
               cutBottomLeft: true
-              fillColor: tplPill.selected ? Colors.primaryContainer : Colors.surfaceContainer
-              strokeColor: tplPill.selected ? Colors.primary : Colors.outline
-              strokeWidth: Tokens.borderModule
+              fillColor: tplPill.selected ? Colors.flatActive : Colors.flatFill
             }
 
             NText {
@@ -244,7 +239,7 @@ NScrollView {
               id: tplLabel
               anchors.centerIn: parent
               text: tplPill.modelData.label
-              color: tplPill.selected ? Colors.primaryContainerText : Colors.surfaceText
+              color: tplPill.selected ? Colors.primary : Colors.surfaceText
               size: NText.Size.LabelXs
             }
 

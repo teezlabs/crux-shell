@@ -69,11 +69,10 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
     SettingsSection {
-      title: "Custom idle commands"
-    description: "Each fires its own command after its own idle timeout, with an optional command to run again on activity."
+    description: "Run a command after a set time idle, and another when you come back."
 
     ColumnLayout {
       Layout.fillWidth: true
@@ -101,9 +100,7 @@ NScrollView {
             chamferSize: Tokens.chamferIcon
             cutTopRight: true
             cutBottomLeft: true
-            fillColor: Colors.surfaceContainerHigh
-            strokeColor: Colors.outline
-            strokeWidth: Tokens.borderModule
+            fillColor: Colors.flatFill
           }
 
           ColumnLayout {
@@ -183,8 +180,8 @@ NScrollView {
                   chamferSize: Tokens.chamferIcon
                   cutTopRight: true
                   cutBottomLeft: true
-                  fillColor: Colors.surface
-                  strokeColor: cmdInput.activeFocus ? Colors.primary : Colors.outline
+                  fillColor: Colors.flatFill
+                  strokeColor: cmdInput.activeFocus ? Colors.primary : "transparent"
                   strokeWidth: Tokens.borderModule
                 }
 
@@ -224,8 +221,8 @@ NScrollView {
                   chamferSize: Tokens.chamferIcon
                   cutTopRight: true
                   cutBottomLeft: true
-                  fillColor: Colors.surface
-                  strokeColor: resumeInput.activeFocus ? Colors.primary : Colors.outline
+                  fillColor: Colors.flatFill
+                  strokeColor: resumeInput.activeFocus ? Colors.primary : "transparent"
                   strokeWidth: Tokens.borderModule
                 }
 
@@ -248,7 +245,7 @@ NScrollView {
         }
       }
 
-      NButton {
+      FlatButton {
         height: 28
         text: "+ ADD COMMAND"
         textSize: NText.Size.LabelXs

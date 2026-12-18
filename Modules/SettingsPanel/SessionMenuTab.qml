@@ -53,11 +53,11 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
   SettingsSection {
-    title: "Actions"
-    description: "Which buttons appear in the power menu, what they're called, and which require a second tap before they run."
+    title: "Buttons"
+    description: "Confirm means it takes a second tap."
 
     ColumnLayout {
       spacing: 10
@@ -70,7 +70,7 @@ NScrollView {
           required property string modelData
           label: modelData
 
-          NTextInput {
+          FlatTextInput {
             Layout.preferredWidth: 130
             text: Settings.data.sessionMenu.actionNames[modelData] || ""
             placeholderText: "Rename"
@@ -79,7 +79,7 @@ NScrollView {
 
           RowLayout {
             spacing: 6
-            NToggle {
+            FlatToggle {
               checked: Settings.data.sessionMenu.enabledActions.indexOf(modelData) !== -1
               onToggled: root.toggleInList("enabledActions", modelData)
             }
@@ -92,7 +92,7 @@ NScrollView {
 
           RowLayout {
             spacing: 6
-            NToggle {
+            FlatToggle {
               checked: Settings.data.sessionMenu.confirmActions.indexOf(modelData) !== -1
               onToggled: root.toggleInList("confirmActions", modelData)
             }
@@ -108,8 +108,8 @@ NScrollView {
   }
 
   SettingsSection {
-    title: "Custom actions"
-    description: "Your own buttons, shown before Reboot. Each runs a shell command and needs a name and a command to appear. The key is one letter or digit the menu doesn't use yet."
+    title: "Your own buttons"
+    description: "Each needs a name and a command. The key is one letter or digit that isn't taken."
 
     ColumnLayout {
       spacing: 10
@@ -125,7 +125,7 @@ NScrollView {
           Layout.fillWidth: true
           spacing: Tokens.spaceMd
 
-          NTextInput {
+          FlatTextInput {
             Layout.preferredWidth: 110
             text: customRow.entry.label || ""
             placeholderText: "Name"
@@ -133,7 +133,7 @@ NScrollView {
               "label": text.trim()
             })
           }
-          NTextInput {
+          FlatTextInput {
             Layout.preferredWidth: 42
             text: customRow.entry.key || ""
             placeholderText: "Key"
@@ -145,7 +145,7 @@ NScrollView {
               "key": text.toUpperCase()
             })
           }
-          NTextInput {
+          FlatTextInput {
             Layout.fillWidth: true
             text: customRow.entry.command || ""
             placeholderText: "Command"
@@ -153,7 +153,7 @@ NScrollView {
               "command": text.trim()
             })
           }
-          NToggle {
+          FlatToggle {
             checked: customRow.entry.confirm === true
             onToggled: checked => root.updateCustom(customRow.index, {
               "confirm": checked
@@ -164,14 +164,14 @@ NScrollView {
             color: Colors.labelText
             size: NText.Size.Caption
           }
-          NButton {
+          FlatButton {
             text: "Remove"
             onClicked: root.removeCustom(customRow.index)
           }
         }
       }
 
-      NButton {
+      FlatButton {
         text: "Add action"
         onClicked: Settings.data.sessionMenu.customActions = Settings.data.sessionMenu.customActions.concat([
           {
@@ -187,7 +187,7 @@ NScrollView {
 
   SettingsSection {
     title: "Confirm window"
-    description: "How long a \"confirm\" action stays armed after the first tap before it resets."
+    description: "How long to wait for the second tap."
 
     SettingRow {
       label: "Duration"

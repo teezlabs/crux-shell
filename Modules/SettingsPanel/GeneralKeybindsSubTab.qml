@@ -36,9 +36,7 @@ ColumnLayout {
       chamferSize: Tokens.chamferModule
       cutTopRight: true
       cutBottomLeft: true
-      fillColor: Colors.surfaceContainer
-      strokeColor: Colors.outline
-      strokeWidth: Tokens.borderModule
+      fillColor: Colors.flatFill
     }
 
     Flickable {

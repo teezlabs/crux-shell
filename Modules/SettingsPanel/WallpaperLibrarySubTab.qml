@@ -37,10 +37,9 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
     SettingsSection {
-      title: "Wallpapers"
       description: "Current: " + (Settings.data.wallpaper.path || "(none set)")
 
       ColumnLayout {
@@ -52,7 +51,7 @@ NScrollView {
           Layout.fillWidth: true
           spacing: 10
 
-          NTextInput {
+          FlatTextInput {
             id: dirInput
             Layout.fillWidth: true
             height: 28
@@ -99,8 +98,8 @@ NScrollView {
                 chamferSize: Tokens.chamferIcon
                 cutTopRight: true
                 cutBottomLeft: true
-                fillColor: Colors.surfaceContainer
-                strokeColor: thumb.isCurrent ? Colors.primary : (thumbHover.hovered ? Colors.alpha(Colors.primary, 0.5) : Colors.outline)
+                fillColor: Colors.flatFill
+                strokeColor: thumb.isCurrent ? Colors.primary : (thumbHover.hovered ? Colors.alpha(Colors.primary, 0.5) : "transparent")
                 strokeWidth: thumb.isCurrent ? 2 : Tokens.borderModule
               }
 
@@ -140,7 +139,7 @@ NScrollView {
 
       SettingRow {
         label: "Close on select"
-        NToggle {
+        FlatToggle {
           checked: Settings.data.wallpaper.closeOnSelect
           onToggled: checked => Settings.data.wallpaper.closeOnSelect = checked
         }
@@ -153,12 +152,11 @@ NScrollView {
     }
 
     SettingsSection {
-      title: "Automation"
-      description: "Rotate to a new wallpaper from the directory below on a timer."
+      title: "Change automatically"
 
       SettingRow {
         label: "Auto-cycle"
-        NToggle {
+        FlatToggle {
           checked: Settings.data.wallpaper.autoCycle
           onToggled: checked => Settings.data.wallpaper.autoCycle = checked
         }
@@ -191,7 +189,7 @@ NScrollView {
           }
         }
 
-        NSlider {
+        FlatSlider {
           Layout.fillWidth: true
           from: 1
           to: 240
@@ -242,9 +240,7 @@ NScrollView {
               chamferSize: Tokens.chamferIcon
               cutTopRight: true
               cutBottomLeft: true
-              fillColor: orderPill.selected ? Colors.primaryContainer : Colors.surfaceContainer
-              strokeColor: orderPill.selected ? Colors.primary : Colors.outline
-              strokeWidth: Tokens.borderModule
+              fillColor: orderPill.selected ? Colors.flatActive : Colors.flatFill
             }
 
             NText {
@@ -252,7 +248,7 @@ NScrollView {
               id: orderLabel
               anchors.centerIn: parent
               text: orderPill.modelData.label
-              color: orderPill.selected ? Colors.primaryContainerText : Colors.surfaceText
+              color: orderPill.selected ? Colors.primary : Colors.surfaceText
               size: NText.Size.LabelXs
             }
 
@@ -269,7 +265,7 @@ NScrollView {
 
     SettingsSection {
       title: "Wallhaven"
-      description: "Used by the wallpaper browser's WALLHAVEN tab (SUPER+W). An API key isn't required for SFW browsing, but is required for NSFW results and to respect your account's own browsing settings."
+      description: "For searching Wallhaven in the wallpaper browser. Only needed for NSFW results and your account settings."
 
       ColumnLayout {
         Layout.fillWidth: true
@@ -288,8 +284,8 @@ NScrollView {
             chamferSize: Tokens.chamferIcon
             cutTopRight: true
             cutBottomLeft: true
-            fillColor: Colors.surface
-            strokeColor: whApiKeyInput.activeFocus ? Colors.primary : Colors.outline
+            fillColor: Colors.flatFill
+            strokeColor: whApiKeyInput.activeFocus ? Colors.primary : "transparent"
             strokeWidth: Tokens.borderModule
           }
           TextInput {

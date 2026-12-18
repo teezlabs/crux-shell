@@ -63,11 +63,11 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
   SettingsSection {
     title: "crux"
-    description: "A personal QuickShell build for Hyprland."
+    description: "A Quickshell desktop for Hyprland."
 
     GridLayout {
       Layout.fillWidth: true

@@ -15,14 +15,14 @@ ColumnLayout {
   property bool _hasRowAbove: false
   property bool _controlFills: false
 
-  spacing: 14
+  spacing: Tokens.spaceLg
   Layout.fillWidth: true
 
   Rectangle {
     visible: root._hasRowAbove
     Layout.fillWidth: true
     Layout.preferredHeight: Tokens.borderDivider
-    color: Colors.alpha(Colors.outline, 0.35)
+    color: Colors.hairline
   }
 
   RowLayout {
@@ -42,7 +42,6 @@ ColumnLayout {
         text: root.label
         color: Colors.surfaceText
         size: NText.Size.BodySm
-        font.weight: Font.DemiBold
         wrapMode: Text.WordWrap
         elide: Text.ElideNone
         Layout.fillWidth: true

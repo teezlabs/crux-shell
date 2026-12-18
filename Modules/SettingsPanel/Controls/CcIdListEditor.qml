@@ -40,19 +40,19 @@ ColumnLayout {
         size: NText.Size.BodySm
         Layout.fillWidth: true
       }
-      NButton {
+      FlatButton {
         text: "↑"
         horizontalPadding: 8
         enabled: row.index > 0
         onClicked: Settings.moveCcItem(root.key, row.index, -1)
       }
-      NButton {
+      FlatButton {
         text: "↓"
         horizontalPadding: 8
         enabled: row.index < root.list.length - 1
         onClicked: Settings.moveCcItem(root.key, row.index, 1)
       }
-      NButton {
+      FlatButton {
         text: "Remove"
         variant: "destructive"
         onClicked: Settings.removeCcItem(root.key, row.index)
@@ -82,7 +82,7 @@ ColumnLayout {
     Repeater {
       model: root.registry ? root.registry.ids : []
 
-      delegate: NButton {
+      delegate: FlatButton {
         required property string modelData
         text: root.registry.labelFor(modelData)
         textSize: NText.Size.LabelXs

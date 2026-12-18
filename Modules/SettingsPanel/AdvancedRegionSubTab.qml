@@ -11,16 +11,15 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
   SettingsSection {
-    title: "Region"
-    description: "The bar clock's time and date format, and the weather's temperature unit. The lock screen has its own clock format, under Lock & Power → Lock screen."
+    description: "For the bar clock and weather. The lock screen has its own clock format."
 
     SettingRow {
       label: "Time format"
 
-      NTextInput {
+      FlatTextInput {
         id: barClockInput
         Layout.preferredWidth: 160
         height: 28
@@ -38,7 +37,7 @@ NScrollView {
     SettingRow {
       label: "Date format"
 
-      NTextInput {
+      FlatTextInput {
         id: barDateInput
         Layout.preferredWidth: 160
         height: 28

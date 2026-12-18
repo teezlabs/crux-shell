@@ -9,24 +9,24 @@ The panel saves to `~/.config/crux/settings.json` as you change things. You shou
 
 ## Page ids
 
-`qs ipc -c crux call settings openTab <id>` opens the panel on a page. Subtabs are listed for reference; they're picked inside the panel.
+`qs ipc -c crux call settings openTab <id>` opens the panel on a group's first page. The sidebar lists the rest once a group is open.
 
-| Section | Page | Id | Subtabs |
-| --- | --- | --- | --- |
-| | Home | `home` | |
-| Personalize | Look | `look` | Wallpaper, Wallpaper colors, Color presets, Fonts & corners, Transition |
-| | Bar | `bar` | Layout, Appearance, Monitors, Widgets |
-| | Desktop | `desktopWidgets` | General, Clock, Music, Weather |
-| Shell | Control Center | `controlCenter` | Tiles, Shortcuts, Cards |
-| | Launcher & Clipboard | `launcher` | |
-| | Notifications | `notifications` | General, Duration, History, Volume overlay |
-| System | Sound & Display | `soundDisplay` | Volume, Audio devices, Media, Monitors, Brightness, Night light |
-| | Network & Devices | `devices` | Wi-Fi, Bluetooth, VPN, Hue, Keyboard & scrolling |
-| | Lock & Power | `lockPower` | Lock screen, Unlocking, Lock monitors, Idle, Idle commands, Power menu |
-| | Advanced | `advanced` | Region, Keybinds, System stats, Updates, Hooks, Plugins |
-| | About | `about` | |
+| Group | Id | Pages |
+| --- | --- | --- |
+| Home | `home` | |
+| Look | `look` | Wallpaper, Wallpaper colors, Color presets, Fonts & corners, Transition |
+| Bar | `bar` | Position & size, Style, Widgets, Monitors |
+| Desktop | `desktopWidgets` | Widgets, Clock, Music, Weather |
+| Control Center | `controlCenter` | Tiles, Shortcuts, Cards |
+| Launcher & Clipboard | `launcher` | |
+| Notifications | `notifications` | Popups, Duration, History, Volume overlay |
+| Sound & Display | `soundDisplay` | Volume, Audio devices, Media player, Monitors, Brightness, Night light |
+| Network & Devices | `devices` | Wi-Fi, Bluetooth, VPN, Hue lights, Keyboard & scrolling |
+| Lock & Power | `lockPower` | Lock screen, Unlocking, Lock monitors, Idle, Idle commands, Power menu |
+| Advanced | `advanced` | Region & units, Keybinds, System stats, Updates, Hooks, Hook commands, Plugins, Get plugins, Plugin sources |
+| About | `about` | |
 
-These ids open a subtab directly: `general`, `appearance`, `wallpaper`, `osd`, `audio`, `display`, `connections`, `peripherals`, `systemMonitor`, `updates`, `lockScreen`, `idle`, `sessionMenu`, `hooks` and `plugins`. They were pages of their own in 0.5.2 and earlier.
+These ids open a page inside a group: `general`, `appearance`, `wallpaper`, `osd`, `audio`, `display`, `connections`, `peripherals`, `systemMonitor`, `updates`, `lockScreen`, `idle`, `sessionMenu`, `hooks` and `plugins`. They were groups of their own in 0.5.2 and earlier.
 
 ## Launcher prefixes
 
@@ -50,7 +50,7 @@ Look → Fonts & corners chooses which window corners Hyprland cuts, through a s
 
 ## Hooks
 
-Advanced → Hooks → Hooks runs your own shell commands (through `sh -lc`) when something happens. The master switch is on Advanced → Hooks → General.
+Advanced → Hook commands runs your own shell commands (through `sh -lc`) when something happens. The master switch is on Advanced → Hooks.
 
 | Hook | When | Placeholders |
 | --- | --- | --- |
@@ -84,13 +84,13 @@ A plugin adds your own widgets to crux. Make a directory `~/.config/crux/plugins
 | --- | --- | --- |
 | `Widget.qml` | The bar, loaded like a built-in widget | Bar → Widgets |
 | `ControlCenter.qml` | A card in the Control Center, above the notifications | Control Center → Cards |
-| `Desktop.qml` | A card on the desktop that moves and resizes like the built-in ones | Desktop → General |
+| `Desktop.qml` | A card on the desktop that moves and resizes like the built-in ones | Desktop → Widgets |
 
-It then shows up in Advanced → Plugins → Installed. Press Rescan there after adding a file.
+It then shows up in Advanced → Plugins. Press Rescan there after adding a file.
 
 Crux fills in these properties if the file's root item declares them:
 
 - `ControlCenter.qml`: `property var screen`, and `property bool active`, true while the card is on screen. Only poll while it's true. A `signal requestClose` closes the Control Center. Use a `CcCard` (from `qs.Modules.ControlCenter`) as the root to match the other cards, and set its `implicitHeight` to 0 to hide it
 - `Desktop.qml`: `property var screen`, and `property bool covered`, true while windows hide the desktop. Crux draws the card around it, so the root only needs an `implicitWidth` and `implicitHeight`
 
-Advanced → Plugins → Sources takes git repos to browse in Available. A source needs a `registry.json` at its root, `{"plugins": [{"id": "...", "label": "...", "description": "..."}]}`, with each plugin in a subdirectory named after its id.
+Advanced → Plugin sources takes git repos to browse in Advanced → Get plugins. A source needs a `registry.json` at its root, `{"plugins": [{"id": "...", "label": "...", "description": "..."}]}`, with each plugin in a subdirectory named after its id.

@@ -12,11 +12,10 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
     SettingsSection {
-      title: "Retention"
-      description: "How many past notifications the history popup keeps. Session-only, not written to disk."
+      description: "Cleared when crux restarts."
 
     SettingRow {
       label: "History limit"
@@ -78,7 +77,7 @@ NScrollView {
           required property var modelData
           Layout.fillWidth: true
           height: 30
-          color: rowHover.hovered ? Colors.surfaceContainerHigh : "transparent"
+          color: rowHover.hovered ? Colors.flatFill : "transparent"
 
           RowLayout {
             anchors.fill: parent

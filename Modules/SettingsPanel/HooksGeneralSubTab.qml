@@ -12,15 +12,14 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
     SettingsSection {
-      title: "System hooks"
-    description: "Master switch for every hook on the Hooks list. When off, no hook command runs even if one is set."
+    description: "Run your own commands when something happens in crux. Set them under Hook commands."
 
     SettingRow {
       label: "Enable hooks"
-      NToggle {
+      FlatToggle {
         checked: Settings.data.hooks.enabled
         onToggled: value => Settings.data.hooks.enabled = value
       }

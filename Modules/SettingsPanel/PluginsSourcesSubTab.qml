@@ -15,11 +15,11 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
     SettingsSection {
       title: "Add a source"
-      description: "A git repo URL — cloned shallow/sparse, only registry.json is ever fetched until you install something."
+      description: "The address of a git repository that lists plugins."
 
       ColumnLayout {
         Layout.fillWidth: true
@@ -34,8 +34,8 @@ NScrollView {
             chamferSize: Tokens.chamferIcon
             cutTopRight: true
             cutBottomLeft: true
-            fillColor: Colors.surface
-            strokeColor: urlInput.activeFocus ? Colors.primary : Colors.outline
+            fillColor: Colors.flatFill
+            strokeColor: urlInput.activeFocus ? Colors.primary : "transparent"
             strokeWidth: Tokens.borderModule
           }
 
@@ -74,8 +74,8 @@ NScrollView {
               chamferSize: Tokens.chamferIcon
               cutTopRight: true
               cutBottomLeft: true
-              fillColor: Colors.surface
-              strokeColor: nameInput.activeFocus ? Colors.primary : Colors.outline
+              fillColor: Colors.flatFill
+              strokeColor: nameInput.activeFocus ? Colors.primary : "transparent"
               strokeWidth: Tokens.borderModule
             }
 
@@ -111,9 +111,7 @@ NScrollView {
               chamferSize: Tokens.chamferIcon
               cutTopRight: true
               cutBottomLeft: true
-              fillColor: addHover.hovered ? Colors.primaryContainer : Colors.surfaceContainer
-              strokeColor: Colors.primary
-              strokeWidth: Tokens.borderModule
+              fillColor: addHover.hovered ? Colors.flatHover : Colors.flatFill
             }
             NText {
               id: addLabel
@@ -149,8 +147,8 @@ NScrollView {
     }
 
     SettingsSection {
-      title: "Sources"
-      description: "Toggle a source off to stop it contributing to Available without deleting it."
+      title: "Your sources"
+      description: "Turn one off to hide its plugins without removing it."
 
       ColumnLayout {
         Layout.fillWidth: true
@@ -171,9 +169,7 @@ NScrollView {
               chamferSize: Tokens.chamferIcon
               cutTopRight: true
               cutBottomLeft: true
-              fillColor: Colors.surfaceContainer
-              strokeColor: srcRow.modelData.enabled === false ? Colors.outline : Colors.primary
-              strokeWidth: Tokens.borderModule
+              fillColor: Colors.flatFill
             }
 
             RowLayout {
@@ -201,7 +197,7 @@ NScrollView {
                 }
               }
 
-              NToggle {
+              FlatToggle {
                 checked: srcRow.modelData.enabled !== false
                 onToggled: checked => {
                   var list = Settings.data.plugins.sources.slice();

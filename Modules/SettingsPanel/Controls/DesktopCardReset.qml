@@ -15,9 +15,7 @@ Item {
     chamferSize: Tokens.chamferIcon
     cutTopRight: true
     cutBottomLeft: true
-    fillColor: resetHover.hovered ? Colors.surfaceContainerHigh : Colors.surfaceContainer
-    strokeColor: Colors.outline
-    strokeWidth: Tokens.borderModule
+    fillColor: resetHover.hovered ? Colors.flatHover : Colors.flatFill
   }
   NText {
     id: resetLabel

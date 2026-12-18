@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import qs.Commons
+import qs.Modules.SettingsPanel.Controls
 import qs.Widgets
 
 // One hook entry: label + command preview + EDIT/SET button (opens HookEditPopup).
@@ -46,7 +47,7 @@ RowLayout {
     }
   }
 
-  NButton {
+  FlatButton {
     height: 26
     implicitWidth: 48
     text: root.value ? "EDIT" : "SET"

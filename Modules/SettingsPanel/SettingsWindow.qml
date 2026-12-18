@@ -9,7 +9,7 @@ import qs.Modules.ControlCenter
 import qs.Modules.SettingsPanel.Controls
 import qs.Widgets
 
-// Settings panel; new top-level tabs go in the `tabs` model below.
+// Settings panel; new pages go in the `tabs` model below and in SettingsContent.
 NPanelWindow {
   id: root
 
@@ -18,9 +18,9 @@ NPanelWindow {
   readonly property string screenName: screen ? screen.name : ""
   property string activeTab: "home"
 
-  // Search state. jumpSubTab is applied on change so later tab clicks aren't fought by a stale hit.
+  property string activePage: ""
+
   property string searchQuery: ""
-  property string jumpSubTab: ""
   readonly property var searchResults: {
     if (root.searchQuery.trim() === "")
       return [];
@@ -35,11 +35,10 @@ NPanelWindow {
     return out;
   }
 
-  // The sub-tab is set first: SettingsContent resets a tab to its first page when it opens with none.
-  // Clearing it before that makes a repeat jump to the same sub-tab register as a change.
-  function goTo(tab, subTab) {
-    root.jumpSubTab = "";
-    root.jumpSubTab = subTab;
+  // Without a page id this opens the group's first page.
+  function goTo(tab, page) {
+    const pages = (root.tabs.find(t => t.id === tab) || {}).pages || [];
+    root.activePage = page || (pages.length > 0 ? pages[0].id : "");
     root.activeTab = tab;
   }
 
@@ -59,95 +58,150 @@ NPanelWindow {
     onActivated: sidebar.focusSearch()
   }
 
-  // Sidebar order; a header is drawn wherever `section` changes.
+  // Sidebar order, with a gap wherever `section` changes. A page's `title` replaces its label above the content.
   readonly property var tabs: [
     {
       "id": "home",
       "label": "Home",
       "section": "",
       "icon": "go-home",
-      "description": "Your theme at a glance, quick switches and shortcuts"
+      "pages": []
     },
     {
       "id": "look",
       "label": "Look",
       "section": "Personalize",
       "icon": "draw-brush",
-      "description": "Wallpaper, colors, fonts and window corners"
+      "pages": [
+        { "id": "library", "label": "Wallpaper" },
+        { "id": "theme", "label": "Wallpaper colors" },
+        { "id": "presets", "label": "Color presets" },
+        { "id": "interface", "label": "Fonts & corners" },
+        { "id": "transition", "label": "Transition", "title": "Wallpaper transition" }
+      ]
     },
     {
       "id": "bar",
       "label": "Bar",
       "section": "Personalize",
       "icon": "view-split-left-right",
-      "description": "Position, size and look of the bar, and the widgets on it"
+      "pages": [
+        { "id": "layout", "label": "Position & size", "title": "Bar position & size" },
+        { "id": "appearance", "label": "Style", "title": "Bar style" },
+        { "id": "widgets", "label": "Widgets", "title": "Bar widgets" },
+        { "id": "monitors", "label": "Monitors", "title": "Bar monitors" }
+      ]
     },
     {
       "id": "desktopWidgets",
       "label": "Desktop",
       "section": "Personalize",
       "icon": "widget-alternatives",
-      "description": "Clock, music and weather cards on the desktop"
+      "pages": [
+        { "id": "general", "label": "Widgets", "title": "Desktop widgets" },
+        { "id": "clock", "label": "Clock", "title": "Desktop clock" },
+        { "id": "music", "label": "Music", "title": "Desktop music" },
+        { "id": "weather", "label": "Weather", "title": "Desktop weather" }
+      ]
     },
     {
       "id": "controlCenter",
       "label": "Control Center",
       "section": "Shell",
       "icon": "dashboard-show",
-      "description": "Toggle tiles, shortcut buttons and the weather and homelab cards"
+      "pages": [
+        { "id": "tiles", "label": "Tiles", "title": "Control Center tiles" },
+        { "id": "shortcuts", "label": "Shortcuts", "title": "Control Center shortcuts" },
+        { "id": "cards", "label": "Cards", "title": "Control Center cards" }
+      ]
     },
     {
       "id": "launcher",
       "label": "Launcher & Clipboard",
       "section": "Shell",
       "icon": "view-grid",
-      "description": "App search, its prefixes, and clipboard history"
+      "pages": []
     },
     {
       "id": "notifications",
       "label": "Notifications",
       "section": "Shell",
       "icon": "notifications",
-      "description": "Popups, how long they stay, history and the volume overlay"
+      "pages": [
+        { "id": "general", "label": "Popups", "title": "Notification popups" },
+        { "id": "duration", "label": "Duration", "title": "Notification duration" },
+        { "id": "history", "label": "History", "title": "Notification history" },
+        { "id": "osd", "label": "Volume overlay" }
+      ]
     },
     {
       "id": "soundDisplay",
       "label": "Sound & Display",
       "section": "System",
       "icon": "audio-volume-high",
-      "description": "Volume, audio devices, monitors, brightness and night light"
+      "pages": [
+        { "id": "volume", "label": "Volume" },
+        { "id": "devices", "label": "Audio devices" },
+        { "id": "media", "label": "Media player" },
+        { "id": "monitors", "label": "Monitors" },
+        { "id": "brightness", "label": "Brightness" },
+        { "id": "nightLight", "label": "Night light" }
+      ]
     },
     {
       "id": "devices",
       "label": "Network & Devices",
       "section": "System",
       "icon": "network-wireless",
-      "description": "Wi-Fi, Bluetooth, VPN, Hue lights, keyboard and scrolling"
+      "pages": [
+        { "id": "wifi", "label": "Wi-Fi" },
+        { "id": "bluetooth", "label": "Bluetooth" },
+        { "id": "vpn", "label": "VPN" },
+        { "id": "hue", "label": "Hue lights" },
+        { "id": "keyboard", "label": "Keyboard & scrolling" }
+      ]
     },
     {
       "id": "lockPower",
       "label": "Lock & Power",
       "section": "System",
       "icon": "system-lock-screen",
-      "description": "Lock screen, idle timeouts and the power menu"
+      "pages": [
+        { "id": "lockScreen", "label": "Lock screen" },
+        { "id": "unlocking", "label": "Unlocking" },
+        { "id": "lockMonitors", "label": "Lock monitors" },
+        { "id": "idle", "label": "Idle" },
+        { "id": "idleCommands", "label": "Idle commands" },
+        { "id": "powerMenu", "label": "Power menu" }
+      ]
     },
     {
       "id": "advanced",
       "label": "Advanced",
       "section": "System",
       "icon": "preferences-system",
-      "description": "Region and units, keybinds, system stats, updates, hooks and plugins"
+      "pages": [
+        { "id": "region", "label": "Region & units" },
+        { "id": "keybinds", "label": "Keybinds" },
+        { "id": "stats", "label": "System stats" },
+        { "id": "updates", "label": "Updates" },
+        { "id": "hooks", "label": "Hooks" },
+        { "id": "hookCommands", "label": "Hook commands" },
+        { "id": "plugins", "label": "Plugins" },
+        { "id": "pluginsAvailable", "label": "Get plugins" },
+        { "id": "pluginSources", "label": "Plugin sources" }
+      ]
     },
     {
       "id": "about",
       "label": "About",
       "section": "System",
       "icon": "help-about",
-      "description": "Version, build and links"
+      "pages": []
     }
   ]
 
-  // Ids openTab takes for what is now a subtab, so keybinds and scripts keep working.
+  // Ids openTab takes for what is now a page inside a group, so keybinds and scripts keep working.
   readonly property var tabAliases: ({
     "general": ["advanced", "region"],
     "appearance": ["look", "interface"],
@@ -162,8 +216,8 @@ NPanelWindow {
     "lockScreen": ["lockPower", "lockScreen"],
     "idle": ["lockPower", "idle"],
     "sessionMenu": ["lockPower", "powerMenu"],
-    "hooks": ["advanced", "hooks/general"],
-    "plugins": ["advanced", "plugins/installed"]
+    "hooks": ["advanced", "hooks"],
+    "plugins": ["advanced", "plugins"]
   })
 
   // NPanelWindow's IPC target and Popups.openTab both forward here.
@@ -184,7 +238,7 @@ NPanelWindow {
       chamferSize: Tokens.chamferPanel
       cutTopRight: true
       cutBottomLeft: true
-      fillColor: Colors.alpha(Colors.surface, Tokens.panelOpacity)
+      fillColor: Colors.alpha(Colors.barSurface, Tokens.panelOpacity)
       strokeColor: Colors.outline
       strokeWidth: Tokens.borderPanel
       shadow: true
@@ -204,21 +258,25 @@ NPanelWindow {
       // Pinned with min and max (docs/qml-gotchas.md).
       SettingsSidebar {
         id: sidebar
-        Layout.preferredWidth: 200
-        Layout.minimumWidth: 200
-        Layout.maximumWidth: 200
+        Layout.preferredWidth: 232
+        Layout.minimumWidth: 232
+        Layout.maximumWidth: 232
         Layout.fillHeight: true
 
         tabs: root.tabs
         searchResults: root.searchResults
         searchQuery: root.searchQuery
         activeTab: root.activeTab
+        activePage: root.activePage
         onSearchQueryEdited: text => root.searchQuery = text
-        onTabSelected: id => {
-          root.jumpSubTab = "";
-          root.activeTab = id;
-        }
+        onPageSelected: (tab, page) => root.goTo(tab, page)
         onJumpToSearchHit: entry => root.jumpToSearchHit(entry)
+      }
+
+      Rectangle {
+        Layout.preferredWidth: Tokens.borderDivider
+        Layout.fillHeight: true
+        color: Colors.hairline
       }
 
       // ---------------- Content ----------------
@@ -228,11 +286,8 @@ NPanelWindow {
 
         tabs: root.tabs
         activeTab: root.activeTab
-        jumpSubTab: root.jumpSubTab
-        onNavigate: (tab, subTab) => root.jumpToSearchHit({
-                                                         "tab": tab,
-                                                         "subTab": subTab
-                                                       })
+        activePage: root.activePage
+        onNavigate: (tab, page) => root.goTo(tab, page)
         onCloseRequested: root.visible = false
         targetScreen: root.targetScreen
         screenName: root.screenName

@@ -12,15 +12,14 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
     SettingsSection {
-      title: "Idle timeouts"
-    description: (Idle.nativeIdleMonitorAvailable ? "ext-idle-notify-v1 available." : "Compositor idle protocol unavailable — timeouts below won't fire until it is.") + " Each stage is 0 = disabled; a stage only fires while enabled below."
+    description: Idle.nativeIdleMonitorAvailable ? "" : "Idle detection isn't available in this session, so these won't run."
 
     SettingRow {
       label: "Enabled"
-      NToggle {
+      FlatToggle {
         checked: Settings.data.idle.enabled
         onToggled: checked => Settings.data.idle.enabled = checked
       }
@@ -83,7 +82,7 @@ NScrollView {
     }
 
     NText {
-      text: "Grace delay: how long a stage waits after going idle before it actually fires — any activity in that window cancels it."
+      text: "The grace delay is extra time to cancel by moving the mouse or typing."
       color: Colors.labelText
       size: NText.Size.Caption
       wrapMode: Text.WordWrap
@@ -93,7 +92,7 @@ NScrollView {
 
   SettingsSection {
     title: "Commands"
-    description: "Leave blank to use the built-in default for each stage."
+    description: "Leave blank for the default."
     enabled: Settings.data.idle.enabled
 
     GridLayout {
@@ -181,8 +180,8 @@ NScrollView {
       chamferSize: Tokens.chamferIcon
       cutTopRight: true
       cutBottomLeft: true
-      fillColor: Colors.surface
-      strokeColor: input.activeFocus ? Colors.primary : Colors.outline
+      fillColor: Colors.flatFill
+      strokeColor: input.activeFocus ? Colors.primary : "transparent"
       strokeWidth: Tokens.borderModule
     }
 

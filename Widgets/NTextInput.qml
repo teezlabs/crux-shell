@@ -14,7 +14,9 @@ Item {
   property bool mono: false
   // Overrides the token family, for font-picker fields previewing their value.
   property string fontFamily: ""
-  property color fillColor: Colors.surface
+  // Outlined only while focused.
+  property bool flat: false
+  property color fillColor: root.flat ? Colors.flatFill : Colors.surface
   property real horizontalPadding: 8
 
   signal editingFinished
@@ -35,7 +37,7 @@ Item {
     cutTopRight: true
     cutBottomLeft: true
     fillColor: root.fillColor
-    strokeColor: input.activeFocus ? Colors.primary : Colors.outline
+    strokeColor: input.activeFocus ? Colors.primary : (root.flat ? "transparent" : Colors.outline)
     strokeWidth: Tokens.borderModule
   }
 

@@ -12,11 +12,10 @@ NScrollView {
   ColumnLayout {
     id: col
     width: parent.width - 4
-    spacing: 20
+    spacing: Tokens.spaceXl * 2
 
     SettingsSection {
       title: "Position"
-      description: "Which screen edge the bar sits on."
 
       NSegmented {
         model: ["top", "bottom", "left", "right"]
@@ -28,8 +27,7 @@ NScrollView {
     }
 
     SettingsSection {
-      title: "Sizing"
-      description: "Spacing, padding, and thickness of the bar and its modules."
+      title: "Size"
 
       RowLayout {
         spacing: 10
@@ -66,9 +64,7 @@ NScrollView {
               chamferSize: Tokens.chamferIcon
               cutTopRight: true
               cutBottomLeft: true
-              fillColor: densityHover.hovered ? Colors.surfaceContainerHigh : Colors.surfaceContainer
-              strokeColor: Colors.outline
-              strokeWidth: Tokens.borderModule
+              fillColor: densityHover.hovered ? Colors.flatHover : Colors.flatFill
             }
 
             NText {
@@ -139,12 +135,12 @@ NScrollView {
 
       SettingRow {
         label: "Group sections"
-        NToggle {
+        FlatToggle {
           checked: Settings.data.bar.groupSections
           onToggled: checked => Settings.data.bar.groupSections = checked
         }
         NText {
-          text: "One surface per section with hairline splits, instead of an outline around every widget"
+          text: "Share one surface instead of outlining every widget"
           color: Colors.labelText
           size: NText.Size.Caption
         }
@@ -152,12 +148,12 @@ NScrollView {
 
       SettingRow {
         label: "Floating"
-        NToggle {
+        FlatToggle {
           checked: Settings.data.bar.floating
           onToggled: checked => Settings.data.bar.floating = checked
         }
         NText {
-          text: "Off = a real bar flush with the screen edge, ignoring the gap below"
+          text: "Off puts the bar flush with the screen edge"
           color: Colors.labelText
           size: NText.Size.Caption
         }

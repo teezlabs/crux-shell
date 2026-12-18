@@ -80,9 +80,7 @@ Flow {
         chamferSize: Tokens.chamferIcon
         cutTopRight: true
         cutBottomLeft: true
-        fillColor: chip.on ? Colors.primaryContainer : (chipHover.hovered ? Colors.surfaceContainerHigh : Colors.surfaceContainer)
-        strokeColor: chip.on ? Colors.primary : Colors.outline
-        strokeWidth: Tokens.borderModule
+        fillColor: chip.on ? Colors.flatActive : (chipHover.hovered ? Colors.flatHover : Colors.flatFill)
       }
 
       NText {
@@ -91,7 +89,7 @@ Flow {
         text: root.uppercase ? String(chip.modelData.label).toUpperCase() : chip.modelData.label
         size: NText.Size.LabelXs
         tracking: true
-        color: chip.on ? Colors.primaryContainerText : Colors.surfaceText
+        color: chip.on ? Colors.primary : Colors.surfaceTextMuted
       }
 
       HoverHandler {
