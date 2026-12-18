@@ -921,6 +921,10 @@ They needed three things plugins didn't have. `BarPopup.qml` becomes a `SlideCar
 
 `Plugins.adoptIncluded()` runs once. It turns the plugins on for anyone who had a paired bridge, a Hue widget or homelab hosts, and copies their settings. The old `hue` and `homelab` settings stay in the file, so going back to an older crux still works.
 
+## Closed cards flashed when the bar changed edge
+
+A closed `SlideCard` is collapsed on the axis it slides along and full size on the other. Moving the bar between a horizontal and a vertical edge swaps those axes, so the width and height animations took all 14 closed cards through a visible size at once, seen as a grey block over the desktop. A card is now painted only while it's open or folding. It uses `opacity`, not `visible`, because hidden content reports no implicit height and the card would lose its size.
+
 ## The greetd greeter
 
 `greeter.qml` is a second entry point in the crux root, so `qs -p <crux>/greeter.qml` resolves `qs.Commons` and `qs.Widgets` and the login screen is drawn with the same components as the shell, not a copy the way the SDDM theme is. It runs as the `greeter` user, which can't read `/home`, so it takes its settings from `$XDG_CONFIG_HOME/crux/settings.json` in a greeter-owned directory, and the wallpaper path in that copy points at a world-readable file. `Modules/Greeter/GreeterContext.qml` drives Quickshell's `Greetd` service: Enter starts a session for the selected user and answers the first secret prompt with the typed text, and any further prompt (a second factor) hands the field back to the user. `Greetd.launch(..., true)` quits the greeter once the session starts.

@@ -103,14 +103,13 @@ NScrollView {
               }
             }
 
-            NSegmented {
+            BarPositionPicker {
               visible: overrideRow.isCustom
               Layout.leftMargin: 46
-              model: ["top", "bottom", "left", "right"]
-              currentKey: Settings.getBarPositionForScreen(overrideRow.screenName)
-              tileWidth: 64
-              tileHeight: 26
-              onSelected: key => Settings.setScreenOverride(overrideRow.screenName, "position", key)
+              Layout.topMargin: Tokens.spaceSm
+              portrait: overrideRow.modelData.height > overrideRow.modelData.width
+              current: Settings.getBarPositionForScreen(overrideRow.screenName)
+              onSelected: edge => Settings.setScreenOverride(overrideRow.screenName, "position", edge)
             }
           }
         }

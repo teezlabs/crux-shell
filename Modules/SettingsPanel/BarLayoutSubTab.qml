@@ -17,12 +17,9 @@ NScrollView {
     SettingsSection {
       title: "Position"
 
-      NSegmented {
-        model: ["top", "bottom", "left", "right"]
-        currentKey: Settings.data.bar.position
-        tileWidth: 80
-        tileHeight: 30
-        onSelected: key => Settings.data.bar.position = key
+      BarPositionPicker {
+        current: Settings.data.bar.position
+        onSelected: edge => Settings.data.bar.position = edge
       }
     }
 
