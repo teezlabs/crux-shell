@@ -125,6 +125,10 @@ QtObject {
   readonly property int durationWorkspaceMarker: 110
   readonly property int easingWorkspaceMarker: Easing.OutCubic
   readonly property int durationBarFade: 200
+  // The bar moving to another edge: once to leave, once to arrive.
+  readonly property int durationBarSlide: 200
+  readonly property int easingBarSlideOut: Easing.InCubic
+  readonly property int easingBarSlideIn: Easing.OutCubic
   readonly property int durationSidebarSlide: 200
   readonly property int easingSidebarSlide: Easing.OutCubic
   readonly property int durationCaretBlink: 500

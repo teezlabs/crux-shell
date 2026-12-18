@@ -30,6 +30,8 @@ import qs.Widgets
 import qs.Services
 
 ShellRoot {
+  Component.onCompleted: HyprRules.apply()
+
   PolkitAgent {}
 
   Background {}
@@ -269,16 +271,47 @@ ShellRoot {
       screen: modelData
 
       readonly property string wantedPosition: Settings.isLoaded ? Settings.getBarPositionForScreen(screen.name) : "top"
-      // The edge in use. A move unmaps the bar, switches edge and maps it again: Hyprland would otherwise animate the
-      // window between the two shapes and fill the part the bar doesn't cover with blur (docs/design-notes.md).
+      // The edge in use. On a move the bar slides into its edge, unmaps, and slides out of the new one. Changing a mapped
+      // bar's edge makes Hyprland stretch the window between the two shapes (docs/design-notes.md).
       property string barPosition: "top"
       property bool moving: false
-      onWantedPositionChanged: {
+      // 1 is pushed all the way into the edge.
+      property real slide: 1
+
+      function place(): void {
         root.moving = true;
+        root.slide = 1;
         root.barPosition = root.wantedPosition;
         Qt.callLater(() => root.moving = false);
       }
-      Component.onCompleted: root.barPosition = root.wantedPosition
+      onWantedPositionChanged: {
+        slideIn.stop();
+        if (root.backingWindowVisible)
+          slideOut.restart();
+        else
+          root.place();
+      }
+      onBackingWindowVisibleChanged: if (root.backingWindowVisible)
+        slideIn.restart()
+      Component.onCompleted: root.place()
+
+      NumberAnimation {
+        id: slideOut
+        target: root
+        property: "slide"
+        to: 1
+        duration: Tokens.durationBarSlide
+        easing.type: Tokens.easingBarSlideOut
+        onFinished: root.place()
+      }
+      NumberAnimation {
+        id: slideIn
+        target: root
+        property: "slide"
+        to: 0
+        duration: Tokens.durationBarSlide
+        easing.type: Tokens.easingBarSlideIn
+      }
       readonly property bool barIsVertical: barPosition === "left" || barPosition === "right"
       readonly property bool screenIsPortrait: screen.height > screen.width
       // docs/design-notes.md, "Portrait-monitor bar"; only widgets confirmed safe use it.
@@ -333,6 +366,10 @@ ShellRoot {
       Item {
         id: barRect
         anchors.fill: parent
+        transform: Translate {
+          x: root.barIsVertical ? root.slide * root.width * (root.barPosition === "left" ? -1 : 1) : 0
+          y: root.barIsVertical ? 0 : root.slide * root.height * (root.barPosition === "top" ? -1 : 1)
+        }
         opacity: root.barShown ? 1 : 0
         Behavior on opacity {
           NumberAnimation {

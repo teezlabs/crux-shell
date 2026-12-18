@@ -927,7 +927,7 @@ A closed `SlideCard` is collapsed on the axis it slides along and full size on t
 
 ## The bar remaps when it changes edge
 
-Changing a mapped bar's anchors makes Hyprland animate the layer from its old box to its new one, about 0.75 seconds at the default speed. Between a vertical and a horizontal edge the box in between is a large rectangle, the bar's buffer covers only a strip of it, and with a blur rule on `crux-bar` the rest fills with solid grey. So `shell.qml` unmaps the bar and its backdrop, switches `barPosition`, and maps them again, which gives a fade out and in. It only shows on a real compositor: it was reproduced in a nested Hyprland with a headless output, by taking `grim` stills through the change.
+Changing a mapped bar's anchors makes Hyprland animate the layer from its old box to its new one, about 0.75 seconds at the default speed. Between a vertical and a horizontal edge the box in between is a large rectangle, the bar's buffer covers only a strip of it, and with a blur rule on `crux-bar` the rest fills with solid grey. So `shell.qml` slides the bar into its edge, unmaps it and its backdrop, switches `barPosition`, maps them again and slides the bar out. Hyprland's default fade for a mapping layer was tried first, and read as slow and generic; `Services/HyprRules.qml` turns it off for the bar. It only shows on a real compositor: it was reproduced in a nested Hyprland with a headless output, by taking `grim` stills through the change.
 
 ## The greetd greeter
 
