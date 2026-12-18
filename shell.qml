@@ -268,7 +268,17 @@ ShellRoot {
       required property var modelData
       screen: modelData
 
-      readonly property string barPosition: Settings.isLoaded ? Settings.getBarPositionForScreen(screen.name) : "top"
+      readonly property string wantedPosition: Settings.isLoaded ? Settings.getBarPositionForScreen(screen.name) : "top"
+      // The edge in use. A move unmaps the bar, switches edge and maps it again: Hyprland would otherwise animate the
+      // window between the two shapes and fill the part the bar doesn't cover with blur (docs/design-notes.md).
+      property string barPosition: "top"
+      property bool moving: false
+      onWantedPositionChanged: {
+        root.moving = true;
+        root.barPosition = root.wantedPosition;
+        Qt.callLater(() => root.moving = false);
+      }
+      Component.onCompleted: root.barPosition = root.wantedPosition
       readonly property bool barIsVertical: barPosition === "left" || barPosition === "right"
       readonly property bool screenIsPortrait: screen.height > screen.width
       // docs/design-notes.md, "Portrait-monitor bar"; only widgets confirmed safe use it.
@@ -301,13 +311,13 @@ ShellRoot {
       color: "transparent"
 
       // Unmapped on screens the Monitors list excludes. Waits for Settings (or margins lock in at defaults) and for the backdrop, so it maps first and stacks below.
-      visible: root.shownOnThisScreen && Settings.isLoaded && (root.autoHide || backdrop.visible)
+      visible: root.shownOnThisScreen && Settings.isLoaded && !root.moving && (root.autoHide || backdrop.visible)
 
       BarBackdrop {
         id: backdrop
         targetScreen: root.screen
         barPosition: root.barPosition
-        visible: root.shownOnThisScreen && Settings.isLoaded && !root.autoHide
+        visible: root.shownOnThisScreen && Settings.isLoaded && !root.moving && !root.autoHide
       }
 
       WlrLayershell.layer: WlrLayer.Top
