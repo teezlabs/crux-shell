@@ -53,7 +53,7 @@
 
 ## Requirements
 
-- [Hyprland](https://hyprland.org) with a **Lua config** (`hyprland.lua`). crux dispatches in Lua syntax, so with a classic `hyprland.conf` the bar can't switch workspaces
+- [Hyprland](https://hyprland.org)
 - [Quickshell](https://quickshell.org)
 - `matugen`, `brightnessctl`, `wlsunset`, `cliphist`, `wl-clipboard`, `playerctl`, `networkmanager`, `bluez`, `python`, `git`, `rtkit`
 
@@ -123,6 +123,13 @@ qs ipc -c crux call settings toggle
 
 `qs ipc -c crux show` lists every target, and the [IPC page](https://teezlabs.github.io/crux-shell/docs/reference/ipc/) explains them.
 
+## Credits
+
+- [Pixora](https://github.com/tsora1603/pixora-icons): Pixel Icon Set
+- [Noctalia](https://github.com/noctalia-dev/noctalia): Loads of inspo.
+- [Dux-Shell](https://github.com/duxlabs-dev/dux-shell): Loads of inspo.
+- [Lyne-Dots](https://github.com/caioax/lyne-dots): The cool weather readout.
+
 ## Contributing
 
 Bug reports and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -132,7 +139,3 @@ Bug reports and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBU
 <sub>made with ~~Claude~~ love</sub>
 
 </div>
-
-## Credits
-
-- Pixel icons: [Pixora](https://github.com/tsora1603/pixora-icons) by tsora1603, built on [Tux on Pixels](https://github.com/maxtron95/tuxonpixels-icon-theme) by maxtron95. Licensed [CC BY 4.0](Assets/Icons/pixora/LICENSE.md). App logos belong to their owners.
