@@ -95,11 +95,8 @@ NScrollView {
           Layout.fillWidth: true
           height: entryCol.implicitHeight + 20
 
-          Chamfer {
+          NPlate {
             anchors.fill: parent
-            chamferSize: Tokens.chamferIcon
-            cutTopRight: true
-            cutBottomLeft: true
             fillColor: Colors.flatFill
           }
 
@@ -175,11 +172,8 @@ NScrollView {
                 Layout.fillWidth: true
                 height: 24
 
-                Chamfer {
+                NPlate {
                   anchors.fill: parent
-                  chamferSize: Tokens.chamferIcon
-                  cutTopRight: true
-                  cutBottomLeft: true
                   fillColor: Colors.flatFill
                   strokeColor: cmdInput.activeFocus ? Colors.primary : "transparent"
                   strokeWidth: Tokens.borderModule
@@ -216,11 +210,8 @@ NScrollView {
                 Layout.fillWidth: true
                 height: 24
 
-                Chamfer {
+                NPlate {
                   anchors.fill: parent
-                  chamferSize: Tokens.chamferIcon
-                  cutTopRight: true
-                  cutBottomLeft: true
                   fillColor: Colors.flatFill
                   strokeColor: resumeInput.activeFocus ? Colors.primary : "transparent"
                   strokeWidth: Tokens.borderModule

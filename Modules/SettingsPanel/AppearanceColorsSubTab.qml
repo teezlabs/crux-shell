@@ -75,11 +75,8 @@ NScrollView {
           width: swatchRow.implicitWidth + 20
           height: 34
 
-          Chamfer {
+          NPlate {
             anchors.fill: parent
-            chamferSize: Tokens.chamferIcon
-            cutTopRight: true
-            cutBottomLeft: true
             fillColor: swatch.applied ? Colors.flatActive : (swatchHover.hovered ? Colors.flatHover : Colors.flatFill)
           }
 
@@ -157,11 +154,8 @@ NScrollView {
             Layout.preferredWidth: 90
             height: 24
 
-            Chamfer {
+            NPlate {
               anchors.fill: parent
-              chamferSize: Tokens.chamferIcon
-              cutTopRight: true
-              cutBottomLeft: true
               fillColor: Colors.flatFill
               strokeColor: fieldInput.activeFocus ? Colors.primary : "transparent"
               strokeWidth: Tokens.borderModule

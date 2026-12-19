@@ -87,11 +87,8 @@ NScrollView {
           Layout.fillWidth: true
           height: 36
 
-          Chamfer {
+          NPlate {
             anchors.fill: parent
-            chamferSize: Tokens.chamferIcon
-            cutTopRight: true
-            cutBottomLeft: true
             fillColor: Colors.alpha(row.entry.error ? Colors.error : Colors.primary, 0.1)
           }
 

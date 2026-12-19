@@ -131,11 +131,8 @@ Item {
         }
       }
 
-      Chamfer {
+      NPlate {
         anchors.fill: parent
-        chamferSize: Tokens.chamferIcon
-        cutTopRight: true
-        cutBottomLeft: true
         fillColor: tile.held ? Colors.surfaceContainerHigh : (tileHover.hovered ? Colors.flatHover : Colors.flatFill)
         strokeColor: Colors.primary
         strokeWidth: tile.held ? Tokens.borderModule : 0

@@ -29,11 +29,8 @@ Item {
     input.forceActiveFocus();
   }
 
-  Chamfer {
+  NPlate {
     anchors.fill: parent
-    chamferSize: Tokens.chamferIcon
-    cutTopRight: true
-    cutBottomLeft: true
     fillColor: root.fillColor
     strokeColor: input.activeFocus ? Colors.primary : "transparent"
     strokeWidth: Tokens.borderModule

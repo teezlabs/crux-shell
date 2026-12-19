@@ -134,11 +134,8 @@ ColumnLayout {
         Layout.fillWidth: true
         height: 26
 
-        Chamfer {
+        NPlate {
           anchors.fill: parent
-          chamferSize: Tokens.chamferIcon
-          cutTopRight: true
-          cutBottomLeft: true
           fillColor: profileTile.active ? Colors.primaryContainer : (profileHover.hovered ? Colors.flatHover : Colors.flatFill)
         }
 

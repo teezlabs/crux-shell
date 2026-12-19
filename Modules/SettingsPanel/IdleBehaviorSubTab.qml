@@ -175,11 +175,8 @@ NScrollView {
     signal committed(string value)
     height: 26
 
-    Chamfer {
+    NPlate {
       anchors.fill: parent
-      chamferSize: Tokens.chamferIcon
-      cutTopRight: true
-      cutBottomLeft: true
       fillColor: Colors.flatFill
       strokeColor: input.activeFocus ? Colors.primary : "transparent"
       strokeWidth: Tokens.borderModule

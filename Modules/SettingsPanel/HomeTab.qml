@@ -131,12 +131,9 @@ NScrollView {
             required property var modelData
             spacing: Tokens.spaceSm
 
-            Chamfer {
+            NPlate {
               Layout.preferredWidth: 56
               Layout.preferredHeight: 32
-              chamferSize: Tokens.chamferIcon
-              cutTopRight: true
-              cutBottomLeft: true
               fillColor: modelData.color
               strokeColor: Colors.outline
               strokeWidth: Tokens.borderModule

@@ -69,11 +69,8 @@ Item {
   implicitHeight: 28
   opacity: enabled ? 1.0 : 0.5
 
-  Chamfer {
+  NPlate {
     anchors.fill: parent
-    chamferSize: Tokens.chamferIcon
-    cutTopRight: true
-    cutBottomLeft: true
     fillColor: hover.hovered || popup.opened ? Colors.flatHover : Colors.flatFill
     strokeColor: popup.opened ? Colors.primary : "transparent"
     strokeWidth: Tokens.borderModule
@@ -136,10 +133,7 @@ Item {
     implicitHeight: Math.min(root.popupMaxHeight, list.contentHeight + 8 + (root.searchable ? 30 : 0))
     padding: 4
 
-    background: Chamfer {
-      chamferSize: Tokens.chamferIcon
-      cutTopRight: true
-      cutBottomLeft: true
+    background: NPlate {
       fillColor: Colors.surfaceContainerHigh
       strokeColor: Colors.outline
       strokeWidth: Tokens.borderModule

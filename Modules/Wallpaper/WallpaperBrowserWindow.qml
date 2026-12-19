@@ -330,11 +330,9 @@ NPanelWindow {
     width: Math.min(1560, root.width - 40)
     height: Math.min(layout.implicitHeight + 40, root.height - 40)
 
-    Chamfer {
+    NPlate {
       anchors.fill: parent
       chamferSize: Tokens.chamferPanel
-      cutTopRight: true
-      cutBottomLeft: true
       fillColor: Colors.alpha(Colors.surface, Tokens.panelOpacity)
       strokeColor: Colors.outline
       strokeWidth: Tokens.borderPanel
@@ -421,11 +419,8 @@ NPanelWindow {
           width: 260
           height: 24
 
-          Chamfer {
+          NPlate {
             anchors.fill: parent
-            chamferSize: Tokens.chamferIcon
-            cutTopRight: true
-            cutBottomLeft: true
             fillColor: Colors.surface
             strokeColor: searchInput.activeFocus ? Colors.primary : Colors.outline
             strokeWidth: Tokens.borderModule
@@ -595,11 +590,8 @@ NPanelWindow {
           visible: root.sourceMode === "local"
           width: 300
           height: 24
-          Chamfer {
+          NPlate {
             anchors.fill: parent
-            chamferSize: Tokens.chamferIcon
-            cutTopRight: true
-            cutBottomLeft: true
             fillColor: Colors.surface
             strokeColor: dirInput.activeFocus ? Colors.primary : Colors.outline
             strokeWidth: Tokens.borderModule
@@ -732,11 +724,8 @@ NPanelWindow {
             anchors.fill: parent
             anchors.margins: 4
 
-            Chamfer {
+            NPlate {
               anchors.fill: parent
-              chamferSize: Tokens.chamferIcon
-              cutTopRight: true
-              cutBottomLeft: true
               fillColor: Colors.surfaceContainer
               strokeColor: cell.selected ? Colors.primary : (cellHover.hovered ? Colors.alpha(Colors.primary, 0.5) : Colors.outline)
               strokeWidth: cell.selected ? 2 : Tokens.borderModule
@@ -865,11 +854,8 @@ NPanelWindow {
             readonly property bool armed: root.selectedFile && root.armedDeletePath === root.selectedFile.path
             implicitWidth: deleteLabel.implicitWidth + 24
             implicitHeight: 30
-            Chamfer {
+            NPlate {
               anchors.fill: parent
-              chamferSize: Tokens.chamferIcon
-              cutTopRight: true
-              cutBottomLeft: true
               fillColor: parent.armed ? Colors.error : (deleteHover.hovered ? Colors.alpha(Colors.error, 0.16) : "transparent")
               strokeColor: Colors.alpha(Colors.error, parent.armed ? 1 : 0.6)
               strokeWidth: Tokens.borderModule

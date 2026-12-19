@@ -108,11 +108,9 @@ PanelWindow {
             card.modelData.dismiss()
         }
 
-        Chamfer {
+        NPlate {
           anchors.fill: parent
           chamferSize: Tokens.chamferModule
-          cutTopRight: true
-          cutBottomLeft: true
           fillColor: Colors.alpha(Colors.surfaceContainer, Settings.data.notifications.backgroundOpacity)
           // Urgency shows in the outline, which follows the chamfer; a side stripe would cut across it.
           strokeColor: card.urgencyLevel === NotificationUrgency.Critical ? card.urgencyColor : Colors.outlineVariant

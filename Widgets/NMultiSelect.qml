@@ -75,11 +75,8 @@ Flow {
       implicitWidth: chipLabel.implicitWidth + 20
       implicitHeight: root.chipHeight
 
-      Chamfer {
+      NPlate {
         anchors.fill: parent
-        chamferSize: Tokens.chamferIcon
-        cutTopRight: true
-        cutBottomLeft: true
         fillColor: chip.on ? Colors.flatActive : (chipHover.hovered ? Colors.flatHover : Colors.flatFill)
       }
 

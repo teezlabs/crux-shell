@@ -216,11 +216,9 @@ PanelWindow {
             Layout.preferredWidth: 66
             Layout.preferredHeight: 66
 
-            Chamfer {
+            NPlate {
               anchors.fill: parent
               chamferSize: Tokens.chamferModule
-              cutTopRight: true
-              cutBottomLeft: true
               fillColor: Colors.surfaceContainer
               strokeColor: Colors.outline
               strokeWidth: Tokens.borderModule
@@ -428,11 +426,8 @@ PanelWindow {
               Layout.preferredHeight: (root.width - 40 - 24) / 5 * 9 / 16
 
               // Spec §6.8: active gets a primary_container fill and a 2px primary underline.
-              Chamfer {
+              NPlate {
                 anchors.fill: parent
-                chamferSize: Tokens.chamferIcon
-                cutTopRight: true
-                cutBottomLeft: true
                 fillColor: cell.modelData.active ? Colors.primaryContainer : Colors.surfaceContainer
                 strokeColor: Colors.outlineVariant
                 strokeWidth: Tokens.borderModule

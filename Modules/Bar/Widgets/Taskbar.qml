@@ -95,11 +95,8 @@ Item {
           width: Tokens.barModuleHeight - 8
           height: Tokens.barModuleHeight - 8
 
-          Chamfer {
+          NPlate {
             anchors.fill: parent
-            chamferSize: Tokens.chamferIcon
-            cutTopRight: true
-            cutBottomLeft: true
             fillColor: taskDelegate.active ? Colors.primaryContainer : (hoverHandler.hovered ? Colors.surfaceContainerHigh : Colors.surfaceContainer)
             strokeColor: taskDelegate.active ? Colors.primary : Colors.outlineVariant
             strokeWidth: Tokens.borderModule

@@ -11,11 +11,8 @@ Item {
   implicitWidth: 40
   implicitHeight: 22
 
-  Chamfer {
+  NPlate {
     anchors.fill: parent
-    chamferSize: Tokens.chamferIcon
-    cutTopRight: true
-    cutBottomLeft: true
     fillColor: root.checked ? Colors.primary : Colors.flatHover
   }
 

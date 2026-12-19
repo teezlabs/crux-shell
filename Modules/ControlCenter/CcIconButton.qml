@@ -21,12 +21,9 @@ Item {
 
   readonly property color _accent: root.tone === "error" ? Colors.error : Colors.primary
 
-  Chamfer {
+  NPlate {
     id: plate
     anchors.fill: parent
-    chamferSize: Tokens.chamferIcon
-    cutTopRight: true
-    cutBottomLeft: true
     fillColor: root.tone === "active" ? Colors.primary : (hover.hovered ? Colors.alpha(root._accent, 0.16) : root.tone === "error" ? Colors.alpha(Colors.error, 0.16) : Colors.flatFill)
   }
 

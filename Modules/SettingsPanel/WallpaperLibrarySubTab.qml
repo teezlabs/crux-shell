@@ -93,11 +93,8 @@ NScrollView {
               Layout.preferredWidth: thumbGrid.cellWidth
               Layout.preferredHeight: thumbGrid.cellHeight
 
-              Chamfer {
+              NPlate {
                 anchors.fill: parent
-                chamferSize: Tokens.chamferIcon
-                cutTopRight: true
-                cutBottomLeft: true
                 fillColor: Colors.flatFill
                 strokeColor: thumb.isCurrent ? Colors.primary : (thumbHover.hovered ? Colors.alpha(Colors.primary, 0.5) : "transparent")
                 strokeWidth: thumb.isCurrent ? 2 : Tokens.borderModule
@@ -235,11 +232,8 @@ NScrollView {
             width: orderLabel.implicitWidth + 20
             height: 26
 
-            Chamfer {
+            NPlate {
               anchors.fill: parent
-              chamferSize: Tokens.chamferIcon
-              cutTopRight: true
-              cutBottomLeft: true
               fillColor: orderPill.selected ? Colors.flatActive : Colors.flatFill
             }
 
@@ -382,11 +376,8 @@ NScrollView {
         Item {
           Layout.fillWidth: true
           height: 28
-          Chamfer {
+          NPlate {
             anchors.fill: parent
-            chamferSize: Tokens.chamferIcon
-            cutTopRight: true
-            cutBottomLeft: true
             fillColor: Colors.flatFill
             strokeColor: whApiKeyInput.activeFocus ? Colors.primary : "transparent"
             strokeWidth: Tokens.borderModule

@@ -56,11 +56,8 @@ NScrollView {
             Layout.preferredWidth: densityLabel.implicitWidth + 20
             height: 26
 
-            Chamfer {
+            NPlate {
               anchors.fill: parent
-              chamferSize: Tokens.chamferIcon
-              cutTopRight: true
-              cutBottomLeft: true
               fillColor: densityHover.hovered ? Colors.flatHover : Colors.flatFill
             }
 

@@ -439,11 +439,8 @@ ColumnLayout {
           Layout.fillWidth: true
           implicitHeight: 24
 
-          Chamfer {
+          NPlate {
             anchors.fill: parent
-            chamferSize: Tokens.chamferIcon
-            cutTopRight: true
-            cutBottomLeft: true
             fillColor: dnsPill.selected ? Colors.primaryContainer : (dnsHover.hovered ? Colors.flatHover : Colors.flatFill)
           }
           NText {
@@ -503,11 +500,8 @@ ColumnLayout {
             Layout.fillWidth: true
             implicitHeight: 32
 
-            Chamfer {
+            NPlate {
               anchors.fill: parent
-              chamferSize: Tokens.chamferIcon
-              cutTopRight: true
-              cutBottomLeft: true
               fillColor: Colors.flatFill
               strokeColor: pwInput.activeFocus ? Colors.primary : "transparent"
               strokeWidth: Tokens.borderModule

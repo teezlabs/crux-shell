@@ -97,11 +97,8 @@ NScrollView {
               width: schemeLabel.implicitWidth + 20
               height: 26
 
-              Chamfer {
+              NPlate {
                 anchors.fill: parent
-                chamferSize: Tokens.chamferIcon
-                cutTopRight: true
-                cutBottomLeft: true
                 fillColor: schemePill.selected ? Colors.flatActive : Colors.flatFill
               }
 
@@ -226,11 +223,8 @@ NScrollView {
             width: tplLabel.implicitWidth + 20
             height: 26
 
-            Chamfer {
+            NPlate {
               anchors.fill: parent
-              chamferSize: Tokens.chamferIcon
-              cutTopRight: true
-              cutBottomLeft: true
               fillColor: tplPill.selected ? Colors.flatActive : Colors.flatFill
             }
 

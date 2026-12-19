@@ -460,11 +460,8 @@ NPanelWindow {
               Layout.preferredHeight: 22
 
               // Fixed-size wrapper, not Layout.* directly on the Shape — avoids an infinite "_points" binding loop.
-              Chamfer {
+              NPlate {
                 anchors.fill: parent
-                chamferSize: Tokens.chamferIcon
-                cutTopRight: true
-                cutBottomLeft: true
                 fillColor: rowItem.selected ? Colors.primary : "transparent"
                 strokeColor: rowItem.selected ? Colors.primary : Colors.outline
                 strokeWidth: 1

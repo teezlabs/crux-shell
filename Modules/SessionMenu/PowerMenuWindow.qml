@@ -150,15 +150,13 @@ NPanelWindow {
   }
 
   // Nearly transparent backdrop that gives Hyprland something to blur behind the tiles.
-  Chamfer {
+  NPlate {
     readonly property int pad: 20
     x: layout.x - pad
     y: layout.y - pad
     width: layout.width + pad * 2
     height: layout.height + pad * 2
     chamferSize: Tokens.chamferPanel
-    cutTopRight: true
-    cutBottomLeft: true
     fillColor: Colors.alpha(Colors.surface, 0.18)
     strokeColor: Colors.alpha(Colors.outline, 0.4)
     strokeWidth: Tokens.borderModule
@@ -192,11 +190,9 @@ NPanelWindow {
           width: 108
           height: 108
 
-          Chamfer {
+          NPlate {
             anchors.fill: parent
             chamferSize: 10 // spec §6.9: "each chamfered 10px" (an explicit override of the shared 8-10px tier)
-            cutTopRight: true
-            cutBottomLeft: true
             // Spec: LOCK is default-focused with a flat primary_container fill.
             fillColor: Colors.alpha(tile.selected ? Colors.primaryContainer : Colors.surfaceContainer, Tokens.barModuleOpacity)
             shadow: true

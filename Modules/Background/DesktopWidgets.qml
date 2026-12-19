@@ -145,11 +145,9 @@ Variants {
       width: toolRow.implicitWidth + Tokens.spaceLg * 2
       height: toolRow.implicitHeight + Tokens.spaceMd * 2
 
-      Chamfer {
+      NPlate {
         anchors.fill: parent
         chamferSize: Tokens.chamferPanel
-        cutTopRight: true
-        cutBottomLeft: true
         fillColor: Colors.alpha(Colors.surface, Tokens.panelOpacity)
         strokeColor: Colors.primary
         strokeWidth: Tokens.borderPanel

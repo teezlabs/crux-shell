@@ -60,11 +60,8 @@ NScrollView {
           Layout.fillWidth: true
           height: 48
 
-          Chamfer {
+          NPlate {
             anchors.fill: parent
-            chamferSize: Tokens.chamferIcon
-            cutTopRight: true
-            cutBottomLeft: true
             fillColor: Colors.flatFill
           }
 
@@ -97,11 +94,8 @@ NScrollView {
               height: 26
               visible: !row.modelData.installed
 
-              Chamfer {
+              NPlate {
                 anchors.fill: parent
-                chamferSize: Tokens.chamferIcon
-                cutTopRight: true
-                cutBottomLeft: true
                 fillColor: installHover.hovered ? Colors.flatHover : Colors.flatFill
               }
               NText {

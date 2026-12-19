@@ -48,12 +48,9 @@ ColumnLayout {
         Layout.preferredWidth: 34
         Layout.preferredHeight: 34
 
-        Chamfer {
+        NPlate {
           visible: root.ring < 0
           anchors.fill: parent
-          chamferSize: Tokens.chamferIcon
-          cutTopRight: true
-          cutBottomLeft: true
           fillColor: root.highlighted ? Colors.primary : Colors.surfaceContainerHigh
         }
 
@@ -184,11 +181,8 @@ ColumnLayout {
         implicitWidth: actRow.implicitWidth + Tokens.spaceLg * 2
         implicitHeight: 26
 
-        Chamfer {
+        NPlate {
           anchors.fill: parent
-          chamferSize: Tokens.chamferIcon
-          cutTopRight: true
-          cutBottomLeft: true
           fillColor: actHover.hovered ? Colors.alpha(act.danger ? Colors.error : Colors.primary, 0.24) : act.danger ? Colors.alpha(Colors.error, 0.16) : Colors.flatFill
         }
         RowLayout {

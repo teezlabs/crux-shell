@@ -144,11 +144,8 @@ CcCard {
         Layout.fillWidth: true
         implicitHeight: 30
 
-        Chamfer {
+        NPlate {
           anchors.fill: parent
-          chamferSize: Tokens.chamferIcon
-          cutTopRight: true
-          cutBottomLeft: true
           fillColor: hostCell.known && !hostCell.up ? Colors.alpha(Colors.error, 0.16) : Colors.flatFill
         }
 

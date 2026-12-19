@@ -133,11 +133,8 @@ ColumnLayout {
         width: 40
         height: 26
 
-        Chamfer {
+        NPlate {
           anchors.fill: parent
-          chamferSize: Tokens.chamferIcon
-          cutTopRight: true
-          cutBottomLeft: true
           fillColor: root.group ? root.group.lightColor : Colors.surfaceContainerHigh
           strokeColor: Colors.surfaceText
           strokeWidth: Tokens.borderMarker
@@ -169,11 +166,8 @@ ColumnLayout {
           width: 26
           height: 26
 
-          Chamfer {
+          NPlate {
             anchors.fill: parent
-            chamferSize: Tokens.chamferIcon
-            cutTopRight: true
-            cutBottomLeft: true
             fillColor: swatch.c
             strokeColor: swatch.current || swatchHover.hovered ? Colors.surfaceText : Colors.outline
             strokeWidth: swatch.current ? Tokens.borderMarker : Tokens.borderModule

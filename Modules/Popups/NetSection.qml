@@ -16,11 +16,9 @@ Item {
   Layout.fillWidth: true
   implicitHeight: col.implicitHeight + Tokens.spaceMd * 2
 
-  Chamfer {
+  NPlate {
     anchors.fill: parent
     chamferSize: Tokens.chamferModule
-    cutTopRight: true
-    cutBottomLeft: true
     fillColor: root.active ? Colors.alpha(Colors.primary, 0.12) : Colors.surfaceContainerHigh
   }
 

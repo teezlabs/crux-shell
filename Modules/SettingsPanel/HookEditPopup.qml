@@ -66,11 +66,9 @@ PanelWindow {
     width: 480
     height: editCol.implicitHeight + 30
 
-    Chamfer {
+    NPlate {
       anchors.fill: parent
       chamferSize: Tokens.chamferPanel
-      cutTopRight: true
-      cutBottomLeft: true
       fillColor: Colors.alpha(Colors.surface, Tokens.panelOpacity)
       strokeColor: Colors.outline
       strokeWidth: Tokens.borderPanel
@@ -139,11 +137,8 @@ PanelWindow {
           width: testLabel.implicitWidth + 24
           height: 28
 
-          Chamfer {
+          NPlate {
             anchors.fill: parent
-            chamferSize: Tokens.chamferIcon
-            cutTopRight: true
-            cutBottomLeft: true
             fillColor: testHover.hovered ? Colors.surfaceContainerHigh : Colors.surfaceContainer
             strokeColor: Colors.outline
             strokeWidth: Tokens.borderModule
@@ -176,11 +171,8 @@ PanelWindow {
           width: cancelLabel.implicitWidth + 24
           height: 28
 
-          Chamfer {
+          NPlate {
             anchors.fill: parent
-            chamferSize: Tokens.chamferIcon
-            cutTopRight: true
-            cutBottomLeft: true
             fillColor: Colors.surfaceContainer
             strokeColor: Colors.outline
             strokeWidth: Tokens.borderModule
@@ -207,11 +199,8 @@ PanelWindow {
           width: saveLabel.implicitWidth + 24
           height: 28
 
-          Chamfer {
+          NPlate {
             anchors.fill: parent
-            chamferSize: Tokens.chamferIcon
-            cutTopRight: true
-            cutBottomLeft: true
             fillColor: saveHover.hovered ? Colors.primaryContainer : Colors.primaryContainer
             strokeColor: Colors.primary
             strokeWidth: Tokens.borderModule

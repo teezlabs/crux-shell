@@ -49,11 +49,9 @@ NPanelWindow {
     width: 620
     height: Math.min(parent.height - Tokens.spaceXl * 4, content.implicitHeight + Tokens.spaceXl * 4)
 
-    Chamfer {
+    NPlate {
       anchors.fill: parent
       chamferSize: Tokens.chamferPanel
-      cutTopRight: true
-      cutBottomLeft: true
       fillColor: Colors.alpha(Colors.barSurface, Tokens.panelOpacity)
       strokeColor: Colors.outline
       strokeWidth: Tokens.borderPanel
@@ -109,11 +107,8 @@ NPanelWindow {
               Layout.fillWidth: true
               implicitHeight: texts.implicitHeight + Tokens.spaceLg * 2
 
-              Chamfer {
+              NPlate {
                 anchors.fill: parent
-                chamferSize: Tokens.chamferIcon
-                cutTopRight: true
-                cutBottomLeft: true
                 fillColor: row.leads && rowHover.hovered ? Colors.flatHover : Colors.flatFill
               }
 

@@ -49,11 +49,8 @@ RowLayout {
       implicitWidth: Math.max(root.tileWidth, tileLabel.implicitWidth + 20)
       implicitHeight: root.tileHeight
 
-      Chamfer {
+      NPlate {
         anchors.fill: parent
-        chamferSize: Tokens.chamferIcon
-        cutTopRight: true
-        cutBottomLeft: true
         fillColor: tile.active ? Colors.primary : (tileHover.hovered ? Colors.flatHover : Colors.flatFill)
       }
 
