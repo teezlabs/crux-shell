@@ -19,11 +19,19 @@ NButton {
 
   readonly property string home: Quickshell.env("HOME") || "/"
   property string dir: root.home
+  property bool hidden: false
+
+  function url(p: string): string {
+    // Encoded so that "#" or "?" in a name stays part of the path.
+    return "file://" + p.split("/").map(encodeURIComponent).join("/");
+  }
 
   text: "Browse"
   onClicked: {
     const p = root.path.startsWith("/") ? root.path : "";
     root.dir = (root.folder ? p : p.slice(0, p.lastIndexOf("/"))) || root.home;
+    // Set on each click: the window is rebuilt every time it is shown, and a bound overlay goes stale.
+    popup.parent = root.Overlay.overlay;
     popup.open();
   }
 
@@ -34,7 +42,6 @@ NButton {
 
   Popup {
     id: popup
-    parent: Overlay.overlay
     anchors.centerIn: parent
     width: 520
     height: 460
@@ -72,6 +79,11 @@ NButton {
           color: Colors.hintText
           size: NText.Size.Body
         }
+        NButton {
+          text: "Hidden"
+          variant: root.hidden ? "accent" : "neutral"
+          onClicked: root.hidden = !root.hidden
+        }
       }
 
       ListView {
@@ -82,11 +94,18 @@ NButton {
         boundsBehavior: Flickable.StopAtBounds
         ScrollBar.vertical: ScrollBar {}
 
+        NText {
+          anchors.centerIn: parent
+          visible: list.count === 0
+          text: "No folders or images here"
+          color: Colors.hintText
+          size: NText.Size.Body
+        }
+
         model: FolderListModel {
-          // Encoded so that "#" or "?" in a name stays part of the path.
-          folder: "file://" + root.dir.split("/").map(encodeURIComponent).join("/")
+          folder: root.url(root.dir)
           showDirsFirst: true
-          showFiles: !root.folder
+          showHidden: root.hidden
           nameFilters: root.nameFilters
           caseSensitive: false
         }
@@ -97,27 +116,43 @@ NButton {
           required property string filePath
           required property bool fileIsDir
           width: list.width
-          height: 28
+          height: 40
 
           NPlate {
             anchors.fill: parent
             visible: hover.hovered
             fillColor: Colors.flatHover
           }
-          NText {
+          RowLayout {
             anchors.fill: parent
             anchors.leftMargin: Tokens.spaceMd
-            verticalAlignment: Text.AlignVCenter
-            text: entry.fileIsDir ? entry.fileName + "/" : entry.fileName
-            color: entry.fileIsDir ? Colors.primary : Colors.surfaceText
-            size: NText.Size.Body
+            spacing: Tokens.spaceMd
+
+            Image {
+              Layout.preferredWidth: 56
+              Layout.preferredHeight: 34
+              visible: !entry.fileIsDir
+              source: entry.fileIsDir ? "" : root.url(entry.filePath)
+              sourceSize.width: 112
+              fillMode: Image.PreserveAspectCrop
+              asynchronous: true
+              clip: true
+            }
+            NText {
+              Layout.fillWidth: true
+              text: entry.fileIsDir ? entry.fileName + "/" : entry.fileName
+              elide: Text.ElideRight
+              color: entry.fileIsDir ? Colors.primary : Colors.surfaceText
+              size: NText.Size.Body
+            }
           }
           HoverHandler {
             id: hover
             cursorShape: Qt.PointingHandCursor
           }
           TapHandler {
-            onTapped: entry.fileIsDir ? root.dir = entry.filePath : root.choose(entry.filePath)
+            // In folder mode an image stands for the folder it is in.
+            onTapped: entry.fileIsDir ? root.dir = entry.filePath : root.choose(root.folder ? root.dir : entry.filePath)
           }
         }
       }
