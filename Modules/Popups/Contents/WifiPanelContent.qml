@@ -346,6 +346,7 @@ ColumnLayout {
     setScannerEnabled(true);
     if (panelActive) {
       syncWifiNetworks();
+      dnsProc.running = true;
     } else {
       passwordSsid = "";
       failureSsid = "";

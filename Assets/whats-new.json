@@ -20,6 +20,12 @@
         "title": "Steadier border slider",
         "text": "The bar's Border width slider no longer jumps back and forth while you drag it.",
         "page": "bar/appearance"
+      },
+      {
+        "symbol": "wifi",
+        "title": "DNS choice stays current",
+        "text": "The network panel rereads your DNS setting each time you open it.",
+        "page": ""
       }
     ]
   },
