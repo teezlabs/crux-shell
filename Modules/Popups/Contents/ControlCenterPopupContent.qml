@@ -470,10 +470,11 @@ Item {
             }
           }
 
-          CcLevelSlider {
+          NSlider {
+            to: 100
             Layout.fillWidth: true
             value: level.pct
-            interactive: level.isBri || (level.isOut ? !!root.sink : !!root.source)
+            enabled: level.isBri || (level.isOut ? !!root.sink : !!root.source)
             onMoved: pct => {
               if (level.isOut && root.sink && root.sink.audio) {
                 root.sink.audio.volume = pct / 100;
@@ -573,13 +574,13 @@ Item {
             size: NText.Size.Caption
             color: Colors.labelText
           }
-          CcLevelSlider {
+          NSlider {
+            to: 100
+            implicitHeight: 14
             Layout.fillWidth: true
             Layout.topMargin: Tokens.spaceXs
-            thumbRadius: 5
-            trackHeight: 3
             value: MediaService.length > 0 ? (MediaService.position / MediaService.length) * 100 : 0
-            interactive: !!MediaService.activePlayer && MediaService.activePlayer.canSeek
+            enabled: !!MediaService.activePlayer && MediaService.activePlayer.canSeek
             onMoved: pct => {
               if (MediaService.activePlayer && MediaService.activePlayer.canSeek)
                 MediaService.activePlayer.position = (pct / 100) * MediaService.length;

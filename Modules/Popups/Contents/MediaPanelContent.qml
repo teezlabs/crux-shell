@@ -116,11 +116,12 @@ ColumnLayout {
       running: root.panelActive && root.hasPlayer
     }
 
-    CcLevelSlider {
+    NSlider {
+      to: 100
       Layout.fillWidth: true
       Layout.topMargin: Tokens.spaceSm
       value: MediaService.length > 0 ? (MediaService.position / MediaService.length) * 100 : 0
-      interactive: root.hasPlayer && root.player.canSeek
+      enabled: root.hasPlayer && root.player.canSeek
       onMoved: pct => {
         if (root.hasPlayer && root.player.canSeek)
           root.player.position = (pct / 100) * MediaService.length;

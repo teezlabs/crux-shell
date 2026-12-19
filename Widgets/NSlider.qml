@@ -13,8 +13,13 @@ Item {
 
   implicitWidth: 200
   implicitHeight: 20
+  opacity: enabled ? 1 : 0.5
 
-  readonly property real _ratio: root.to > root.from ? Math.max(0, Math.min(1, (root.value - root.from) / (root.to - root.from))) : 0
+  // Where a drag left the handle. `value` is never assigned, so the caller's binding survives.
+  property real _drag: NaN
+  onValueChanged: root._drag = NaN
+  readonly property real _shown: isNaN(root._drag) ? root.value : root._drag
+  readonly property real _ratio: root.to > root.from ? Math.max(0, Math.min(1, (root._shown - root.from) / (root.to - root.from))) : 0
 
   function _setFromX(x) {
     var ratio = Math.max(0, Math.min(1, x / root.width));
@@ -22,7 +27,7 @@ Item {
     if (root.stepSize > 0)
       raw = Math.round(raw / root.stepSize) * root.stepSize;
     raw = Math.max(root.from, Math.min(root.to, raw));
-    root.value = raw;
+    root._drag = raw;
     root.moved(raw);
   }
 
