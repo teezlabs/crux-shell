@@ -251,7 +251,7 @@ things that are easy to conflate:
   spanning the screen's short edge with much less room than a normal
   landscape top bar.
 - `contentVertical = barIsVertical || screenIsPortrait` — widget-internal
-  content (Clock's date+time, StatusGroup's NET/VOL pairs) should use the
+  content (Clock's date+time, a stacked value/label pair) should use the
   same compact/stacked style either way, since both cases are cramped.
 
 **Not blanket-applied to every widget** — confirmed real breakage doing
@@ -897,13 +897,6 @@ The popup shows hand-written notes from `Assets/whats-new.json`, not GitHub's ge
 
 With a background on, docked or floating, the bar takes ideas from Material: tonal layers in place of outlines, every section in its own block, and popups flush against the bar in its colour. With Border on, one line runs along the bar and around the open popup. Workspaces are stretched boxes or numbers (`bar.workspaceStyle`). A frame around the screen (after noctalia) and a docked rail style were both built on 2026-12-18 and dropped because the user preferred this.
 
-## The greetd greeter
-
-`greeter.qml` is a second entry point in the crux root, so `qs -p <crux>/greeter.qml` resolves `qs.Commons` and `qs.Widgets` and the login screen is drawn with the same components as the shell, not a copy the way the SDDM theme is. It runs as the `greeter` user, which can't read `/home`, so it takes its settings from `$XDG_CONFIG_HOME/crux/settings.json` in a greeter-owned directory, and the wallpaper path in that copy points at a world-readable file. `Modules/Greeter/GreeterContext.qml` drives Quickshell's `Greetd` service: Enter starts a session for the selected user and answers the first secret prompt with the typed text, and any further prompt (a second factor) hands the field back to the user. `Greetd.launch(..., true)` quits the greeter once the session starts.
-
-When `Greetd.available` is false (run inside a normal session), the greeter is a preview: Enter and the power buttons only print a message, and Escape quits, since the surface takes exclusive keyboard focus on the overlay layer.
-
-greetd joins the argv given to `Greetd.launch()` with spaces and runs it through `sh -c`, so a session's command is passed as one string, the whole `Exec=` line. An argv of `["sh", "-c", "touch /tmp/x"]` runs as `sh -c touch /tmp/x`, which is `touch` with no file. For a dry run of the whole greetd flow without starting a second desktop, set `CRUX_GREETER_TEST_SESSION` in the greeter compositor's environment: the session list becomes that one shell command, run as the user who logged in.
 
 ## Desktop widget edit mode
 

@@ -8,7 +8,6 @@ crux is a desktop shell for [Hyprland](https://hyprland.org), built on [Quickshe
 Most of crux is set up from its settings panel, which has search (press `/`). These pages cover what the panel doesn't:
 
 - **[Install](/crux-shell/docs/guides/install/):** requirements, the AUR package, and starting crux with Hyprland
-- **[Login screen](/crux-shell/docs/guides/login-screen/):** the greetd greeter
 - **[IPC](/crux-shell/docs/reference/ipc/):** every `qs ipc` target, for keybinds and scripts
 - **[Settings](/crux-shell/docs/reference/settings/):** page ids, launcher prefixes, hooks, plugins, color presets and window corners
 
