@@ -62,24 +62,6 @@ NScrollView {
     }
 
     SettingRow {
-      label: "Avatar image"
-
-      NTextInput {
-        id: avatarInput
-        Layout.fillWidth: true
-        height: 28
-        text: Settings.data.general.avatarImage
-        onEditingFinished: Settings.data.general.avatarImage = text
-      }
-
-      NText {
-        text: "Leave empty for the Arch logo"
-        color: Colors.hintText
-        size: NText.Size.Body
-      }
-    }
-
-    SettingRow {
       label: "UI scale"
 
       NValueSlider {

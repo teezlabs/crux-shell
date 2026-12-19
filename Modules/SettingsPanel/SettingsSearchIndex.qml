@@ -32,7 +32,7 @@ Item {
 
     // ---- Appearance > General / Colors ----
     { "label": "Window corners", "description": "Which corners Hyprland chamfers on every window", "tab": "look", "subTab": "interface", "keywords": "chamfer rounding border hyprland cut" },
-    { "label": "Avatar image", "description": "Picture in the Control Center header", "tab": "look", "subTab": "interface", "keywords": "profile picture user" },
+    { "label": "Picture", "description": "Your picture in the Control Center header", "tab": "users", "subTab": "", "keywords": "avatar profile user name accounts password computer hostname" },
     { "label": "Home", "description": "crux overview: theme, quick settings and shortcuts", "tab": "home", "subTab": "", "keywords": "overview start dashboard github" },
     { "label": "Restart crux", "description": "Reload every widget and settings page", "tab": "home", "subTab": "", "keywords": "reload relaunch" },
     { "label": "Color presets", "description": "Built-in palette presets for the theme", "tab": "look", "subTab": "presets", "keywords": "palette scheme" },

@@ -40,6 +40,7 @@ ColumnLayout {
   signal navigate(string tab, string page)
   signal closeRequested
   signal openWhatsNew
+  signal openSetup
 
   // Sidebar index of the page on screen, so the next one can slide in from the side it sits on.
   property int _pageIndex: -1
@@ -339,6 +340,11 @@ ColumnLayout {
       visible: panel.path === "plugins/sources"
     }
 
+    UsersTab {
+      anchors.fill: parent
+      visible: panel.path === "users"
+    }
+
     // Plugins' own pages. Loaded only while open, so a plugin's code never runs unasked.
     Repeater {
       model: ScriptModel {
@@ -360,6 +366,7 @@ ColumnLayout {
       anchors.fill: parent
       visible: panel.path === "about"
       onOpenWhatsNew: panel.openWhatsNew()
+      onOpenSetup: panel.openSetup()
     }
   }
 }

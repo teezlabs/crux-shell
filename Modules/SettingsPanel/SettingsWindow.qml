@@ -187,6 +187,13 @@ NPanelWindow {
       ]
     },
     {
+      "id": "users",
+      "label": "Users",
+      "section": "System",
+      "icon": "system-users",
+      "pages": []
+    },
+    {
       "id": "plugins",
       "label": "Plugins",
       "section": "System",
@@ -296,6 +303,10 @@ NPanelWindow {
         onOpenWhatsNew: {
           root.visible = false;
           Popups.open("whatsNew", root.targetScreen);
+        }
+        onOpenSetup: {
+          root.visible = false;
+          Popups.open("setupWizard", root.targetScreen);
         }
         targetScreen: root.targetScreen
         screenName: root.screenName

@@ -28,7 +28,7 @@ optdepends=(
   'wf-recorder: Control Center RECORD action tile'
   'hyprpicker: Control Center COLOR action tile'
   'imagemagick: downscaled thumbnails so the wallpaper browser opens fast'
-  'kitty: themed by the wallpaper-driven color pipeline'
+  'kitty: themed by the wallpaper-driven color pipeline, and the terminal for account passwords'
   'gtk3: themed by the wallpaper-driven color pipeline'
   'gtk4: themed by the wallpaper-driven color pipeline'
   'qt6ct: themed by the wallpaper-driven color pipeline'

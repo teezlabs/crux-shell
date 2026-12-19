@@ -24,6 +24,7 @@ The panel saves to `~/.config/crux/settings.json` as you change things. You shou
 | Network & Devices | `devices` | Wi-Fi, Bluetooth, VPN, Keyboard & scrolling |
 | Lock & Power | `lockPower` | Lock screen, Unlocking, Lock monitors, Idle, Idle commands, Power menu |
 | Advanced | `advanced` | Region & units, Keybinds, System stats, Updates, Hooks, Hook commands |
+| Users | `users` | Your profile and local accounts |
 | Plugins | `plugins` | Installed, Get plugins, Sources, and a page per plugin that has one |
 | About | `about` | |
 

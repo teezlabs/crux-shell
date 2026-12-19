@@ -13,6 +13,10 @@ Read this before writing a script that needs root, or touching the polkit agent 
 
 **Always ask the user before writing to `/usr/bin` or `/etc/sudoers.d`.**
 
+## Account changes
+
+`Services/Users.qml` changes accounts only through `pkexec` (and `passwd` for your own password). Keep it that way: no script that runs as root from the checkout, and no passwordless grant.
+
 ## Never test real authentication
 
 The PAM stack uses `pam_faillock` (3 failures, 10-minute lock). Three non-interactive `pkexec true` calls once locked the user out of sudo, pkexec and screen unlock.

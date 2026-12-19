@@ -15,6 +15,12 @@
         "title": "New controls",
         "text": "Switches, sliders, buttons and fields have one Material look everywhere.",
         "page": ""
+      },
+      {
+        "symbol": "computer",
+        "title": "Setup and users",
+        "text": "A first-run walkthrough, a Users page for your profile and accounts, and Browse buttons for files.",
+        "page": "users"
       }
     ]
   },
