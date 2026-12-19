@@ -22,6 +22,12 @@
         "page": "bar/appearance"
       },
       {
+        "symbol": "tune",
+        "title": "Thicker borders grow outward",
+        "text": "Raising the bar's Border width now adds the extra width outside the bar, so the bar and its widgets keep their size.",
+        "page": "bar/appearance"
+      },
+      {
         "symbol": "wifi",
         "title": "DNS choice stays current",
         "text": "The network panel rereads your DNS setting each time you open it.",

@@ -330,7 +330,9 @@ ShellRoot {
         left: barPosition === "left" || !barIsVertical
         right: barPosition === "right" || !barIsVertical
       }
-      readonly property int effectiveFloatMargin: Tokens.barMargin
+      // A wider border grows outward: the window takes it out of the margin, and past the bar's inner side.
+      readonly property int effectiveFloatMargin: Tokens.barWindowMargin
+      readonly property int edgeGrow: Tokens.barMargin - Tokens.barWindowMargin
       margins {
         top: root.effectiveFloatMargin
         bottom: root.effectiveFloatMargin
@@ -339,8 +341,9 @@ ShellRoot {
       }
       // When vertical, top+bottom anchors fill height and only implicitWidth matters (and vice versa).
       readonly property int joinGap: Tokens.barDocked ? Tokens.barJoinGap : 0
-      implicitWidth: root.effectiveThickness + root.joinGap
-      implicitHeight: root.effectiveThickness + root.joinGap
+      readonly property int stripThickness: root.effectiveThickness + root.joinGap
+      implicitWidth: root.stripThickness + root.edgeGrow + Tokens.barBorderGrowPx
+      implicitHeight: root.stripThickness + root.edgeGrow + Tokens.barBorderGrowPx
       // Transparent so the margins read as a gap around the floating pill.
       color: "transparent"
 
@@ -378,51 +381,66 @@ ShellRoot {
           }
         }
 
-        Chamfer {
-          // Bar-strip background: floating, it cuts opposite corners at its ends; square when docked.
-          visible: Settings.data.bar.showBackground
-          anchors.fill: parent
-          chamferSize: Settings.data.bar.floating ? Tokens.chamferBarFloating : 0
-          cutTopRight: Settings.data.bar.floating
-          cutBottomLeft: Settings.data.bar.floating
-          fillColor: Colors.alpha(Colors.surface, Settings.data.bar.barBackgroundOpacity)
-        }
-
-        // The border option, following the floating bar's chamfered shape. Docked, only the inner edge below has a line:
-        // the other sides are the screen's own edges.
-        NPlate {
-          // Only around a real strip: without one it boxed in the widget plates, which cut the other corners.
-          visible: Settings.data.bar.showBorder && Tokens.barPill
-          anchors.fill: parent
-          chamferSize: Tokens.chamferBarFloating
-          fillColor: "transparent"
-          strokeColor: Colors.barLine
-          strokeWidth: Settings.data.bar.borderWidth
-        }
-
-        // Inner edge line that SlideCard drawers overlap and join into.
-        Rectangle {
-          readonly property bool bordered: Settings.data.bar.showBorder
-          readonly property real line: bordered ? Settings.data.bar.borderWidth : Tokens.borderPanel
-          visible: !Settings.data.bar.floating && bordered
-          x: root.barPosition === "left" ? parent.width - width : 0
-          y: root.barPosition === "top" ? parent.height - height : 0
-          width: root.barIsVertical ? line : parent.width
-          height: root.barIsVertical ? parent.height : line
-          color: Colors.barLine
-        }
-
-        // Modules keep the configured thickness, centred in the strip that joinGap widens.
+        // The strip at its 1px size; borders past 1px draw outside it, clipped where the window meets the screen edge.
         Item {
-          x: root.barIsVertical ? root.joinGap / 2 : 0
-          y: root.barIsVertical ? 0 : root.joinGap / 2
-          width: root.barIsVertical ? root.effectiveThickness : parent.width
-          height: root.barIsVertical ? parent.height : root.effectiveThickness
+          readonly property bool leadEdge: root.barPosition === "left" || root.barPosition === "top"
+          x: root.barIsVertical ? (leadEdge ? root.edgeGrow : Tokens.barBorderGrowPx) : root.edgeGrow
+          y: root.barIsVertical ? root.edgeGrow : (leadEdge ? root.edgeGrow : Tokens.barBorderGrowPx)
+          width: root.barIsVertical ? root.stripThickness : parent.width - root.edgeGrow * 2
+          height: root.barIsVertical ? parent.height - root.edgeGrow * 2 : root.stripThickness
 
-          Bar {
-            screen: root.screen
-            vertical: root.barIsVertical
-            contentVertical: root.contentVertical
+          Chamfer {
+            // Bar-strip background: floating, it cuts opposite corners at its ends; square when docked.
+            visible: Settings.data.bar.showBackground
+            anchors.fill: parent
+            anchors.margins: -Tokens.barBorderGrow
+            chamferSize: Settings.data.bar.floating ? Tokens.chamferBarFloating : 0
+            chamferExtra: Tokens.barBorderChamferExtra
+            fillCutExtra: Tokens.barBorderGrow / 2
+            cutTopRight: Settings.data.bar.floating
+            cutBottomLeft: Settings.data.bar.floating
+            fillColor: Colors.alpha(Colors.surface, Settings.data.bar.barBackgroundOpacity)
+          }
+
+          // The border option, following the floating bar's chamfered shape. Docked, only the inner edge below has a line:
+          // the other sides are the screen's own edges.
+          NPlate {
+            // Only around a real strip: without one it boxed in the widget plates, which cut the other corners.
+            visible: Settings.data.bar.showBorder && Tokens.barPill
+            anchors.fill: parent
+            anchors.margins: -Tokens.barBorderGrow
+            chamferSize: Tokens.chamferBarFloating
+            chamferExtra: Tokens.barBorderChamferExtra
+            fillColor: "transparent"
+            strokeColor: Colors.barLine
+            strokeWidth: Settings.data.bar.borderWidth
+          }
+
+          // Inner edge line that SlideCard drawers overlap and join into.
+          Rectangle {
+            readonly property bool bordered: Settings.data.bar.showBorder
+            readonly property real line: bordered ? Settings.data.bar.borderWidth : Tokens.borderPanel
+            visible: !Settings.data.bar.floating && bordered
+            // Its first pixel is inside the strip; the rest grows away from the bar.
+            x: root.barPosition === "left" ? parent.width - 1 : (root.barPosition === "right" ? 1 - width : 0)
+            y: root.barPosition === "top" ? parent.height - 1 : (root.barPosition === "bottom" ? 1 - height : 0)
+            width: root.barIsVertical ? line : parent.width
+            height: root.barIsVertical ? parent.height : line
+            color: Colors.barLine
+          }
+
+          // Modules keep the configured thickness, centred in the strip that joinGap widens.
+          Item {
+            x: root.barIsVertical ? root.joinGap / 2 : 0
+            y: root.barIsVertical ? 0 : root.joinGap / 2
+            width: root.barIsVertical ? root.effectiveThickness : parent.width
+            height: root.barIsVertical ? parent.height : root.effectiveThickness
+
+            Bar {
+              screen: root.screen
+              vertical: root.barIsVertical
+              contentVertical: root.contentVertical
+            }
           }
         }
       }

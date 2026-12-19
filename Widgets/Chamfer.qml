@@ -8,6 +8,10 @@ Item {
   id: root
 
   property int chamferSize: 8
+  // Fractional addition to chamferSize, for shapes grown outward by a non-whole width.
+  property real chamferExtra: 0
+  // Further addition for the fill only, so a wide stroke's outer diagonal isn't overhung by the fill.
+  property real fillCutExtra: 0
   property bool cutTopLeft: false
   property bool cutTopRight: false
   property bool cutBottomLeft: false
@@ -33,9 +37,9 @@ Item {
   property real strokeTrim: 0
 
   // Clockwise ring inset by `inset`; chamfer endpoints shift by inset*(sqrt(2)-1) to keep the diagonal parallel.
-  function outline(inset: real): var {
+  function outline(inset: real, cutExtra: real): var {
     const d = inset;
-    const c = root.chamferSize + d * (Math.SQRT2 - 1);
+    const c = root.chamferSize + root.chamferExtra + cutExtra + d * (Math.SQRT2 - 1);
     const w = root.width;
     const h = root.height;
     const pts = [];
@@ -132,7 +136,7 @@ Item {
       strokeWidth: 0
       PathPolyline {
         path: {
-          const pts = root.outline(0);
+          const pts = root.outline(0, root.fillCutExtra);
           return pts.concat([pts[0]]);
         }
       }
@@ -174,7 +178,7 @@ Item {
       strokeWidth: 0
       PathPolyline {
         path: {
-          const pts = root.outline(0);
+          const pts = root.outline(0, root.fillCutExtra);
           return pts.concat([pts[0]]);
         }
       }
@@ -200,7 +204,7 @@ Item {
         path: {
           if (root.strokeWidth <= 0)
             return [];
-          const pts = root.outline(root.strokeWidth / 2);
+          const pts = root.outline(root.strokeWidth / 2, 0);
           const start = root.edgeStart(pts);
           if (start < 0)
             return pts.concat([pts[0]]);

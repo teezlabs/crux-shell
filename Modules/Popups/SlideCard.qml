@@ -25,7 +25,13 @@ Item {
   readonly property bool barTop: !root.barLeft && !root.barRight && !root.barBottom
 
   // On a strip the card covers the bar's line so the outlines join; otherwise it stands off by the bar's margin.
-  readonly property real barOffset: Tokens.barExtent + (Tokens.barStrip ? (Settings.data.bar.showBorder ? -Settings.data.bar.borderWidth : 0) : Tokens.barMargin)
+  readonly property real barOffset: Tokens.barExtent + (Tokens.barStrip ? (Settings.data.bar.showBorder ? -Tokens.barBorderGrowPx - 1 : 0) : Tokens.barMargin)
+  // A joined card's border grows outward like the bar's, on every side but the bar's.
+  readonly property real _grow: Tokens.barStrip ? Tokens.barBorderGrow : 0
+  readonly property real _growLeft: root.barLeft ? 0 : root._grow
+  readonly property real _growTop: root.barTop ? 0 : root._grow
+  readonly property real _growX: root._grow * ((root.barLeft || root.barRight) ? 1 : 2)
+  readonly property real _growY: root._grow * ((root.barTop || root.barBottom) ? 1 : 2)
   // Keeps the card within a floating bar's ends.
   readonly property real crossInset: Math.max(8, Tokens.barMargin)
 
@@ -50,7 +56,7 @@ Item {
       return;
     }
     // Bar widgets map into the bar window, which a floating bar insets by its margin.
-    const anchor = ((root.barLeft || root.barRight) ? y : x) + Tokens.barMargin;
+    const anchor = ((root.barLeft || root.barRight) ? y : x) + Tokens.barWindowMargin;
     // A binding, so content that fills in after opening re-clamps the card.
     root.crossPos = Qt.binding(() => root._clampCross(anchor));
     root.shown = true;
@@ -68,7 +74,7 @@ Item {
   function setMorphSource(x, y, w, h) {
     const vertical = root.barLeft || root.barRight;
     root.morphExtent = vertical ? h : w;
-    root.morphCross = (vertical ? y : x) + Tokens.barMargin;
+    root.morphCross = (vertical ? y : x) + Tokens.barWindowMargin;
     if (!root.shown && root.morphing)
       root.crossPos = root.morphCross;
   }
@@ -160,18 +166,24 @@ Item {
   Item {
     id: body
     anchors.fill: parent
+    anchors.leftMargin: -root._growLeft
+    anchors.topMargin: -root._growTop
+    anchors.rightMargin: root.barRight ? 0 : -root._grow
+    anchors.bottomMargin: root.barBottom ? 0 : -root._grow
     clip: true
     // Not visible: that would hide the content from its own layout and lose the card's height.
     opacity: root.shown || root._folding ? 1 : 0
 
   Chamfer {
     // Morph mode draws the outline at the animating size; otherwise full size, clipped.
-    width: root.morphing ? root.width : root.cardWidth
-    height: root.morphing ? root.height : root.cardHeight
+    width: (root.morphing ? root.width : root.cardWidth) + root._growX
+    height: (root.morphing ? root.height : root.cardHeight) + root._growY
     // Drawn at full size from the fixed corner and clipped, so the chamfer never stretches.
     x: root.barRight ? root.width - root.cardWidth : 0
     y: root.barBottom ? root.height - root.cardHeight : 0
     chamferSize: Tokens.chamferPanel
+    chamferExtra: Tokens.barStrip ? Tokens.barBorderChamferExtra : 0
+    fillCutExtra: root._grow / 2
     // Cut only the far corners and skip the bar-side stroke, so the card grows out of the bar.
     cutTopLeft: root.barBottom || root.barRight
     cutTopRight: root.barBottom || root.barLeft
@@ -188,8 +200,8 @@ Item {
 
   // Keeps clicks on the card from reaching the host's click-outside handler.
   MouseArea {
-    width: root.cardWidth
-    height: root.cardHeight
+    width: root.cardWidth + root._growX
+    height: root.cardHeight + root._growY
     x: root.barRight ? root.width - root.cardWidth : 0
     y: root.barBottom ? root.height - root.cardHeight : 0
     onClicked: {}
@@ -199,8 +211,8 @@ Item {
     id: contentLayer
     width: root.cardWidth - root.contentMargins * 2
     height: root.cardHeight - root.contentMargins * 2
-    x: (root.barRight ? root.width - root.cardWidth : 0) + root.contentMargins
-    y: (root.barBottom ? root.height - root.cardHeight : 0) + root.contentMargins
+    x: (root.barRight ? root.width - root.cardWidth : 0) + root._growLeft + root.contentMargins
+    y: (root.barBottom ? root.height - root.cardHeight : 0) + root._growTop + root.contentMargins
     // The content can't morph with the frame, so it fades in behind it.
     opacity: root.morphing && !root.shown ? 0 : 1
     Behavior on opacity {
