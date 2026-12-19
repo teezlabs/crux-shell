@@ -112,5 +112,8 @@ var map = {
   "tune": 0xe429,
   "group": 0xea21,
   "extension": 0xe87b,
-  "info": 0xe88e
+  "info": 0xe88e,
+  "chevron_left": 0xe5cb,
+  "expand_less": 0xe5ce,
+  "keep": 0xf027
 };

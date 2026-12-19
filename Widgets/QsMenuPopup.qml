@@ -40,7 +40,8 @@ PanelWindow {
       return "";
     if (icon.indexOf("/") === 0 || icon.indexOf("file://") === 0 || icon.indexOf("http://") === 0 || icon.indexOf("https://") === 0 || icon.indexOf("image://") === 0)
       return icon;
-    return Quickshell.iconPath(icon, "");
+    // A missing name draws as a black and pink checkerboard, so ask for nothing instead.
+    return Quickshell.iconPath(icon, true);
   }
 
   visible: root.menuHandle !== null
@@ -215,10 +216,11 @@ PanelWindow {
         anchors.rightMargin: 10
         spacing: 8
 
-        NIcon {
+        NSymbol {
           Layout.preferredWidth: 14
           Layout.preferredHeight: 14
-          source: Quickshell.iconPath("pin-symbolic", "")
+          size: 14
+          name: "keep"
           color: Colors.primary
         }
 
