@@ -20,6 +20,12 @@
         "title": "Steadier border slider",
         "text": "The bar's Border width slider no longer jumps back and forth while you drag it.",
         "page": "bar/appearance"
+      },
+      {
+        "symbol": "tune",
+        "title": "Thicker borders grow outward",
+        "text": "Raising the bar's Border width now adds the extra width outside the bar, so the bar and its widgets keep their size.",
+        "page": "bar/appearance"
       }
     ]
   },

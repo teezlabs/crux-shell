@@ -78,8 +78,16 @@ QtObject {
   readonly property bool barPill: barFloating && Settings.data.bar.showBackground
   // Pill: cell cut 7 plus a 5px side inset x (2 - sqrt 2).
   readonly property int chamferBarFloating: 10
-  // Screen edge to the bar's inner edge.
-  readonly property int barExtent: (Settings.isLoaded ? Settings.data.bar.thickness : 0) + barMargin + (barDocked ? barJoinGap : 0)
+  // How far past its 1px the bar's border grows outward; the bar's inside never moves (docs/design-notes.md, "Bar border width").
+  readonly property real barBorderGrow: Settings.isLoaded && Settings.data.bar.showBorder && (Settings.data.bar.showBackground || !Settings.data.bar.floating) ? Math.max(0, Settings.data.bar.borderWidth - 1) : 0
+  // The same in whole pixels, which is what the bar window grows by.
+  readonly property int barBorderGrowPx: Math.ceil(barBorderGrow)
+  // Screen edge to the bar's inner edge, border included.
+  readonly property int barExtent: (Settings.isLoaded ? Settings.data.bar.thickness : 0) + barMargin + (barDocked ? barJoinGap : 0) + barBorderGrowPx
+  // Bar window's own margin: a grown border takes its share of barMargin, so widgets map to the screen with this, not barMargin.
+  readonly property int barWindowMargin: barMargin - Math.min(barBorderGrowPx, barMargin)
+  // Extra chamfer leg on a shape grown outward by barBorderGrow, so its stroke's inner diagonal stays put.
+  readonly property real barBorderChamferExtra: barBorderGrow * (1.5 - Math.SQRT2)
 
   // §4 Borders
   readonly property int borderPanel: 1
