@@ -181,7 +181,7 @@ Item {
     cutBottomRight: root.barTop || root.barLeft
     omitStrokeSide: !root.joined ? "" : (root.barBottom ? "bottom" : (root.barLeft ? "left" : (root.barRight ? "right" : "top")))
     fillColor: root.joined ? Colors.alpha(Colors.barSurface, Settings.data.bar.barBackgroundOpacity) : Colors.alpha(Colors.surface, Tokens.panelOpacity)
-    strokeColor: Colors.outline
+    strokeColor: Tokens.barFramed ? Colors.frameLine : Colors.outline
     strokeWidth: Tokens.borderPanel
     // Rim only: body clips for the collapse, which would cut a shadow off at the edge.
     rimLight: root.barLeft || root.barRight

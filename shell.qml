@@ -357,13 +357,16 @@ ShellRoot {
       BarFrame {
         targetScreen: root.screen
         barPosition: root.barPosition
-        shown: Tokens.barFramed && root.shownOnThisScreen && !root.moving
+        reserved: Tokens.barFramed && root.shownOnThisScreen
+        // After the bar, so it opens above the backdrop, which would cover its line.
+        shown: reserved && !root.moving && root.backingWindowVisible
       }
 
       WlrLayershell.layer: WlrLayer.Top
       WlrLayershell.namespace: "crux-bar"
       // Auto-hide reserves no space; windows get the strip back while the bar is hidden.
-      WlrLayershell.exclusionMode: root.autoHide ? ExclusionMode.Ignore : ExclusionMode.Auto
+      // Framed, the frame reserves the bar's edge for it.
+      WlrLayershell.exclusionMode: root.autoHide || Tokens.barFramed ? ExclusionMode.Ignore : ExclusionMode.Auto
 
       HoverHandler {
         onHoveredChanged: root.hovered = hovered
