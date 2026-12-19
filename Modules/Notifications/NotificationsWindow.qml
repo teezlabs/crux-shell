@@ -123,6 +123,19 @@ PanelWindow {
           rimOpacity: Tokens.rimOpacityCard
         }
 
+        // The "default" action has no button: clicking the message runs it, as apps expect.
+        readonly property var defaultAction: (card.modelData.actions || []).find(a => a.identifier === "default") || null
+        readonly property var buttonActions: (card.modelData.actions || []).filter(a => a.identifier !== "default" && a.identifier !== "inline-reply")
+
+        // Stops above the reply field and buttons, so a press there never counts as a click on the message.
+        MouseArea {
+          width: parent.width
+          height: cardColumn.y + (card.modelData.hasInlineReply ? replyRow.y : buttonRow.y)
+          enabled: card.defaultAction !== null
+          cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
+          onClicked: card.defaultAction.invoke()
+        }
+
         ColumnLayout {
           id: cardColumn
           anchors.left: parent.left
@@ -190,6 +203,7 @@ PanelWindow {
 
           // Inline reply, for chat apps that offer it.
           RowLayout {
+            id: replyRow
             visible: !!card.modelData.hasInlineReply
             Layout.fillWidth: true
             Layout.topMargin: 4
@@ -210,12 +224,13 @@ PanelWindow {
           }
 
           RowLayout {
+            id: buttonRow
             Layout.fillWidth: true
             Layout.topMargin: 4
             spacing: Tokens.spaceSm
 
             Repeater {
-              model: (card.modelData.actions || []).filter(a => a.identifier !== "inline-reply")
+              model: card.buttonActions
               delegate: NButton {
                 required property var modelData
                 required property int index
@@ -229,7 +244,7 @@ PanelWindow {
             NButton {
               Layout.fillWidth: true
               text: "Dismiss"
-              variant: (card.modelData.actions || []).length === 0 ? "destructive" : "neutral"
+              variant: card.buttonActions.length === 0 ? "destructive" : "neutral"
               onClicked: card.modelData.dismiss()
             }
           }
