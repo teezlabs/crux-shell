@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Widgets
 import qs.Commons
+import "../Commons/PixelIcons.js" as PixelIcons
 
 // Icon-theme glyph recoloured to `color` (docs/design-notes.md, "Icons").
 Item {
@@ -20,6 +21,20 @@ Item {
 
   implicitWidth: 16
   implicitHeight: 16
+
+  function _bundled(name: string): string {
+    const folder = PixelIcons.map[name];
+    return folder === undefined ? "" : String(Qt.resolvedUrl("../Assets/Icons/pixora/" + folder + "/" + name + ".svg"));
+  }
+
+  function _find(name: string): string {
+    if (name === "")
+      return "";
+    // Some desktop files give a path rather than a theme name.
+    if (name.startsWith("/"))
+      return "file://" + name;
+    return (Settings.data.ui.pixelIcons ? root._bundled(name) : "") || Quickshell.iconPath(name, true);
+  }
 
   // The shader reads _animatedColor so the tween runs on a plain property.
   property color _animatedColor: root.color
@@ -43,7 +58,8 @@ Item {
         return root.source;
       if (root.iconName === "")
         return "";
-      return root.fallbackIconName !== "" ? Quickshell.iconPath(root.iconName, root.fallbackIconName) : Quickshell.iconPath(root.iconName);
+      // Never a name that isn't there: Qt draws those as a black and pink checkerboard.
+      return root._find(root.iconName) || root._find(root.fallbackIconName) || root._bundled("application-x-executable");
     }
     visible: source !== ""
 

@@ -70,6 +70,8 @@ Singleton {
       if (error.toString().includes("No such file") || error === 2) {
         // Fresh install: the defaults are the settings. Write them as the file; that never triggers onLoaded.
         root.freshInstall = true;
+        // On for new installs only, so nobody's icons change under them.
+        adapter.ui.pixelIcons = true;
         root.finishLoading();
         writeAdapter();
       }

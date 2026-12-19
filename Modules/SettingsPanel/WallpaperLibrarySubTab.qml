@@ -62,6 +62,15 @@ NScrollView {
             }
           }
 
+          NBrowseButton {
+            folder: true
+            path: Settings.data.wallpaper.directory
+            onPicked: p => {
+              Settings.data.wallpaper.directory = p;
+              root.rescan();
+            }
+          }
+
           NText {
             text: root.files.length + " found"
             color: Colors.hintText

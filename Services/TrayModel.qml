@@ -23,11 +23,11 @@ Singleton {
 
   // The chevron points the way the drawer's icons travel.
   function expandIcon(vertical): string {
-    return vertical ? "arrow-up-symbolic" : "arrow-left-symbolic";
+    return vertical ? "expand_less" : "chevron_left";
   }
 
   function collapseIcon(vertical): string {
-    return vertical ? "arrow-down-symbolic" : "arrow-right-symbolic";
+    return vertical ? "expand_more" : "chevron_right";
   }
 
   // Adds or removes one item from a Tray widget's own pinned list.

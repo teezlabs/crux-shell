@@ -65,14 +65,14 @@ NPanelWindow {
       "id": "home",
       "label": "Home",
       "section": "",
-      "icon": "go-home",
+      "icon": "home",
       "pages": []
     },
     {
       "id": "look",
       "label": "Look",
       "section": "Personalize",
-      "icon": "draw-brush",
+      "icon": "brush",
       "pages": [
         { "id": "library", "label": "Wallpaper" },
         { "id": "theme", "label": "Wallpaper colors" },
@@ -84,7 +84,7 @@ NPanelWindow {
       "id": "bar",
       "label": "Bar",
       "section": "Personalize",
-      "icon": "view-split-left-right",
+      "icon": "toolbar",
       "pages": [
         { "id": "layout", "label": "Position & size", "title": "Bar position & size" },
         { "id": "appearance", "label": "Style", "title": "Bar style" },
@@ -96,7 +96,7 @@ NPanelWindow {
       "id": "desktopWidgets",
       "label": "Desktop",
       "section": "Personalize",
-      "icon": "widget-alternatives",
+      "icon": "widgets",
       "pages": [
         { "id": "general", "label": "Widgets", "title": "Desktop widgets" },
         { "id": "clock", "label": "Clock", "title": "Desktop clock" },
@@ -108,7 +108,7 @@ NPanelWindow {
       "id": "controlCenter",
       "label": "Control Center",
       "section": "Shell",
-      "icon": "dashboard-show",
+      "icon": "dashboard",
       "pages": [
         { "id": "cards", "label": "Cards", "title": "Control Center cards" },
         { "id": "buttons", "label": "Tiles & shortcuts" }
@@ -118,7 +118,7 @@ NPanelWindow {
       "id": "launcher",
       "label": "Launcher & Clipboard",
       "section": "Shell",
-      "icon": "view-grid",
+      "icon": "apps",
       "pages": []
     },
     {
@@ -137,7 +137,7 @@ NPanelWindow {
       "id": "soundDisplay",
       "label": "Sound & Display",
       "section": "System",
-      "icon": "audio-volume-high",
+      "icon": "volume_up",
       "pages": [
         { "id": "volume", "label": "Volume" },
         { "id": "devices", "label": "Audio devices" },
@@ -150,7 +150,7 @@ NPanelWindow {
       "id": "devices",
       "label": "Network & Devices",
       "section": "System",
-      "icon": "network-wireless",
+      "icon": "wifi",
       "pages": [
         { "id": "wifi", "label": "Wi-Fi" },
         { "id": "bluetooth", "label": "Bluetooth" },
@@ -162,7 +162,7 @@ NPanelWindow {
       "id": "lockPower",
       "label": "Lock & Power",
       "section": "System",
-      "icon": "system-lock-screen",
+      "icon": "lock",
       "pages": [
         { "id": "lockScreen", "label": "Lock screen" },
         { "id": "unlocking", "label": "Unlocking" },
@@ -176,7 +176,7 @@ NPanelWindow {
       "id": "advanced",
       "label": "Advanced",
       "section": "System",
-      "icon": "preferences-system",
+      "icon": "tune",
       "pages": [
         { "id": "region", "label": "Region & units" },
         { "id": "keybinds", "label": "Keybinds" },
@@ -187,10 +187,17 @@ NPanelWindow {
       ]
     },
     {
+      "id": "users",
+      "label": "Users",
+      "section": "System",
+      "icon": "group",
+      "pages": []
+    },
+    {
       "id": "plugins",
       "label": "Plugins",
       "section": "System",
-      "icon": "plugins",
+      "icon": "extension",
       "pages": [
         { "id": "installed", "label": "Installed", "title": "Plugins" },
         { "id": "available", "label": "Get plugins" },
@@ -201,7 +208,7 @@ NPanelWindow {
       "id": "about",
       "label": "About",
       "section": "System",
-      "icon": "help-about",
+      "icon": "info",
       "pages": []
     }
   ]
@@ -296,6 +303,10 @@ NPanelWindow {
         onOpenWhatsNew: {
           root.visible = false;
           Popups.open("whatsNew", root.targetScreen);
+        }
+        onOpenSetup: {
+          root.visible = false;
+          Popups.open("setupWizard", root.targetScreen);
         }
         targetScreen: root.targetScreen
         screenName: root.screenName

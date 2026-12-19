@@ -74,6 +74,11 @@ NScrollView {
         text: Settings.data.lockScreen.customWallpaperPath
         onEditingFinished: Settings.data.lockScreen.customWallpaperPath = text
       }
+
+      NBrowseButton {
+        path: Settings.data.lockScreen.customWallpaperPath
+        onPicked: p => Settings.data.lockScreen.customWallpaperPath = p
+      }
     }
 
     SettingRow {

@@ -13,6 +13,7 @@ NScrollView {
 
   // Asks the window to make way for the release notes.
   signal openWhatsNew
+  signal openSetup
 
   property string commitHash: "…"
   property string commitDate: "…"
@@ -138,6 +139,11 @@ NScrollView {
     NButton {
       text: "What's new"
       onClicked: root.openWhatsNew()
+    }
+
+    NButton {
+      text: "Run setup again"
+      onClicked: root.openSetup()
     }
   }
   }

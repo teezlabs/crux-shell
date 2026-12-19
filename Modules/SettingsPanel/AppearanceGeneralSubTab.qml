@@ -62,20 +62,12 @@ NScrollView {
     }
 
     SettingRow {
-      label: "Avatar image"
+      label: "Pixel icons"
+      description: "The bundled Pixora set for apps in the launcher and elsewhere, ahead of your icon theme"
 
-      NTextInput {
-        id: avatarInput
-        Layout.fillWidth: true
-        height: 28
-        text: Settings.data.general.avatarImage
-        onEditingFinished: Settings.data.general.avatarImage = text
-      }
-
-      NText {
-        text: "Leave empty for the Arch logo"
-        color: Colors.hintText
-        size: NText.Size.Body
+      NToggle {
+        checked: Settings.data.ui.pixelIcons
+        onToggled: checked => Settings.data.ui.pixelIcons = checked
       }
     }
 
