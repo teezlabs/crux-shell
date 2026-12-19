@@ -1,7 +1,7 @@
 [
   {
-    "id": "2026-12-bar-blocks",
-    "version": "",
+    "id": "2026-12-0.5.4",
+    "version": "0.5.4",
     "date": "December 2026",
     "items": [
       {
@@ -9,6 +9,12 @@
         "title": "The greetd login screen is gone",
         "text": "If you use it, switch to another login manager, such as SDDM, before you reboot.",
         "page": ""
+      },
+      {
+        "symbol": "widgets",
+        "title": "Status Group is gone",
+        "text": "If your bar had it, add the Wi-Fi, Sound and Battery widgets in its place.",
+        "page": "bar/widgets"
       },
       {
         "symbol": "computer",
