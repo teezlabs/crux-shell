@@ -132,10 +132,8 @@ Item {
         cutTopRight: true
         cutBottomLeft: true
         fillColor: Colors.alpha(Colors.surface, Tokens.panelOpacity)
-        strokeColor: root.failed ? Colors.error : Colors.primary
+        strokeColor: root.failed ? Colors.error : Colors.panelLine
         strokeWidth: Tokens.borderPanel
-        // No shadow: the layer blur turns it into a slab under the card (as in PowerMenuWindow).
-        rimLight: true
 
         Item {
           anchors.fill: parent
@@ -188,7 +186,6 @@ Item {
               implicitHeight: 32
               echoMode: TextInput.Password
               placeholderText: root.prompt.replace(/:\s*$/, "")
-              fillColor: Colors.surfaceContainer
               enabled: root.dialogVisible && !root.submitted
               onAccepted: root.submit()
             }
