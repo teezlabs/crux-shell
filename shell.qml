@@ -385,9 +385,7 @@ ShellRoot {
           chamferSize: Settings.data.bar.floating ? Tokens.chamferBarFloating : 0
           cutTopRight: Settings.data.bar.floating
           cutBottomLeft: Settings.data.bar.floating
-          fillColor: Colors.alpha(Tokens.barDocked ? Colors.surface : Colors.barSurface, Settings.data.bar.barBackgroundOpacity)
-          strokeColor: Tokens.barPill ? Colors.outline : "transparent"
-          strokeWidth: Tokens.borderPanel
+          fillColor: Colors.alpha(Colors.surface, Settings.data.bar.barBackgroundOpacity)
         }
 
         // The border option, following the floating bar's chamfered shape. Docked, only the inner edge below has a line:
@@ -400,7 +398,7 @@ ShellRoot {
           cutTopRight: true
           cutBottomLeft: true
           fillColor: "transparent"
-          strokeColor: Colors.alpha(Colors.primary, 0.32)
+          strokeColor: Colors.barLine
           strokeWidth: Settings.data.bar.borderWidth
         }
 

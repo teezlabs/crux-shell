@@ -1,14 +1,14 @@
 [
   {
-    "id": "2026-12-docked",
+    "id": "2026-12-bar-blocks",
     "version": "",
     "date": "December 2026",
     "items": [
       {
         "symbol": "computer",
-        "title": "A new docked bar",
-        "text": "With Floating off, each group of widgets sits in its own block and a long marker shows your workspace.",
-        "page": "bar/layout"
+        "title": "A new look for the bar",
+        "text": "Each group of widgets sits in its own block, and popups join the bar. Pick boxes or numbers for workspaces.",
+        "page": "bar/appearance"
       }
     ]
   },

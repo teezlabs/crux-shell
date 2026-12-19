@@ -15,7 +15,7 @@ Singleton {
   readonly property color surfaceContainerHigh: Settings.data.theme.surfaceContainerHigh
   readonly property color outline: Settings.data.theme.outline
   readonly property color outlineVariant: Settings.data.theme.outlineVariant
-  // The docked bar's inner line, carried on around its popups.
+  // The bar's line, carried on around its popups.
   readonly property color barLine: alpha(primary, 0.32)
   readonly property color primary: Settings.data.theme.primary
   readonly property color primaryContainer: Settings.data.theme.primaryContainer

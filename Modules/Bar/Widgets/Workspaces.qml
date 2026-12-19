@@ -105,26 +105,15 @@ Item {
   }
 
   implicitWidth: module.implicitWidth
+  readonly property bool boxes: Settings.data.bar.workspaceStyle !== "numbers"
   implicitHeight: module.implicitHeight
   width: implicitWidth
   height: implicitHeight
-
-  // On the floating pill the group plates are hidden; workspaces keep an outline of their own instead of a hover fill.
-  Chamfer {
-    anchors.fill: module
-    visible: Tokens.barPill
-    chamferSize: Tokens.chamferGroupedCell
-    cutTopRight: true
-    cutBottomLeft: true
-    strokeColor: Colors.outlineVariant
-    strokeWidth: Tokens.borderModule
-  }
 
   BarModule {
     id: module
     invertChamfer: root.invertChamfer
     vertical: root.vertical
-    hoverable: !Tokens.barPill
     leftPadding: 4
     rightPadding: 4
     topPadding: 4
@@ -135,7 +124,7 @@ Item {
       flow: root.vertical ? Grid.TopToBottom : Grid.LeftToRight
       rows: root.vertical ? 1000 : 1
       columns: root.vertical ? 1 : 1000
-      spacing: Tokens.barDocked ? Tokens.spaceSm : 0
+      spacing: root.boxes ? Tokens.spaceSm : 0
 
       Repeater {
         model: root.wsModel
@@ -149,10 +138,10 @@ Item {
           required property bool shown
           required property int index
 
-          // Docked: a stretched marker stands for the current workspace, with no numbers.
-          property int longSide: Tokens.barDocked ? (cell.active ? 34 : 14) : 28
-          readonly property int shortSide: Tokens.barModuleHeight - (Tokens.barDocked ? 10 : 8)
-          readonly property bool classic: !Tokens.barDocked
+          // Boxes: a stretched marker stands for the current workspace, with no numbers.
+          property int longSide: root.boxes ? (cell.active ? 34 : 14) : 28
+          readonly property int shortSide: Tokens.barModuleHeight - (Tokens.barStrip ? 10 : 8)
+          readonly property bool classic: !root.boxes
 
           Behavior on longSide {
             NumberAnimation {
@@ -163,7 +152,7 @@ Item {
 
           Chamfer {
             anchors.centerIn: parent
-            visible: Tokens.barDocked
+            visible: root.boxes
             width: root.vertical ? 10 : parent.width
             height: root.vertical ? parent.height : 10
             chamferSize: 3
@@ -234,7 +223,7 @@ Item {
           NText {
             tracking: true
             anchors.centerIn: parent
-            visible: !Tokens.barDocked
+            visible: !root.boxes
             text: String(cell.wsId)
             color: cell.active ? Colors.primaryContainerText : (cell.shown ? Colors.primary : (cell.occupied ? Colors.surfaceText : Colors.disabledText))
             font.weight: cell.shown ? Font.DemiBold : tierWeight

@@ -58,6 +58,26 @@ NScrollView {
       }
 
       SettingRow {
+        label: "Workspaces"
+        NSegmented {
+          model: [
+            {
+              "key": "boxes",
+              "label": "Boxes"
+            },
+            {
+              "key": "numbers",
+              "label": "Numbers"
+            }
+          ]
+          currentKey: Settings.data.bar.workspaceStyle
+          tileWidth: 110
+          uppercase: false
+          onSelected: key => Settings.data.bar.workspaceStyle = key
+        }
+      }
+
+      SettingRow {
         label: "Background"
         FlatToggle {
           checked: Settings.data.bar.showBackground
@@ -86,9 +106,6 @@ NScrollView {
         label: "Module opacity"
         FlatSlider {
           Layout.preferredWidth: 140
-          // Floating pill hides the group plates, so there is nothing for this to tint.
-          enabled: !(Tokens.barPill && Settings.data.bar.groupSections)
-          opacity: enabled ? 1 : 0.4
           from: 0.1
           to: 1
           stepSize: 0.05
@@ -99,13 +116,6 @@ NScrollView {
           text: Math.round(Settings.data.bar.backgroundOpacity * 100) + "%"
           color: Colors.hintText
           size: NText.Size.BodyLg
-          opacity: Tokens.barPill && Settings.data.bar.groupSections ? 0.4 : 1
-        }
-        NText {
-          visible: Tokens.barPill && Settings.data.bar.groupSections
-          text: "No module plates while floating"
-          color: Colors.hintText
-          size: NText.Size.Body
         }
       }
     }

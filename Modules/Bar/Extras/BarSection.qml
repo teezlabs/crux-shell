@@ -97,7 +97,7 @@ Item {
   readonly property real _groupMain: (sectionRoot.vertical ? sectionRoot.height : sectionRoot.width) - sectionRoot.trailingSize + sectionRoot.groupInset * 2
 
   Chamfer {
-    visible: sectionRoot.grouped && !Tokens.barPill
+    visible: sectionRoot.grouped
     x: sectionRoot.vertical ? -sectionRoot.groupPadding : -sectionRoot.groupInset
     y: sectionRoot.vertical ? -sectionRoot.groupInset : -sectionRoot.groupPadding
     width: sectionRoot.vertical ? sectionRoot.width + sectionRoot.groupPadding * 2 : sectionRoot._groupMain
@@ -110,9 +110,9 @@ Item {
     cutBottomLeft: sectionRoot.section !== "left"
     // One step lighter than the bar strip so the plate reads as raised.
     fillColor: Colors.alpha(Colors.surfaceContainerHigh, Tokens.barModuleAlpha)
-    strokeColor: Tokens.barDocked ? "transparent" : Colors.outlineVariant
+    strokeColor: Tokens.barStrip ? "transparent" : Colors.outlineVariant
     strokeWidth: Tokens.borderModule
-    rimLight: !Tokens.barDocked
+    rimLight: !Tokens.barStrip
     rimOpacity: Tokens.rimOpacityCard
   }
 
@@ -193,8 +193,8 @@ Item {
             vertical: sectionRoot.vertical
             contentVertical: sectionRoot.contentVertical
             // End-cap rule v5 (docs/design-notes.md, "Chamfer inversion accent"): left inverts only the end-cap, right mirrors that.
-            // Grouped cells cut the same diagonal as their group, or as the floating pill when there are no group plates.
-            invertChamfer: sectionRoot.grouped ? (sectionRoot.section === "left" && !Tokens.barPill) : (sectionRoot.section === "left" && wrapper.index === 0) || (sectionRoot.section === "right" && wrapper.index !== sectionRoot._lastVisibleIndex)
+            // Grouped cells cut the same diagonal as their group.
+            invertChamfer: sectionRoot.grouped ? sectionRoot.section === "left" : (sectionRoot.section === "left" && wrapper.index === 0) || (sectionRoot.section === "right" && wrapper.index !== sectionRoot._lastVisibleIndex)
           }
 
           // Passive, so the widget's own TapHandler still gets the press.

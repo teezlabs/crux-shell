@@ -939,9 +939,9 @@ Changing a mapped bar's anchors makes Hyprland animate the layer from its old bo
 
 The popup shows hand-written notes from `Assets/whats-new.json`, not GitHub's generated ones, which list PR titles. The file ships with the code, so it needs no network and can't describe a version you don't have. An entry is shown only once it has a `version`, which the release PR fills in, so nothing opens for work that is merged but not released. It's still keyed by `id`, so that renaming or renumbering a release can't reopen it. It opens once, on the focused monitor, counts as seen once it's closed, and stays away from first runs and fullscreen windows.
 
-## The docked bar
+## The bar as one surface
 
-With Floating off the bar takes ideas from Material: tonal layers in place of outlines, every section in its own block, a stretched workspace marker with no numbers, and popups flush against the bar in its colour. With Border on, one line runs along the bar and around the open popup. A frame around the screen (after noctalia) and a rail with numbered workspaces were both built on 2026-12-18 and dropped because the user preferred this.
+With a background on, docked or floating, the bar takes ideas from Material: tonal layers in place of outlines, every section in its own block, and popups flush against the bar in its colour. With Border on, one line runs along the bar and around the open popup. Workspaces are stretched boxes or numbers (`bar.workspaceStyle`). A frame around the screen (after noctalia) and a docked rail style were both built on 2026-12-18 and dropped because the user preferred this.
 
 ## The greetd greeter
 

@@ -68,11 +68,13 @@ QtObject {
 
   // Bar geometry everything placed against the bar reads, so `floating` is honoured in one place.
   readonly property bool barDocked: Settings.isLoaded && Settings.data.bar.showBackground && !Settings.data.bar.floating
-  // No plates or outlines around widgets: grouped, or docked, where the strip is the one surface.
-  readonly property bool barBare: Settings.isLoaded && (Settings.data.bar.groupSections || barDocked)
+  // The bar has a background: one surface with tonal section blocks, whether docked or floating.
+  readonly property bool barStrip: Settings.isLoaded && Settings.data.bar.showBackground
+  // No plates or outlines around widgets: grouped, or on a strip.
+  readonly property bool barBare: Settings.isLoaded && (Settings.data.bar.groupSections || barStrip)
   readonly property int barMargin: Settings.isLoaded && Settings.data.bar.floating ? Settings.data.bar.floatMargin : 0
   readonly property bool barFloating: Settings.isLoaded && Settings.data.bar.floating
-  // Floating strip drawn as one outlined pill that drawers join, with no group plates inside.
+  // Floating strip, with its end corners cut.
   readonly property bool barPill: barFloating && Settings.data.bar.showBackground
   // Pill: cell cut 7 plus a 5px side inset x (2 - sqrt 2).
   readonly property int chamferBarFloating: 10
