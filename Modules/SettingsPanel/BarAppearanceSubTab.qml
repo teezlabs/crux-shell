@@ -18,14 +18,17 @@ NScrollView {
 
       SettingRow {
         label: "Border"
+        description: Settings.data.bar.showBackground ? "" : "Needs the background on"
         FlatToggle {
+          enabled: Settings.data.bar.showBackground
+          opacity: enabled ? 1 : 0.4
           checked: Settings.data.bar.showBorder
           onToggled: checked => Settings.data.bar.showBorder = checked
         }
         FlatSlider {
           Layout.preferredWidth: 140
           Layout.leftMargin: 10
-          enabled: Settings.data.bar.showBorder
+          enabled: Settings.data.bar.showBorder && Settings.data.bar.showBackground
           opacity: enabled ? 1 : 0.4
           from: 1
           to: 4
