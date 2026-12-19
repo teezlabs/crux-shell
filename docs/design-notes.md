@@ -939,9 +939,9 @@ Changing a mapped bar's anchors makes Hyprland animate the layer from its old bo
 
 The popup shows hand-written notes from `Assets/whats-new.json`, not GitHub's generated ones, which list PR titles. The file ships with the code, so it needs no network and can't describe a version you don't have. An entry is shown only once it has a `version`, which the release PR fills in, so nothing opens for work that is merged but not released. It's still keyed by `id`, so that renaming or renumbering a release can't reopen it. It opens once, on the focused monitor, counts as seen once it's closed, and stays away from first runs and fullscreen windows.
 
-## The framed bar
+## The docked bar
 
-With Floating off and the background on, the bar is one side of an 8px frame with 8px cuts, after noctalia's framed bar. It replaced a flush strip with plates around each widget group, which read as boxes inside a box. `BarFrame` paints the ring outside the bar window's strip, so the two translucent fills never overlap, and four separate empty windows reserve all the edges, the bar's included (the bar ignores zones while framed, or the two side zones would push its ends in): a bar move then changes only their zones, and Hyprland has no layer to stretch. The painting window opens after the bar so it sits above the wallpaper backdrop, which would otherwise cover the line along the bar. It draws strips and corner triangles, since one path with a hole filled the whole screen after a move to the right or bottom. The painting window uses the `crux-bar` namespace so a user's blur rule covers both. Auto-hide keeps the plain bar, since a frame with a missing side looks broken.
+With Floating off the bar is one flat strip with a single line on its inner edge, and popups take that line's color so they read as growing out of it. Widget groups and modules draw no plates there: a plate inside a strip read as a box inside a box. A frame around the whole screen, after noctalia, was built and dropped on 2026-12-18 because the user didn't like it.
 
 ## The greetd greeter
 

@@ -354,19 +354,10 @@ ShellRoot {
         visible: root.shownOnThisScreen && Settings.isLoaded && !root.moving && !root.autoHide
       }
 
-      BarFrame {
-        targetScreen: root.screen
-        barPosition: root.barPosition
-        reserved: Tokens.barFramed && root.shownOnThisScreen
-        // After the bar, so it opens above the backdrop, which would cover its line.
-        shown: reserved && !root.moving && root.backingWindowVisible
-      }
-
       WlrLayershell.layer: WlrLayer.Top
       WlrLayershell.namespace: "crux-bar"
       // Auto-hide reserves no space; windows get the strip back while the bar is hidden.
-      // Framed, the frame reserves the bar's edge for it.
-      WlrLayershell.exclusionMode: root.autoHide || Tokens.barFramed ? ExclusionMode.Ignore : ExclusionMode.Auto
+      WlrLayershell.exclusionMode: root.autoHide ? ExclusionMode.Ignore : ExclusionMode.Auto
 
       HoverHandler {
         onHoveredChanged: root.hovered = hovered
@@ -417,13 +408,12 @@ ShellRoot {
         Rectangle {
           readonly property bool bordered: Settings.data.bar.showBorder
           readonly property real line: bordered ? Settings.data.bar.borderWidth : Tokens.borderPanel
-          // The frame draws this line when there is one.
-          visible: !Settings.data.bar.floating && !Tokens.barFramed && (bordered || Tokens.barDocked)
+          visible: !Settings.data.bar.floating && (bordered || Tokens.barDocked)
           x: root.barPosition === "left" ? parent.width - width : 0
           y: root.barPosition === "top" ? parent.height - height : 0
           width: root.barIsVertical ? line : parent.width
           height: root.barIsVertical ? parent.height : line
-          color: bordered ? Colors.alpha(Colors.primary, 0.32) : Colors.outline
+          color: Colors.barLine
         }
 
         // Modules keep the configured thickness, centred in the strip that joinGap widens.

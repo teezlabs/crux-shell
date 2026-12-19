@@ -68,12 +68,8 @@ QtObject {
 
   // Bar geometry everything placed against the bar reads, so `floating` is honoured in one place.
   readonly property bool barDocked: Settings.isLoaded && Settings.data.bar.showBackground && !Settings.data.bar.floating
-  // Not floating: the bar is one side of a thin frame around the screen.
-  readonly property bool barFramed: barDocked && !Settings.data.bar.autoHide
-  readonly property int frameThickness: 8
-  readonly property int frameCut: 8
-  // No plates or outlines around widgets.
-  readonly property bool barBare: Settings.isLoaded && (Settings.data.bar.groupSections || barFramed)
+  // No plates or outlines around widgets: grouped, or docked, where the strip is the one surface.
+  readonly property bool barBare: Settings.isLoaded && (Settings.data.bar.groupSections || barDocked)
   readonly property int barMargin: Settings.isLoaded && Settings.data.bar.floating ? Settings.data.bar.floatMargin : 0
   readonly property bool barFloating: Settings.isLoaded && Settings.data.bar.floating
   // Floating strip drawn as one outlined pill that drawers join, with no group plates inside.

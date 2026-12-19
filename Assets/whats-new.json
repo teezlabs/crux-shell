@@ -1,13 +1,13 @@
 [
   {
-    "id": "2026-12-framed",
+    "id": "2026-12-flat-dock",
     "version": "",
     "date": "December 2026",
     "items": [
       {
         "symbol": "computer",
-        "title": "The bar frames your screen",
-        "text": "With Floating off, the bar is now one side of a thin frame with cut corners.",
+        "title": "A cleaner docked bar",
+        "text": "With Floating off, the bar is one flat strip with no boxes around the widgets.",
         "page": "bar/layout"
       }
     ]

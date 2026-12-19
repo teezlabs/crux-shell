@@ -29,7 +29,7 @@ Item {
   // Floating (or no strip): the card stands off the bar by the bar's own margin, fully outlined.
   readonly property real barOffset: Tokens.barExtent + (root.joined ? -Tokens.borderPanel : Tokens.barMargin)
   // Keeps the card within a floating bar's ends.
-  readonly property real crossInset: Tokens.barFramed ? Tokens.frameThickness + Tokens.frameCut : Math.max(8, Tokens.barMargin)
+  readonly property real crossInset: Math.max(8, Tokens.barMargin)
 
   default property alias content: contentLayer.data
 
@@ -181,7 +181,7 @@ Item {
     cutBottomRight: root.barTop || root.barLeft
     omitStrokeSide: !root.joined ? "" : (root.barBottom ? "bottom" : (root.barLeft ? "left" : (root.barRight ? "right" : "top")))
     fillColor: root.joined ? Colors.alpha(Colors.barSurface, Settings.data.bar.barBackgroundOpacity) : Colors.alpha(Colors.surface, Tokens.panelOpacity)
-    strokeColor: Tokens.barFramed ? Colors.frameLine : Colors.outline
+    strokeColor: Tokens.barDocked ? Colors.barLine : Colors.outline
     strokeWidth: Tokens.borderPanel
     // Rim only: body clips for the collapse, which would cut a shadow off at the edge.
     rimLight: root.barLeft || root.barRight
