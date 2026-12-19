@@ -37,10 +37,19 @@ NScrollView {
           onMoved: value => Settings.data.bar.borderWidth = value
         }
         NText {
+          id: borderReadout
+          // Held at its widest reading: the row is right-aligned, so a resize would move the slider under the pointer.
+          Layout.preferredWidth: borderWidest.advanceWidth
           text: Settings.data.bar.borderWidth + "px"
           color: Colors.hintText
           size: NText.Size.BodyLg
           opacity: Settings.data.bar.showBorder ? 1 : 0.4
+
+          TextMetrics {
+            id: borderWidest
+            font: borderReadout.font
+            text: "1.5px"
+          }
         }
       }
 
