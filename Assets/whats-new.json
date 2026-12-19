@@ -8,6 +8,12 @@
         "title": "The Sidebar is gone",
         "text": "Control Center and Notification History cover what it showed.",
         "page": ""
+      },
+      {
+        "symbol": "notifications",
+        "title": "Notifications follow your theme",
+        "text": "Cards are tinted with your accent color, and Dismiss is no longer red.",
+        "page": ""
       }
     ]
   },
