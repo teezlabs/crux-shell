@@ -39,7 +39,11 @@ JsonObject {
       property list<var> right: [{
           "id": "Tray"
         }, {
-          "id": "StatusGroup"
+          "id": "Wifi"
+        }, {
+          "id": "Sound"
+        }, {
+          "id": "Battery"
         }, {
           "id": "Settings"
         }, {
