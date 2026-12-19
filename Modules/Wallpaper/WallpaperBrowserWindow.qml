@@ -612,6 +612,15 @@ NPanelWindow {
             }
           }
         }
+
+        NBrowseButton {
+          folder: true
+          path: Settings.data.wallpaper.directory
+          onPicked: p => {
+            Settings.data.wallpaper.directory = p;
+            root.rescan();
+          }
+        }
       }
 
       // ---- Slice strip (local library) ----
