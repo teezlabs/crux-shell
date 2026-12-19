@@ -150,7 +150,7 @@ NScrollView {
           onToggled: checked => Settings.data.bar.floating = checked
         }
         NText {
-          text: "Off puts the bar flush with the screen edge"
+          text: "Off makes the bar one side of a frame around the screen"
           color: Colors.hintText
           size: NText.Size.Body
         }

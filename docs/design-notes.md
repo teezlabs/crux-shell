@@ -939,6 +939,10 @@ Changing a mapped bar's anchors makes Hyprland animate the layer from its old bo
 
 The popup shows hand-written notes from `Assets/whats-new.json`, not GitHub's generated ones, which list PR titles. The file ships with the code, so it needs no network and can't describe a version you don't have. Entries are keyed by an `id` rather than the version, because `pkgver` is only raised at release time and `crux-shell-git` users are always between versions. It opens once, on the focused monitor, counts as seen once it's closed, and stays away from first runs and fullscreen windows.
 
+## The framed bar
+
+With Floating off and the background on, the bar is one side of an 8px frame with 8px cuts, after noctalia's framed bar. It replaced a flush strip with plates around each widget group, which read as boxes inside a box. `BarFrame` paints the ring outside the bar window's strip, so the two translucent fills never overlap, and four separate empty windows reserve the edges: a bar move then changes only their exclusive zone, and Hyprland has no layer to stretch. The painting window uses the `crux-bar` namespace so a user's blur rule covers both. Auto-hide keeps the plain bar, since a frame with a missing side looks broken.
+
 ## The greetd greeter
 
 `greeter.qml` is a second entry point in the crux root, so `qs -p <crux>/greeter.qml` resolves `qs.Commons` and `qs.Widgets` and the login screen is drawn with the same components as the shell, not a copy the way the SDDM theme is. It runs as the `greeter` user, which can't read `/home`, so it takes its settings from `$XDG_CONFIG_HOME/crux/settings.json` in a greeter-owned directory, and the wallpaper path in that copy points at a world-readable file. `Modules/Greeter/GreeterContext.qml` drives Quickshell's `Greetd` service: Enter starts a session for the selected user and answers the first secret prompt with the typed text, and any further prompt (a second factor) hands the field back to the user. `Greetd.launch(..., true)` quits the greeter once the session starts.

@@ -1,5 +1,17 @@
 [
   {
+    "id": "2026-12-framed",
+    "date": "December 2026",
+    "items": [
+      {
+        "symbol": "computer",
+        "title": "The bar frames your screen",
+        "text": "With Floating off, the bar is now one side of a thin frame with cut corners.",
+        "page": "bar/layout"
+      }
+    ]
+  },
+  {
     "id": "2026-12-settings",
     "date": "December 2026",
     "items": [

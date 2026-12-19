@@ -43,7 +43,7 @@ Item {
   }
 
   // In a grouped section the section draws the surface; this keeps only hover and the attention stroke.
-  readonly property bool grouped: Settings.isLoaded && Settings.data.bar.groupSections
+  readonly property bool grouped: Tokens.barBare
 
   Chamfer {
     anchors.fill: parent

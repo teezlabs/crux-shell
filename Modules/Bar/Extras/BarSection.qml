@@ -82,7 +82,7 @@ Item {
   }
 
   // Grouped-section plate: one surface behind the whole section, padded by groupPadding.
-  readonly property bool grouped: Settings.isLoaded && Settings.data.bar.groupSections && repeater.count > 0
+  readonly property bool grouped: Tokens.barBare && repeater.count > 0
   // Clamped to the bar's slack, or the plate is clipped by the bar window.
   readonly property real groupPadding: {
     sectionRoot._sizeVersion;
@@ -97,7 +97,7 @@ Item {
   readonly property real _groupMain: (sectionRoot.vertical ? sectionRoot.height : sectionRoot.width) - sectionRoot.trailingSize + sectionRoot.groupInset * 2
 
   Chamfer {
-    visible: sectionRoot.grouped && !Tokens.barPill
+    visible: sectionRoot.grouped && !Tokens.barPill && !Tokens.barFramed
     x: sectionRoot.vertical ? -sectionRoot.groupPadding : -sectionRoot.groupInset
     y: sectionRoot.vertical ? -sectionRoot.groupInset : -sectionRoot.groupPadding
     width: sectionRoot.vertical ? sectionRoot.width + sectionRoot.groupPadding * 2 : sectionRoot._groupMain

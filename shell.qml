@@ -354,6 +354,12 @@ ShellRoot {
         visible: root.shownOnThisScreen && Settings.isLoaded && !root.moving && !root.autoHide
       }
 
+      BarFrame {
+        targetScreen: root.screen
+        barPosition: root.barPosition
+        shown: Tokens.barFramed && root.shownOnThisScreen && !root.moving
+      }
+
       WlrLayershell.layer: WlrLayer.Top
       WlrLayershell.namespace: "crux-bar"
       // Auto-hide reserves no space; windows get the strip back while the bar is hidden.
@@ -407,7 +413,8 @@ ShellRoot {
         Rectangle {
           readonly property bool bordered: Settings.data.bar.showBorder
           readonly property real line: bordered ? Settings.data.bar.borderWidth : Tokens.borderPanel
-          visible: !Settings.data.bar.floating && (bordered || Tokens.barDocked)
+          // The frame draws this line when there is one.
+          visible: !Settings.data.bar.floating && !Tokens.barFramed && (bordered || Tokens.barDocked)
           x: root.barPosition === "left" ? parent.width - width : 0
           y: root.barPosition === "top" ? parent.height - height : 0
           width: root.barIsVertical ? line : parent.width

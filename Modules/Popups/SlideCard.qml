@@ -29,7 +29,7 @@ Item {
   // Floating (or no strip): the card stands off the bar by the bar's own margin, fully outlined.
   readonly property real barOffset: Tokens.barExtent + (root.joined ? -Tokens.borderPanel : Tokens.barMargin)
   // Keeps the card within a floating bar's ends.
-  readonly property real crossInset: Math.max(8, Tokens.barMargin)
+  readonly property real crossInset: Tokens.barFramed ? Tokens.frameThickness + Tokens.frameCut : Math.max(8, Tokens.barMargin)
 
   default property alias content: contentLayer.data
 
