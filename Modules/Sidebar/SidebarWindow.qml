@@ -155,7 +155,7 @@ PanelWindow {
     Rectangle {
       anchors.fill: parent
       color: Colors.alpha(Colors.surface, Tokens.panelOpacity)
-      border.color: Colors.outline
+      border.color: Settings.data.bar.showBorder ? Colors.barLine : Colors.outline
       border.width: Tokens.borderPanel
     }
 
@@ -219,9 +219,7 @@ PanelWindow {
             NPlate {
               anchors.fill: parent
               chamferSize: Tokens.chamferModule
-              fillColor: Colors.surfaceContainer
-              strokeColor: Colors.outline
-              strokeWidth: Tokens.borderModule
+              fillColor: Colors.surfaceContainerHigh
             }
 
             Image {
@@ -428,9 +426,7 @@ PanelWindow {
               // Spec §6.8: active gets a primary_container fill and a 2px primary underline.
               NPlate {
                 anchors.fill: parent
-                fillColor: cell.modelData.active ? Colors.primaryContainer : Colors.surfaceContainer
-                strokeColor: Colors.outlineVariant
-                strokeWidth: Tokens.borderModule
+                fillColor: cell.modelData.active ? Colors.primaryContainer : Colors.flatFill
               }
               Rectangle {
                 visible: cell.modelData.active

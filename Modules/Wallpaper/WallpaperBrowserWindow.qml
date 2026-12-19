@@ -334,10 +334,8 @@ NPanelWindow {
       anchors.fill: parent
       chamferSize: Tokens.chamferPanel
       fillColor: Colors.alpha(Colors.surface, Tokens.panelOpacity)
-      strokeColor: Colors.outline
+      strokeColor: Settings.data.bar.showBorder ? Colors.barLine : Colors.outline
       strokeWidth: Tokens.borderPanel
-      shadow: true
-      rimLight: true
     }
 
     MouseArea {
@@ -421,8 +419,8 @@ NPanelWindow {
 
           NPlate {
             anchors.fill: parent
-            fillColor: Colors.surface
-            strokeColor: searchInput.activeFocus ? Colors.primary : Colors.outline
+            fillColor: Colors.flatFill
+            strokeColor: searchInput.activeFocus ? Colors.primary : "transparent"
             strokeWidth: Tokens.borderModule
           }
 
@@ -592,8 +590,8 @@ NPanelWindow {
           height: 24
           NPlate {
             anchors.fill: parent
-            fillColor: Colors.surface
-            strokeColor: dirInput.activeFocus ? Colors.primary : Colors.outline
+            fillColor: Colors.flatFill
+            strokeColor: dirInput.activeFocus ? Colors.primary : "transparent"
             strokeWidth: Tokens.borderModule
           }
           TextInput {
@@ -727,7 +725,7 @@ NPanelWindow {
             NPlate {
               anchors.fill: parent
               fillColor: Colors.surfaceContainer
-              strokeColor: cell.selected ? Colors.primary : (cellHover.hovered ? Colors.alpha(Colors.primary, 0.5) : Colors.outline)
+              strokeColor: cell.selected ? Colors.primary : (cellHover.hovered ? Colors.alpha(Colors.primary, 0.5) : "transparent")
               strokeWidth: cell.selected ? 2 : Tokens.borderModule
             }
 
@@ -856,9 +854,7 @@ NPanelWindow {
             implicitHeight: 30
             NPlate {
               anchors.fill: parent
-              fillColor: parent.armed ? Colors.error : (deleteHover.hovered ? Colors.alpha(Colors.error, 0.16) : "transparent")
-              strokeColor: Colors.alpha(Colors.error, parent.armed ? 1 : 0.6)
-              strokeWidth: Tokens.borderModule
+              fillColor: parent.armed ? Colors.error : Colors.alpha(Colors.error, deleteHover.hovered ? 0.26 : 0.16)
             }
             NText {
               id: deleteLabel
