@@ -396,6 +396,7 @@ ShellRoot {
             anchors.margins: -Tokens.barBorderGrow
             chamferSize: Settings.data.bar.floating ? Tokens.chamferBarFloating : 0
             chamferExtra: Tokens.barBorderChamferExtra
+            fillCutExtra: Tokens.barBorderGrow / 2
             cutTopRight: Settings.data.bar.floating
             cutBottomLeft: Settings.data.bar.floating
             fillColor: Colors.alpha(Colors.surface, Settings.data.bar.barBackgroundOpacity)

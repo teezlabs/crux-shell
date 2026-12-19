@@ -183,6 +183,7 @@ Item {
     y: root.barBottom ? root.height - root.cardHeight : 0
     chamferSize: Tokens.chamferPanel
     chamferExtra: Tokens.barStrip ? Tokens.barBorderChamferExtra : 0
+    fillCutExtra: root._grow / 2
     // Cut only the far corners and skip the bar-side stroke, so the card grows out of the bar.
     cutTopLeft: root.barBottom || root.barRight
     cutTopRight: root.barBottom || root.barLeft
