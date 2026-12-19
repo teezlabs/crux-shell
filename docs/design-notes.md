@@ -941,7 +941,7 @@ The popup shows hand-written notes from `Assets/whats-new.json`, not GitHub's ge
 
 ## The docked bar
 
-With Floating off the bar takes ideas from Material: tonal layers in place of outlines, every section in its own block, a stretched workspace marker with no numbers, and popups as unoutlined sheets standing just off the bar. A frame around the screen (after noctalia) and a rail with numbered workspaces were both built on 2026-12-18 and dropped because the user preferred this.
+With Floating off the bar takes ideas from Material: tonal layers in place of outlines, every section in its own block, a stretched workspace marker with no numbers, and popups as unoutlined sheets flush against the bar, in its colour. A frame around the screen (after noctalia) and a rail with numbered workspaces were both built on 2026-12-18 and dropped because the user preferred this.
 
 ## The greetd greeter
 
