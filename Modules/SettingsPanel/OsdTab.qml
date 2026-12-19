@@ -19,7 +19,7 @@ NScrollView {
 
     SettingRow {
       label: "Enabled"
-      FlatToggle {
+      NToggle {
         checked: Settings.data.osd.enabled
         onToggled: checked => Settings.data.osd.enabled = checked
       }

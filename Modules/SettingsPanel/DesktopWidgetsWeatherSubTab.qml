@@ -18,7 +18,7 @@ NScrollView {
 
       SettingRow {
         label: "Show"
-        FlatToggle {
+        NToggle {
           checked: Settings.data.desktopWidgets.weatherEnabled
           onToggled: checked => Settings.data.desktopWidgets.weatherEnabled = checked
         }
@@ -26,7 +26,7 @@ NScrollView {
       SettingRow {
         label: "Card background"
         description: "Off draws it straight on the wallpaper"
-        FlatToggle {
+        NToggle {
           checked: Settings.data.desktopWidgets.weatherCard
           onToggled: checked => Settings.data.desktopWidgets.weatherCard = checked
         }

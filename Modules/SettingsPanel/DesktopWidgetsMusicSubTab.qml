@@ -19,7 +19,7 @@ NScrollView {
 
       SettingRow {
         label: "Show"
-        FlatToggle {
+        NToggle {
           checked: Settings.data.desktopWidgets.mediaEnabled
           onToggled: checked => Settings.data.desktopWidgets.mediaEnabled = checked
         }
@@ -27,7 +27,7 @@ NScrollView {
       SettingRow {
         label: "Card background"
         description: "Off draws it straight on the wallpaper"
-        FlatToggle {
+        NToggle {
           checked: Settings.data.desktopWidgets.mediaCard
           onToggled: checked => Settings.data.desktopWidgets.mediaCard = checked
         }

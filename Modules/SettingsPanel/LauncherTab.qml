@@ -19,7 +19,7 @@ NScrollView {
 
     SettingRow {
       label: "Fuzzy matching"
-      FlatToggle {
+      NToggle {
         checked: Settings.data.launcher.fuzzyMatch
         onToggled: checked => Settings.data.launcher.fuzzyMatch = checked
       }
@@ -32,7 +32,7 @@ NScrollView {
 
     SettingRow {
       label: "Sort by most used"
-      FlatToggle {
+      NToggle {
         checked: Settings.data.launcher.sortByMostUsed
         onToggled: checked => Settings.data.launcher.sortByMostUsed = checked
       }
@@ -59,7 +59,7 @@ NScrollView {
     SettingRow {
       label: "Run-command prefix"
 
-      FlatTextInput {
+      NTextInput {
         id: prefixInput
         Layout.preferredWidth: 80
         height: 28
@@ -79,7 +79,7 @@ NScrollView {
     SettingRow {
       label: "SSH prefix"
 
-      FlatTextInput {
+      NTextInput {
         Layout.preferredWidth: 80
         Layout.minimumWidth: 80
         Layout.maximumWidth: 80
@@ -100,7 +100,7 @@ NScrollView {
     SettingRow {
       label: "SSH terminal"
 
-      FlatTextInput {
+      NTextInput {
         Layout.preferredWidth: 160
         Layout.minimumWidth: 160
         Layout.maximumWidth: 160
@@ -121,7 +121,7 @@ NScrollView {
     SettingRow {
       label: "Web search prefix"
 
-      FlatTextInput {
+      NTextInput {
         Layout.preferredWidth: 80
         Layout.minimumWidth: 80
         Layout.maximumWidth: 80
@@ -142,7 +142,7 @@ NScrollView {
     SettingRow {
       label: "Search URL"
 
-      FlatTextInput {
+      NTextInput {
         Layout.preferredWidth: 260
         Layout.minimumWidth: 260
         Layout.maximumWidth: 260

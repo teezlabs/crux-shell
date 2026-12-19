@@ -19,7 +19,7 @@ NScrollView {
     SettingRow {
       label: "Font family"
 
-      FlatComboBox {
+      NComboBox {
         Layout.preferredWidth: 200
         height: 28
         searchable: true
@@ -41,7 +41,7 @@ NScrollView {
     SettingRow {
       label: "Monospaced font"
 
-      FlatComboBox {
+      NComboBox {
         Layout.preferredWidth: 200
         height: 28
         searchable: true
@@ -64,7 +64,7 @@ NScrollView {
     SettingRow {
       label: "Avatar image"
 
-      FlatTextInput {
+      NTextInput {
         id: avatarInput
         Layout.fillWidth: true
         height: 28
@@ -100,7 +100,7 @@ NScrollView {
     SettingRow {
       label: "Chamfer windows"
 
-      FlatToggle {
+      NToggle {
         checked: Settings.data.windowCorners.enabled
         onToggled: checked => Settings.data.windowCorners.enabled = checked
       }

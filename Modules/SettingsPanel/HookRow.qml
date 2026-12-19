@@ -47,7 +47,7 @@ RowLayout {
     }
   }
 
-  FlatButton {
+  NButton {
     height: 26
     implicitWidth: 48
     text: root.value ? "EDIT" : "SET"

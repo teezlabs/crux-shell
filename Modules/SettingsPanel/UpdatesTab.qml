@@ -17,7 +17,7 @@ NScrollView {
 
       SettingRow {
         label: "Hide when 0"
-        FlatToggle {
+        NToggle {
           checked: Settings.data.updates.hideOnZero
           onToggled: checked => Settings.data.updates.hideOnZero = checked
         }
@@ -51,7 +51,7 @@ NScrollView {
           color: Colors.hintText
           size: NText.Size.Caption
         }
-        FlatTextInput {
+        NTextInput {
           Layout.fillWidth: true
           height: 28
           text: Settings.data.updates.terminalCommand
@@ -69,7 +69,7 @@ NScrollView {
           color: Colors.hintText
           size: NText.Size.Caption
         }
-        FlatTextInput {
+        NTextInput {
           Layout.fillWidth: true
           height: 28
           placeholderText: "checkupdates | wc -l"
@@ -88,7 +88,7 @@ NScrollView {
           color: Colors.hintText
           size: NText.Size.Caption
         }
-        FlatTextInput {
+        NTextInput {
           Layout.fillWidth: true
           height: 28
           placeholderText: "yay -Syu"

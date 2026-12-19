@@ -24,7 +24,7 @@ NScrollView {
         label: "Hosts"
         description: "name=address, separated by commas"
 
-        FlatTextInput {
+        NTextInput {
           Layout.fillWidth: true
           height: 28
           text: (root.conf.hosts || []).join(", ")
@@ -39,7 +39,7 @@ NScrollView {
         label: "Dashboard"
         description: "Opened by DASHBOARD on the card"
 
-        FlatTextInput {
+        NTextInput {
           Layout.fillWidth: true
           height: 28
           text: root.conf.dashboardUrl || ""

@@ -39,7 +39,7 @@ NScrollView {
 
     SettingRow {
       label: "Overdrive"
-      FlatToggle {
+      NToggle {
         checked: Settings.data.audio.volumeOverdrive
         onToggled: checked => Settings.data.audio.volumeOverdrive = checked
       }

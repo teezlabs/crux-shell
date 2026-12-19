@@ -154,11 +154,11 @@ NScrollView {
           Layout.fillWidth: true
         }
 
-        FlatButton {
+        NButton {
           text: "Wallpaper"
           onClicked: root.navigate("look", "library")
         }
-        FlatButton {
+        NButton {
           text: "Colors"
           onClicked: root.navigate("look", "presets")
         }
@@ -170,7 +170,7 @@ NScrollView {
 
       SettingRow {
         label: "Dark mode"
-        FlatToggle {
+        NToggle {
           checked: Matugen.darkMode
           onToggled: checked => Matugen.setDarkMode(checked)
         }
@@ -178,7 +178,7 @@ NScrollView {
 
       SettingRow {
         label: "Do not disturb"
-        FlatToggle {
+        NToggle {
           checked: Settings.data.notifications.doNotDisturb
           onToggled: checked => Settings.data.notifications.doNotDisturb = checked
         }
@@ -186,7 +186,7 @@ NScrollView {
 
       SettingRow {
         label: "Floating bar"
-        FlatToggle {
+        NToggle {
           checked: Settings.data.bar.floating
           onToggled: checked => Settings.data.bar.floating = checked
         }
@@ -251,7 +251,7 @@ NScrollView {
             }
           ]
 
-          delegate: FlatButton {
+          delegate: NButton {
             required property var modelData
             // Equal preferred widths so the three columns split the row evenly.
             Layout.preferredWidth: 1
@@ -270,20 +270,20 @@ NScrollView {
       RowLayout {
         spacing: Tokens.spaceMd
 
-        FlatButton {
+        NButton {
           text: "Restart crux"
           variant: "accent"
           onClicked: Quickshell.execDetached([Quickshell.shellDir + "/bin/crux-restart"])
         }
-        FlatButton {
+        NButton {
           text: "What's new"
           onClicked: root.openWhatsNew()
         }
-        FlatButton {
+        NButton {
           text: "GitHub"
           onClicked: Qt.openUrlExternally(root.repoUrl)
         }
-        FlatButton {
+        NButton {
           text: "Report an issue"
           onClicked: Qt.openUrlExternally(root.repoUrl + "/issues/new")
         }

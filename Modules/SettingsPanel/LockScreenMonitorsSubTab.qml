@@ -29,7 +29,7 @@ NScrollView {
           readonly property bool enabled_: Settings.data.lockScreen.monitors.length === 0 || Settings.data.lockScreen.monitors.includes(modelData.name)
           spacing: 10
 
-          FlatToggle {
+          NToggle {
             checked: parent.enabled_
             onToggled: {
               var list = Settings.data.lockScreen.monitors.slice();

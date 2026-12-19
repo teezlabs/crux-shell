@@ -24,7 +24,7 @@ Read this before adding a setting or touching the settings panel.
 ## Look
 
 - The panel matches the bar: one `Colors.barSurface` surface with one outline. No cards or outlines inside it
-- Use the `Flat*` controls from `Controls/` (`FlatToggle`, `FlatButton`, `FlatTextInput`, `FlatSlider`, `FlatComboBox`), and `Colors.flatFill`, `flatHover` and `flatActive` for anything custom. The open page in the sidebar is a filled cell, like the bar's focused workspace. An outline means keyboard focus, or a shape the user is editing
+- Use the `N*` controls from `Widgets/` (`NToggle`, `NButton`, `NTextInput`, `NComboBox`, `NValueSlider`, `NSegmented`); they have one look everywhere
 - Ordered lists use `Controls/DragTiles.qml`, never up/down buttons. Grids that share a `DragTiles.Group` take each other's tiles
 - Text has three sizes: `BodyLg` for names and values, `Body` for descriptions (in `Colors.hintText`, not `labelText`), `Caption` for small labels. `SettingRow` uses the size to tell a trailing description from a readout
 - Accent color marks the open page, section titles and what's on

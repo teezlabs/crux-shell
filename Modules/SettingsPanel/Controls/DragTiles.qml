@@ -232,7 +232,7 @@ Item {
           color: hovered ? Colors.error : Colors.hintText
           onClicked: Qt.callLater(root.removed, tile.index)
         }
-        FlatToggle {
+        NToggle {
           visible: root.toggles && !tile.modelData.fixed
           checked: !!tile.modelData.on
           onToggled: checked => Qt.callLater(root.toggled, tile.index, checked)
@@ -255,7 +255,7 @@ Item {
     }
   }
 
-  FlatComboBox {
+  NComboBox {
     id: adder
     visible: root.addModel.length > 0 && !root.foreignOver
     x: root.slotX(root.count)

@@ -25,7 +25,7 @@ NScrollView {
       label: "Bridge IP"
       visible: !HueBridge.paired
 
-      FlatTextInput {
+      NTextInput {
         id: ipInput
         Layout.fillWidth: true
         height: 28

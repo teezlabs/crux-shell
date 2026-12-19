@@ -33,12 +33,12 @@ NScrollView {
         label: entry.label
         description: entry.description
 
-        FlatButton {
+        NButton {
           visible: Plugins.has(modelData, "settings")
           text: "Settings"
           onClicked: root.navigate("plugins", "plugin:" + modelData)
         }
-        FlatToggle {
+        NToggle {
           checked: Plugins.isEnabled(modelData)
           onToggled: checked => Plugins.setEnabled(modelData, checked)
         }
@@ -62,7 +62,7 @@ NScrollView {
         Layout.fillWidth: true
       }
 
-      FlatButton {
+      NButton {
         height: 28
         text: "Rescan"
         onClicked: Plugins.rescan()
@@ -124,7 +124,7 @@ NScrollView {
             }
 
             // Its background service; everything else runs only when used.
-            FlatToggle {
+            NToggle {
               visible: !row.entry.error && row.entry.slots.indexOf("service") !== -1
               checked: Plugins.isEnabled(row.modelData)
               onToggled: checked => Plugins.setEnabled(row.modelData, checked)

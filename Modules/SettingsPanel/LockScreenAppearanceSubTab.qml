@@ -19,7 +19,7 @@ NScrollView {
     SettingRow {
       label: "Time format"
 
-      FlatTextInput {
+      NTextInput {
         id: clockInput
         Layout.preferredWidth: 160
         height: 28
@@ -37,7 +37,7 @@ NScrollView {
     SettingRow {
       label: "Date format"
 
-      FlatTextInput {
+      NTextInput {
         id: dateInput
         Layout.preferredWidth: 220
         height: 28
@@ -52,7 +52,7 @@ NScrollView {
 
     SettingRow {
       label: "Custom wallpaper"
-      FlatToggle {
+      NToggle {
         checked: Settings.data.lockScreen.useCustomWallpaper
         onToggled: checked => Settings.data.lockScreen.useCustomWallpaper = checked
       }
@@ -67,7 +67,7 @@ NScrollView {
       visible: Settings.data.lockScreen.useCustomWallpaper
       label: "Image path"
 
-      FlatTextInput {
+      NTextInput {
         id: wpInput
         Layout.fillWidth: true
         height: 28
@@ -108,35 +108,35 @@ NScrollView {
 
     SettingRow {
       label: "Network"
-      FlatToggle {
+      NToggle {
         checked: Settings.data.lockScreen.showNetwork
         onToggled: checked => Settings.data.lockScreen.showNetwork = checked
       }
     }
     SettingRow {
       label: "Battery"
-      FlatToggle {
+      NToggle {
         checked: Settings.data.lockScreen.showBattery
         onToggled: checked => Settings.data.lockScreen.showBattery = checked
       }
     }
     SettingRow {
       label: "Volume"
-      FlatToggle {
+      NToggle {
         checked: Settings.data.lockScreen.showVolume
         onToggled: checked => Settings.data.lockScreen.showVolume = checked
       }
     }
     SettingRow {
       label: "Notifications"
-      FlatToggle {
+      NToggle {
         checked: Settings.data.lockScreen.showNotifications
         onToggled: checked => Settings.data.lockScreen.showNotifications = checked
       }
     }
     SettingRow {
       label: "Now playing"
-      FlatToggle {
+      NToggle {
         checked: Settings.data.lockScreen.showMediaControls
         onToggled: checked => Settings.data.lockScreen.showMediaControls = checked
       }

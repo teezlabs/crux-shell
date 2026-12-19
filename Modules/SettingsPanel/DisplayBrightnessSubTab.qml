@@ -31,7 +31,7 @@ NScrollView {
 
     SettingRow {
       label: "Enforce minimum"
-      FlatToggle {
+      NToggle {
         checked: Settings.data.brightness.enforceMinimum
         onToggled: checked => Settings.data.brightness.enforceMinimum = checked
       }

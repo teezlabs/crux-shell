@@ -29,7 +29,7 @@ NScrollView {
           Layout.fillWidth: true
         }
 
-        FlatButton {
+        NButton {
           height: 28
           text: "Refresh"
           onClicked: Plugins.refreshAvailable()

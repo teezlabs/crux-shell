@@ -19,7 +19,7 @@ NScrollView {
     SettingRow {
       label: "Time format"
 
-      FlatTextInput {
+      NTextInput {
         id: barClockInput
         Layout.preferredWidth: 160
         height: 28
@@ -37,7 +37,7 @@ NScrollView {
     SettingRow {
       label: "Date format"
 
-      FlatTextInput {
+      NTextInput {
         id: barDateInput
         Layout.preferredWidth: 160
         height: 28

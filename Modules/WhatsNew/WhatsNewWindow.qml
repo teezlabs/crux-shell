@@ -177,7 +177,7 @@ NPanelWindow {
         Layout.fillWidth: true
         spacing: Tokens.spaceMd
 
-        FlatButton {
+        NButton {
           text: "All releases"
           onClicked: {
             root.visible = false;
@@ -187,7 +187,7 @@ NPanelWindow {
         Item {
           Layout.fillWidth: true
         }
-        FlatButton {
+        NButton {
           text: "Got it"
           variant: "accent"
           onClicked: root.visible = false

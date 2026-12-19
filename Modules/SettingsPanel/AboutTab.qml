@@ -135,7 +135,7 @@ NScrollView {
       }
     }
 
-    FlatButton {
+    NButton {
       text: "What's new"
       onClicked: root.openWhatsNew()
     }

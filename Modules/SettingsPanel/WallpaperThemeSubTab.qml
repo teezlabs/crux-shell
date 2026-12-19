@@ -23,7 +23,7 @@ NScrollView {
 
       SettingRow {
         label: "Auto-theme"
-        FlatToggle {
+        NToggle {
           checked: Settings.data.wallpaper.autoTheme
           onToggled: checked => Settings.data.wallpaper.autoTheme = checked
         }
@@ -132,13 +132,13 @@ NScrollView {
       RowLayout {
         spacing: 10
 
-        FlatButton {
+        NButton {
           enabled: Settings.data.wallpaper.path !== "" && !Matugen.running
           text: Matugen.running ? "Generating…" : "Regenerate colors now"
           onClicked: Matugen.generateFrom(Settings.data.wallpaper.path)
         }
 
-        FlatButton {
+        NButton {
           enabled: Settings.data.wallpaper.path !== "" && !Matugen.running
           text: "Cycle color (" + Settings.data.wallpaper.matugenColorIndex + "/4)"
           onClicked: Matugen.cycleColorIndex()

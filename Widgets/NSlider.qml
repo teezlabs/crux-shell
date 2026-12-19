@@ -1,7 +1,7 @@
 import QtQuick
 import qs.Commons
 
-// Flat track, primary fill and a tick thumb; continuous, since settings ranges don't suit SegMeter cells.
+// Material slider: a thick track split around a bar handle; continuous, since settings ranges don't suit SegMeter cells.
 Item {
   id: root
 
@@ -9,11 +9,10 @@ Item {
   property real to: 1
   property real value: 0
   property real stepSize: 0
-  property bool flat: false
   signal moved(real value)
 
   implicitWidth: 200
-  implicitHeight: 18
+  implicitHeight: 20
 
   readonly property real _ratio: root.to > root.from ? Math.max(0, Math.min(1, (root.value - root.from) / (root.to - root.from))) : 0
 
@@ -27,27 +26,30 @@ Item {
     root.moved(raw);
   }
 
-  Rectangle {
-    id: track
+  Chamfer {
     anchors.verticalCenter: parent.verticalCenter
-    width: parent.width
-    height: root.flat ? 2 : 4
-    color: root.flat ? Colors.flatHover : Colors.surfaceContainerHigh
-    border.color: Colors.outline
-    border.width: root.flat ? 0 : Tokens.borderModule
-
-    Rectangle {
-      width: parent.width * root._ratio
-      height: parent.height
-      color: Colors.primary
-    }
+    width: Math.max(0, thumb.x - 4)
+    height: 8
+    visible: width > 2
+    chamferSize: Tokens.chamferModule / 2
+    cutBottomLeft: true
+    fillColor: Colors.primary
+  }
+  Chamfer {
+    anchors.verticalCenter: parent.verticalCenter
+    x: thumb.x + thumb.width + 4
+    width: Math.max(0, root.width - x)
+    height: 8
+    visible: width > 2
+    chamferSize: Tokens.chamferModule / 2
+    cutTopRight: true
+    fillColor: Colors.flatHover
   }
 
   Rectangle {
     id: thumb
-    width: 2
-    height: 14
-    anchors.verticalCenter: parent.verticalCenter
+    width: 4
+    height: parent.height
     x: root._ratio * (root.width - width)
     color: Colors.primary
   }

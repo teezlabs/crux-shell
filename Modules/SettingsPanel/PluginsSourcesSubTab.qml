@@ -197,7 +197,7 @@ NScrollView {
                 }
               }
 
-              FlatToggle {
+              NToggle {
                 checked: srcRow.modelData.enabled !== false
                 onToggled: checked => {
                   var list = Settings.data.plugins.sources.slice();

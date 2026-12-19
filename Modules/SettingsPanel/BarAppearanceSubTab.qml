@@ -19,13 +19,13 @@ NScrollView {
       SettingRow {
         label: "Border"
         description: Settings.data.bar.showBackground ? "" : "Needs the background on"
-        FlatToggle {
+        NToggle {
           enabled: Settings.data.bar.showBackground
           opacity: enabled ? 1 : 0.4
           checked: Settings.data.bar.showBorder
           onToggled: checked => Settings.data.bar.showBorder = checked
         }
-        FlatSlider {
+        NSlider {
           Layout.preferredWidth: 140
           Layout.leftMargin: 10
           enabled: Settings.data.bar.showBorder && Settings.data.bar.showBackground
@@ -46,7 +46,7 @@ NScrollView {
 
       SettingRow {
         label: "Auto-hide"
-        FlatToggle {
+        NToggle {
           checked: Settings.data.bar.autoHide
           onToggled: checked => Settings.data.bar.autoHide = checked
         }
@@ -79,11 +79,11 @@ NScrollView {
 
       SettingRow {
         label: "Background"
-        FlatToggle {
+        NToggle {
           checked: Settings.data.bar.showBackground
           onToggled: checked => Settings.data.bar.showBackground = checked
         }
-        FlatSlider {
+        NSlider {
           Layout.preferredWidth: 140
           Layout.leftMargin: 10
           enabled: Settings.data.bar.showBackground
@@ -104,7 +104,7 @@ NScrollView {
 
       SettingRow {
         label: "Module opacity"
-        FlatSlider {
+        NSlider {
           Layout.preferredWidth: 140
           from: 0.1
           to: 1

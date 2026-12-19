@@ -51,7 +51,7 @@ NScrollView {
           Layout.fillWidth: true
           spacing: 10
 
-          FlatTextInput {
+          NTextInput {
             id: dirInput
             Layout.fillWidth: true
             height: 28
@@ -139,7 +139,7 @@ NScrollView {
 
       SettingRow {
         label: "Close on select"
-        FlatToggle {
+        NToggle {
           checked: Settings.data.wallpaper.closeOnSelect
           onToggled: checked => Settings.data.wallpaper.closeOnSelect = checked
         }
@@ -156,7 +156,7 @@ NScrollView {
 
       SettingRow {
         label: "Auto-cycle"
-        FlatToggle {
+        NToggle {
           checked: Settings.data.wallpaper.autoCycle
           onToggled: checked => Settings.data.wallpaper.autoCycle = checked
         }
@@ -189,7 +189,7 @@ NScrollView {
           }
         }
 
-        FlatSlider {
+        NSlider {
           Layout.fillWidth: true
           from: 1
           to: 240
@@ -325,7 +325,7 @@ NScrollView {
           }
         }
 
-        FlatSlider {
+        NSlider {
           Layout.fillWidth: true
           from: 200
           to: 2000
@@ -355,7 +355,7 @@ NScrollView {
           }
         }
 
-        FlatSlider {
+        NSlider {
           Layout.fillWidth: true
           from: 0
           to: 0.3

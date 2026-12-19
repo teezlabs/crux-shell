@@ -24,7 +24,7 @@ NScrollView {
     SettingRow {
       label: "Discoverable"
       enabled: !!root.btAdapter
-      FlatToggle {
+      NToggle {
         checked: !!(root.btAdapter && root.btAdapter.discoverable)
         onToggled: checked => {
           if (root.btAdapter)
@@ -40,7 +40,7 @@ NScrollView {
 
     SettingRow {
       label: "Hide unnamed devices"
-      FlatToggle {
+      NToggle {
         checked: Settings.data.bluetooth.hideUnnamedDevices
         onToggled: checked => Settings.data.bluetooth.hideUnnamedDevices = checked
       }

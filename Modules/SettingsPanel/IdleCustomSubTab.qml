@@ -245,7 +245,7 @@ NScrollView {
         }
       }
 
-      FlatButton {
+      NButton {
         height: 28
         text: "+ ADD COMMAND"
         textSize: NText.Size.Caption

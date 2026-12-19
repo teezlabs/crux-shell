@@ -19,7 +19,7 @@ NScrollView {
 
     SettingRow {
       label: "Enabled"
-      FlatToggle {
+      NToggle {
         checked: Settings.data.idle.enabled
         onToggled: checked => Settings.data.idle.enabled = checked
       }

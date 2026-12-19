@@ -132,7 +132,7 @@ NScrollView {
 
       SettingRow {
         label: "Group sections"
-        FlatToggle {
+        NToggle {
           // A bar background always groups.
           enabled: !Settings.data.bar.showBackground
           opacity: enabled ? 1 : 0.4
@@ -148,7 +148,7 @@ NScrollView {
 
       SettingRow {
         label: "Floating"
-        FlatToggle {
+        NToggle {
           checked: Settings.data.bar.floating
           onToggled: checked => Settings.data.bar.floating = checked
         }
