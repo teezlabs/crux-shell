@@ -317,7 +317,7 @@ ShellRoot {
       readonly property bool screenIsPortrait: screen.height > screen.width
       // docs/design-notes.md, "Portrait-monitor bar"; only widgets confirmed safe use it.
       readonly property bool contentVertical: barIsVertical || screenIsPortrait
-      readonly property int effectiveThickness: Tokens.barThickness
+      readonly property int effectiveThickness: Settings.data.bar.thickness
       readonly property bool autoHide: Settings.data.bar.autoHide
       readonly property bool shownOnThisScreen: Settings.data.bar.monitors.length === 0 || Settings.data.bar.monitors.includes(screen.name)
       property bool hovered: false
@@ -385,7 +385,7 @@ ShellRoot {
           chamferSize: Settings.data.bar.floating ? Tokens.chamferBarFloating : 0
           cutTopRight: Settings.data.bar.floating
           cutBottomLeft: Settings.data.bar.floating
-          fillColor: Colors.alpha(Tokens.barBlocks ? Colors.surface : Colors.barSurface, Settings.data.bar.barBackgroundOpacity)
+          fillColor: Colors.alpha(Tokens.barDocked ? Colors.surface : Colors.barSurface, Settings.data.bar.barBackgroundOpacity)
           strokeColor: Tokens.barPill ? Colors.outline : "transparent"
           strokeWidth: Tokens.borderPanel
         }

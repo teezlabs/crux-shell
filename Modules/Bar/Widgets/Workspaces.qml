@@ -135,7 +135,7 @@ Item {
       flow: root.vertical ? Grid.TopToBottom : Grid.LeftToRight
       rows: root.vertical ? 1000 : 1
       columns: root.vertical ? 1 : 1000
-      spacing: Tokens.barBlocks ? Tokens.spaceSm : Tokens.barRail ? Tokens.spaceXs : 0
+      spacing: Tokens.barDocked ? Tokens.spaceSm : 0
 
       Repeater {
         model: root.wsModel
@@ -149,8 +149,8 @@ Item {
           required property bool shown
           required property int index
 
-          // Containers look: a stretched marker stands for the current workspace, with no numbers.
-          property int longSide: Tokens.barBlocks ? (cell.active ? 34 : 14) : 28
+          // Docked: a stretched marker stands for the current workspace, with no numbers.
+          property int longSide: Tokens.barDocked ? (cell.active ? 34 : 14) : 28
           readonly property int shortSide: Tokens.barModuleHeight - (Tokens.barDocked ? 10 : 8)
           readonly property bool classic: !Tokens.barDocked
 
@@ -161,18 +161,9 @@ Item {
             }
           }
 
-          // Rail: a filled marker.
-          Chamfer {
-            anchors.fill: parent
-            visible: Tokens.barRail && cell.active
-            chamferSize: Tokens.chamferGroupedCell
-            cutTopRight: true
-            cutBottomLeft: true
-            fillColor: Colors.primary
-          }
           Chamfer {
             anchors.centerIn: parent
-            visible: Tokens.barBlocks
+            visible: Tokens.barDocked
             width: root.vertical ? 10 : parent.width
             height: root.vertical ? parent.height : 10
             chamferSize: 3
@@ -243,9 +234,9 @@ Item {
           NText {
             tracking: true
             anchors.centerIn: parent
-            visible: !Tokens.barBlocks
+            visible: !Tokens.barDocked
             text: String(cell.wsId)
-            color: cell.active && Tokens.barRail ? Colors.primaryText : cell.active ? Colors.primaryContainerText : (cell.shown ? Colors.primary : (cell.occupied ? Colors.surfaceText : Colors.disabledText))
+            color: cell.active ? Colors.primaryContainerText : (cell.shown ? Colors.primary : (cell.occupied ? Colors.surfaceText : Colors.disabledText))
             font.weight: cell.shown ? Font.DemiBold : tierWeight
           }
 

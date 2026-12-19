@@ -7,7 +7,7 @@
       {
         "symbol": "computer",
         "title": "A new docked bar",
-        "text": "With Floating off, pick Rail or Containers under Bar, Position & size.",
+        "text": "With Floating off, each group of widgets sits in its own block and a long marker shows your workspace.",
         "page": "bar/layout"
       }
     ]
