@@ -224,7 +224,7 @@ NPanelWindow {
       cutBottomLeft: true
       cutBottomRight: false
       fillColor: Colors.alpha(Colors.surface, Tokens.panelOpacity)
-      strokeColor: Settings.data.bar.showBorder ? Colors.barLine : Colors.outline
+      strokeColor: Colors.panelLine
       strokeWidth: Tokens.borderPanel
       shadow: true
       rimLight: true

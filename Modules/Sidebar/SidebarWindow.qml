@@ -155,7 +155,7 @@ PanelWindow {
     Rectangle {
       anchors.fill: parent
       color: Colors.alpha(Colors.surface, Tokens.panelOpacity)
-      border.color: Settings.data.bar.showBorder ? Colors.barLine : Colors.outline
+      border.color: Colors.panelLine
       border.width: Tokens.borderPanel
     }
 

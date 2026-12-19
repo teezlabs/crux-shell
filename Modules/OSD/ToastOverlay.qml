@@ -114,7 +114,7 @@ PanelWindow {
       cutTopLeft: true
       cutBottomRight: true
       fillColor: Colors.alpha(Colors.surfaceContainerHigh, Tokens.panelOpacity)
-      strokeColor: Colors.outlineVariant
+      strokeColor: Colors.panelLine
       strokeWidth: Tokens.borderModule
     }
 

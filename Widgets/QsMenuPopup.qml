@@ -74,7 +74,7 @@ PanelWindow {
       anchors.fill: parent
       chamferSize: Tokens.chamferPanel
       fillColor: Colors.alpha(Colors.surface, Tokens.panelOpacity)
-      strokeColor: Colors.outline
+      strokeColor: Colors.panelLine
       strokeWidth: Tokens.borderPanel
     }
 

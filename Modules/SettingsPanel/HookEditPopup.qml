@@ -70,7 +70,7 @@ PanelWindow {
       anchors.fill: parent
       chamferSize: Tokens.chamferPanel
       fillColor: Colors.alpha(Colors.surface, Tokens.panelOpacity)
-      strokeColor: Colors.outline
+      strokeColor: Colors.panelLine
       strokeWidth: Tokens.borderPanel
     }
 
@@ -140,7 +140,7 @@ PanelWindow {
           NPlate {
             anchors.fill: parent
             fillColor: testHover.hovered ? Colors.surfaceContainerHigh : Colors.surfaceContainer
-            strokeColor: Colors.outline
+            strokeColor: "transparent"
             strokeWidth: Tokens.borderModule
           }
 
@@ -174,7 +174,7 @@ PanelWindow {
           NPlate {
             anchors.fill: parent
             fillColor: Colors.surfaceContainer
-            strokeColor: Colors.outline
+            strokeColor: "transparent"
             strokeWidth: Tokens.borderModule
           }
 

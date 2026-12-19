@@ -242,7 +242,7 @@ NPanelWindow {
       anchors.fill: parent
       chamferSize: Tokens.chamferPanel
       fillColor: Colors.alpha(Colors.barSurface, Tokens.panelOpacity)
-      strokeColor: Colors.outline
+      strokeColor: Colors.panelLine
       strokeWidth: Tokens.borderPanel
       shadow: true
       rimLight: true

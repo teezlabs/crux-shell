@@ -135,7 +135,7 @@ NScrollView {
               Layout.preferredWidth: 56
               Layout.preferredHeight: 32
               fillColor: modelData.color
-              strokeColor: Colors.outline
+              strokeColor: "transparent"
               strokeWidth: Tokens.borderModule
             }
             NText {

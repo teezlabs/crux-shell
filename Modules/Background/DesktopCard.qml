@@ -71,7 +71,7 @@ Item {
       cutBottomLeft: root.cutBottomLeft
       cutBottomRight: root.cutBottomRight
       fillColor: Colors.alpha(Colors.surface, Tokens.panelOpacity)
-      strokeColor: Colors.outline
+      strokeColor: Colors.panelLine
       strokeWidth: Tokens.borderPanel
     }
 

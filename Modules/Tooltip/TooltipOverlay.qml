@@ -92,7 +92,7 @@ PanelWindow {
     NPlate {
       anchors.fill: parent
       fillColor: Colors.alpha(Colors.surfaceContainerHigh, Tokens.panelOpacity)
-      strokeColor: Colors.outlineVariant
+      strokeColor: Colors.panelLine
       strokeWidth: Tokens.borderModule
     }
 
