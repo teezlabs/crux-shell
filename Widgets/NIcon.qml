@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Widgets
 import qs.Commons
+import "../Commons/PixelIcons.js" as PixelIcons
 
 // Icon-theme glyph recoloured to `color` (docs/design-notes.md, "Icons").
 Item {
@@ -43,6 +44,9 @@ Item {
         return root.source;
       if (root.iconName === "")
         return "";
+      const pixel = Settings.data.ui.pixelIcons ? PixelIcons.map[root.iconName] : undefined;
+      if (pixel !== undefined)
+        return Qt.resolvedUrl("../Assets/Icons/pixora/" + pixel + "/" + root.iconName + ".svg");
       return root.fallbackIconName !== "" ? Quickshell.iconPath(root.iconName, root.fallbackIconName) : Quickshell.iconPath(root.iconName);
     }
     visible: source !== ""

@@ -62,6 +62,16 @@ NScrollView {
     }
 
     SettingRow {
+      label: "Pixel icons"
+      description: "The bundled Pixora set for apps in the launcher and elsewhere, ahead of your icon theme"
+
+      NToggle {
+        checked: Settings.data.ui.pixelIcons
+        onToggled: checked => Settings.data.ui.pixelIcons = checked
+      }
+    }
+
+    SettingRow {
       label: "UI scale"
 
       NValueSlider {

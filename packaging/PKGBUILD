@@ -5,7 +5,7 @@ pkgrel=1
 pkgdesc="A personal QuickShell desktop shell for Hyprland"
 arch=('any')
 url="https://github.com/teezlabs/crux-shell"
-license=('MIT')
+license=('MIT' 'CC-BY-4.0')  # CC-BY-4.0: the bundled Pixora icons
 depends=(
   'quickshell'
   'matugen'

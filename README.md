@@ -161,3 +161,7 @@ Bug reports and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBU
 <sub>made with ~~Claude~~ love</sub>
 
 </div>
+
+## Credits
+
+- Pixel icons: [Pixora](https://github.com/tsora1603/pixora-icons) by tsora1603, built on [Tux on Pixels](https://github.com/maxtron95/tuxonpixels-icon-theme) by maxtron95. Licensed [CC BY 4.0](Assets/Icons/pixora/LICENSE.md). App logos belong to their owners.

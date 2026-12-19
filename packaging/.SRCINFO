@@ -5,6 +5,7 @@ pkgbase = crux-shell-git
 	url = https://github.com/teezlabs/crux-shell
 	arch = any
 	license = MIT
+	license = CC-BY-4.0
 	depends = quickshell
 	depends = matugen
 	depends = brightnessctl
