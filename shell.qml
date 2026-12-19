@@ -408,13 +408,12 @@ ShellRoot {
         Rectangle {
           readonly property bool bordered: Settings.data.bar.showBorder
           readonly property real line: bordered ? Settings.data.bar.borderWidth : Tokens.borderPanel
-          // A docked strip has no line; its tone sets it apart.
-          visible: !Settings.data.bar.floating && bordered && !Tokens.barDocked
+          visible: !Settings.data.bar.floating && bordered
           x: root.barPosition === "left" ? parent.width - width : 0
           y: root.barPosition === "top" ? parent.height - height : 0
           width: root.barIsVertical ? line : parent.width
           height: root.barIsVertical ? parent.height : line
-          color: Colors.alpha(Colors.primary, 0.32)
+          color: Colors.barLine
         }
 
         // Modules keep the configured thickness, centred in the strip that joinGap widens.

@@ -26,8 +26,8 @@ Item {
 
   // Floating pill: the card overlaps the bar's inner edge so the two outlines join.
   readonly property bool joined: Tokens.barPill
-  // Docked: flush against the strip. Floating without a pill: off the bar by its own margin.
-  readonly property real barOffset: Tokens.barExtent + (root.joined ? -Tokens.borderPanel : Tokens.barDocked ? -Tokens.barJoinGap : Tokens.barMargin)
+  // Docked: against the strip, covering its line so the outlines join. Floating without a pill: off the bar by its own margin.
+  readonly property real barOffset: Tokens.barExtent + (root.joined ? -Tokens.borderPanel : Tokens.barDocked ? (Settings.data.bar.showBorder ? -Settings.data.bar.borderWidth : 0) : Tokens.barMargin)
   // Keeps the card within a floating bar's ends.
   readonly property real crossInset: Math.max(8, Tokens.barMargin)
 
@@ -179,11 +179,11 @@ Item {
     cutTopRight: root.barBottom || root.barLeft
     cutBottomLeft: root.barTop || root.barRight
     cutBottomRight: root.barTop || root.barLeft
-    omitStrokeSide: !root.joined ? "" : (root.barBottom ? "bottom" : (root.barLeft ? "left" : (root.barRight ? "right" : "top")))
+    omitStrokeSide: !root.joined && !Tokens.barDocked ? "" : (root.barBottom ? "bottom" : (root.barLeft ? "left" : (root.barRight ? "right" : "top")))
     fillColor: root.joined ? Colors.alpha(Colors.barSurface, Settings.data.bar.barBackgroundOpacity) : Tokens.barDocked ? Colors.alpha(Colors.surface, Settings.data.bar.barBackgroundOpacity) : Colors.alpha(Colors.surface, Tokens.panelOpacity)
-    // Docked popups are one surface with the bar, so no outline.
-    strokeColor: Tokens.barDocked ? "transparent" : Colors.outline
-    strokeWidth: Tokens.borderPanel
+    // Docked popups carry on the bar's own line, when the Border option is on.
+    strokeColor: !Tokens.barDocked ? Colors.outline : Settings.data.bar.showBorder ? Colors.barLine : "transparent"
+    strokeWidth: Tokens.barDocked ? Settings.data.bar.borderWidth : Tokens.borderPanel
     // Rim only: body clips for the collapse, which would cut a shadow off at the edge.
     rimLight: (root.barLeft || root.barRight) && !Tokens.barDocked
   }
