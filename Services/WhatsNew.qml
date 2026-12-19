@@ -5,7 +5,7 @@ import Quickshell
 import Quickshell.Io
 import qs.Commons
 
-// Release notes from Assets/whats-new.json, newest first. The newest entry is offered once, by its id.
+// Release notes from Assets/whats-new.json, newest first. An entry counts once a release gives it a version; the newest such is offered once.
 Singleton {
   id: root
 
@@ -17,8 +17,14 @@ Singleton {
       return [];
     }
   }
-  readonly property var latest: root.entries.length > 0 ? root.entries[0] : null
-  readonly property bool unseen: Settings.isLoaded && !Settings.freshInstall && root.latest !== null && Settings.data.general.whatsNewSeen !== root.latest.id
+  readonly property var latest: root.entries.find(e => !!e.version) || null
+  // Seen means that entry or a newer one; an id that's no longer listed counts as old.
+  readonly property bool unseen: {
+    if (!Settings.isLoaded || Settings.freshInstall || root.latest === null)
+      return false;
+    const at = root.entries.findIndex(e => e.id === Settings.data.general.whatsNewSeen);
+    return at === -1 || at > root.entries.indexOf(root.latest);
+  }
   // One window takes the offer; the other monitors' windows then leave it.
   property bool offered: false
 

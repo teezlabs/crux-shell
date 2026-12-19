@@ -385,21 +385,20 @@ ShellRoot {
           chamferSize: Settings.data.bar.floating ? Tokens.chamferBarFloating : 0
           cutTopRight: Settings.data.bar.floating
           cutBottomLeft: Settings.data.bar.floating
-          fillColor: Colors.alpha(Colors.barSurface, Settings.data.bar.barBackgroundOpacity)
-          strokeColor: Tokens.barPill ? Colors.outline : "transparent"
-          strokeWidth: Tokens.borderPanel
+          fillColor: Colors.alpha(Colors.surface, Settings.data.bar.barBackgroundOpacity)
         }
 
         // The border option, following the floating bar's chamfered shape. Docked, only the inner edge below has a line:
         // the other sides are the screen's own edges.
         Chamfer {
-          visible: Settings.data.bar.showBorder && Settings.data.bar.floating
+          // Only around a real strip: without one it boxed in the widget plates, which cut the other corners.
+          visible: Settings.data.bar.showBorder && Tokens.barPill
           anchors.fill: parent
           chamferSize: Tokens.chamferBarFloating
           cutTopRight: true
           cutBottomLeft: true
           fillColor: "transparent"
-          strokeColor: Colors.alpha(Colors.primary, 0.32)
+          strokeColor: Colors.barLine
           strokeWidth: Settings.data.bar.borderWidth
         }
 
@@ -407,12 +406,12 @@ ShellRoot {
         Rectangle {
           readonly property bool bordered: Settings.data.bar.showBorder
           readonly property real line: bordered ? Settings.data.bar.borderWidth : Tokens.borderPanel
-          visible: !Settings.data.bar.floating && (bordered || Tokens.barDocked)
+          visible: !Settings.data.bar.floating && bordered
           x: root.barPosition === "left" ? parent.width - width : 0
           y: root.barPosition === "top" ? parent.height - height : 0
           width: root.barIsVertical ? line : parent.width
           height: root.barIsVertical ? parent.height : line
-          color: bordered ? Colors.alpha(Colors.primary, 0.32) : Colors.outline
+          color: Colors.barLine
         }
 
         // Modules keep the configured thickness, centred in the strip that joinGap widens.

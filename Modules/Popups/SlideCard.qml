@@ -24,10 +24,8 @@ Item {
   readonly property bool barBottom: root.barPos === "bottom"
   readonly property bool barTop: !root.barLeft && !root.barRight && !root.barBottom
 
-  // Docked strip: the card overlaps the bar's inner edge line so the two outlines join.
-  readonly property bool joined: Tokens.barDocked || Tokens.barPill
-  // Floating (or no strip): the card stands off the bar by the bar's own margin, fully outlined.
-  readonly property real barOffset: Tokens.barExtent + (root.joined ? -Tokens.borderPanel : Tokens.barMargin)
+  // On a strip the card covers the bar's line so the outlines join; otherwise it stands off by the bar's margin.
+  readonly property real barOffset: Tokens.barExtent + (Tokens.barStrip ? (Settings.data.bar.showBorder ? -Settings.data.bar.borderWidth : 0) : Tokens.barMargin)
   // Keeps the card within a floating bar's ends.
   readonly property real crossInset: Math.max(8, Tokens.barMargin)
 
@@ -179,12 +177,13 @@ Item {
     cutTopRight: root.barBottom || root.barLeft
     cutBottomLeft: root.barTop || root.barRight
     cutBottomRight: root.barTop || root.barLeft
-    omitStrokeSide: !root.joined ? "" : (root.barBottom ? "bottom" : (root.barLeft ? "left" : (root.barRight ? "right" : "top")))
-    fillColor: root.joined ? Colors.alpha(Colors.barSurface, Settings.data.bar.barBackgroundOpacity) : Colors.alpha(Colors.surface, Tokens.panelOpacity)
-    strokeColor: Colors.outline
-    strokeWidth: Tokens.borderPanel
+    omitStrokeSide: !Tokens.barStrip ? "" : (root.barBottom ? "bottom" : (root.barLeft ? "left" : (root.barRight ? "right" : "top")))
+    fillColor: Colors.alpha(Colors.surface, Tokens.barStrip ? Settings.data.bar.barBackgroundOpacity : Tokens.panelOpacity)
+    // Joined popups carry on the bar's own line, when the Border option is on.
+    strokeColor: !Tokens.barStrip ? Colors.outline : Settings.data.bar.showBorder ? Colors.barLine : "transparent"
+    strokeWidth: Tokens.barStrip ? Settings.data.bar.borderWidth : Tokens.borderPanel
     // Rim only: body clips for the collapse, which would cut a shadow off at the edge.
-    rimLight: root.barLeft || root.barRight
+    rimLight: (root.barLeft || root.barRight) && !Tokens.barStrip
   }
 
   // Keeps clicks on the card from reaching the host's click-outside handler.

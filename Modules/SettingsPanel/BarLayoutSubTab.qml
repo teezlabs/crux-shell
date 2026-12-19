@@ -133,7 +133,10 @@ NScrollView {
       SettingRow {
         label: "Group sections"
         FlatToggle {
-          checked: Settings.data.bar.groupSections
+          // A bar background always groups.
+          enabled: !Settings.data.bar.showBackground
+          opacity: enabled ? 1 : 0.4
+          checked: Settings.data.bar.groupSections || !enabled
           onToggled: checked => Settings.data.bar.groupSections = checked
         }
         NText {

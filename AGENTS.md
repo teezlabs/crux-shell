@@ -64,7 +64,7 @@ CLI helpers live in `bin/` and all start with `crux-`.
 
 # What's New
 
-When a PR changes something users will notice, add it to the newest entry in `Assets/whats-new.json`. Once that entry has been released, start a new one above it: the popup opens once per `id`. Keep an entry to about five items, in words someone who hasn't read the code would use. `page` is a settings page (`bar/widgets`) or empty; `symbol` must be in the bundled Material Symbols subset.
+When a PR changes something users will notice, add it to the entry in `Assets/whats-new.json` whose `version` is empty, starting one at the top if there isn't one. The popup ignores it until it has a version: the release PR fills `version` in along with `pkgver`, and that's what makes the popup open. Keep an entry to about five items, in words someone who hasn't read the code would use. `page` is a settings page (`bar/widgets`) or empty; `symbol` must be in the bundled Material Symbols subset.
 
 # Tests
 

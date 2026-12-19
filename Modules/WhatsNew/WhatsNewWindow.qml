@@ -7,7 +7,7 @@ import qs.Modules.SettingsPanel.Controls
 import qs.Services
 import qs.Widgets
 
-// What changed in this version. Opens by itself once, on the focused monitor; later from Home, About or IPC.
+// What changed in the last release. Opens by itself once, on the focused monitor; later from Home, About or IPC.
 NPanelWindow {
   id: root
 
@@ -82,7 +82,7 @@ NPanelWindow {
           font.pixelSize: Math.round(Tokens.titleSize * 0.75)
         }
         NText {
-          text: WhatsNew.latest ? WhatsNew.latest.date : ""
+          text: WhatsNew.latest ? "crux " + WhatsNew.latest.version + " · " + WhatsNew.latest.date : ""
           color: Colors.hintText
         }
       }

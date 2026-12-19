@@ -105,26 +105,15 @@ Item {
   }
 
   implicitWidth: module.implicitWidth
+  readonly property bool boxes: Settings.data.bar.workspaceStyle !== "numbers"
   implicitHeight: module.implicitHeight
   width: implicitWidth
   height: implicitHeight
-
-  // On the floating pill the group plates are hidden; workspaces keep an outline of their own instead of a hover fill.
-  Chamfer {
-    anchors.fill: module
-    visible: Tokens.barPill
-    chamferSize: Tokens.chamferGroupedCell
-    cutTopRight: true
-    cutBottomLeft: true
-    strokeColor: Colors.outlineVariant
-    strokeWidth: Tokens.borderModule
-  }
 
   BarModule {
     id: module
     invertChamfer: root.invertChamfer
     vertical: root.vertical
-    hoverable: !Tokens.barPill
     leftPadding: 4
     rightPadding: 4
     topPadding: 4
@@ -135,7 +124,7 @@ Item {
       flow: root.vertical ? Grid.TopToBottom : Grid.LeftToRight
       rows: root.vertical ? 1000 : 1
       columns: root.vertical ? 1 : 1000
-      spacing: 0
+      spacing: root.boxes ? Tokens.spaceSm : 0
 
       Repeater {
         model: root.wsModel
@@ -149,8 +138,28 @@ Item {
           required property bool shown
           required property int index
 
-          readonly property int longSide: 28
-          readonly property int shortSide: Tokens.barModuleHeight - 8
+          // Boxes: a stretched marker stands for the current workspace, with no numbers.
+          property int longSide: root.boxes ? (cell.active ? 34 : 14) : 28
+          readonly property int shortSide: Tokens.barModuleHeight - (Tokens.barStrip ? 10 : 8)
+          readonly property bool classic: !root.boxes
+
+          Behavior on longSide {
+            NumberAnimation {
+              duration: Tokens.durationWorkspaceMarker
+              easing.type: Tokens.easingWorkspaceMarker
+            }
+          }
+
+          Chamfer {
+            anchors.centerIn: parent
+            visible: root.boxes
+            width: root.vertical ? 10 : parent.width
+            height: root.vertical ? parent.height : 10
+            chamferSize: 3
+            cutTopRight: true
+            cutBottomLeft: true
+            fillColor: cell.active ? Colors.primary : cell.shown ? Colors.alpha(Colors.primary, 0.6) : cell.occupied ? Colors.alpha(Colors.surfaceText, 0.5) : Colors.alpha(Colors.surfaceText, 0.15)
+          }
           readonly property bool isFirst: index === 0
           readonly property bool isLast: index === root.wsModel.count - 1
           width: root.vertical ? shortSide : longSide
@@ -159,7 +168,7 @@ Item {
           // Only the end cells chamfer, matching the module's corners; the highlight cross-fades between cells.
           Chamfer {
             anchors.fill: parent
-            opacity: cell.active && (cell.isFirst || cell.isLast) ? 1 : 0
+            opacity: cell.classic && cell.active && (cell.isFirst || cell.isLast) ? 1 : 0
             visible: opacity > 0
             chamferSize: Tokens.chamferIcon
             cutBottomLeft: root.vertical ? cell.isLast : cell.isFirst
@@ -175,7 +184,7 @@ Item {
           }
           Rectangle {
             anchors.fill: parent
-            opacity: cell.active && !cell.isFirst && !cell.isLast ? 1 : 0
+            opacity: cell.classic && cell.active && !cell.isFirst && !cell.isLast ? 1 : 0
             visible: opacity > 0
             color: Colors.primaryContainer
 
@@ -199,7 +208,7 @@ Item {
             anchors.rightMargin: !root.vertical ? 6 : 0
             width: root.vertical ? Tokens.borderMarker : undefined
             height: root.vertical ? undefined : Tokens.borderMarker
-            opacity: cell.shown ? 1 : 0
+            opacity: cell.classic && cell.shown ? 1 : 0
             visible: opacity > 0
             color: Colors.primary
 
@@ -214,6 +223,7 @@ Item {
           NText {
             tracking: true
             anchors.centerIn: parent
+            visible: !root.boxes
             text: String(cell.wsId)
             color: cell.active ? Colors.primaryContainerText : (cell.shown ? Colors.primary : (cell.occupied ? Colors.surfaceText : Colors.disabledText))
             font.weight: cell.shown ? Font.DemiBold : tierWeight

@@ -1,6 +1,20 @@
 [
   {
+    "id": "2026-12-bar-blocks",
+    "version": "",
+    "date": "December 2026",
+    "items": [
+      {
+        "symbol": "computer",
+        "title": "A new look for the bar",
+        "text": "Each group of widgets sits in its own block, and popups join the bar. Pick boxes or numbers for workspaces.",
+        "page": "bar/appearance"
+      }
+    ]
+  },
+  {
     "id": "2026-12-settings",
+    "version": "0.5.3",
     "date": "December 2026",
     "items": [
       {

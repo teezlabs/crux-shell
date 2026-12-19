@@ -24,7 +24,7 @@ Item {
   width: implicitWidth
 
   // In a grouped section the section draws the surface; a module keeps only its hover state.
-  readonly property bool grouped: Settings.isLoaded && Settings.data.bar.groupSections
+  readonly property bool grouped: Tokens.barBare
 
   Chamfer {
     anchors.fill: parent

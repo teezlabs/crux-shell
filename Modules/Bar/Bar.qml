@@ -42,7 +42,7 @@ Item {
   }
 
   // Centre yields to a growing neighbour instead of being overlapped (docs/design-notes.md, "Bar pills expand").
-  readonly property real sectionGap: Settings.data.bar.contentPadding + (Settings.data.bar.groupSections ? Tokens.spaceMd * 2 : 0)
+  readonly property real sectionGap: Settings.data.bar.contentPadding + (Tokens.barBare ? Tokens.spaceMd * 2 : 0)
 
   function clampCenter(ideal, size, leadEnd, trailStart) {
     const lo = leadEnd + root.sectionGap;
