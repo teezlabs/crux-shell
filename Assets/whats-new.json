@@ -14,6 +14,12 @@
         "title": "Notifications follow your theme",
         "text": "Cards are tinted with your accent color, and Dismiss is no longer red.",
         "page": ""
+      },
+      {
+        "symbol": "tune",
+        "title": "Steadier border slider",
+        "text": "The bar's Border width slider no longer jumps back and forth while you drag it.",
+        "page": "bar/appearance"
       }
     ]
   },
