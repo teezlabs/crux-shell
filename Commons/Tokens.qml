@@ -70,10 +70,10 @@ QtObject {
   readonly property bool barDocked: Settings.isLoaded && Settings.data.bar.showBackground && !Settings.data.bar.floating
   // No plates or outlines around widgets: grouped, or docked, where the strip is the one surface.
   readonly property bool barBare: Settings.isLoaded && (Settings.data.bar.groupSections || barDocked)
-  // The two docked looks, after Material: tonal surfaces in place of outlines, and a roomier bar.
+  // The two docked looks, after Material: tonal surfaces in place of outlines.
   readonly property bool barRail: barDocked && Settings.data.bar.dockedStyle !== "containers"
   readonly property bool barBlocks: barDocked && Settings.data.bar.dockedStyle === "containers"
-  readonly property int barThickness: !Settings.isLoaded ? 42 : barDocked ? Math.max(44, Settings.data.bar.thickness) : Settings.data.bar.thickness
+  readonly property int barThickness: !Settings.isLoaded ? 42 : Settings.data.bar.thickness
   readonly property int barMargin: Settings.isLoaded && Settings.data.bar.floating ? Settings.data.bar.floatMargin : 0
   readonly property bool barFloating: Settings.isLoaded && Settings.data.bar.floating
   // Floating strip drawn as one outlined pill that drawers join, with no group plates inside.
