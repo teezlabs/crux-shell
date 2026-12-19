@@ -937,3 +937,9 @@ The page for arranging screens was removed on 2026-12-18 at the user's request; 
 ## Launcher SSH and web search
 
 `@` lists SSH hosts and `?` searches the web; both prefixes are settings, like `>` for run-command. They're single characters with no space, so they never collide with an app name the way a word prefix like `ssh ` would. SSH hosts come only from `~/.ssh/config`, watched by `Services/SshHosts.qml`; the Control Center's homelab list isn't merged in, so the launcher shows exactly what ssh knows. Hosts connect by name, so ssh still applies their `User` and `IdentityFile`. A query that matches no host is offered as `ssh <query>`, which covers one-off `user@address` connections. Web search opens through `xdg-open`, and a query that looks like a domain also gets an "Open" row.
+
+## Bar border width
+
+The Border width setting grows the bar's outline outward: at 1px it looks as it always has, and each extra pixel goes outside the strip, so the fill, the widget blocks and the widgets never move. The bar window grows by the extra width rounded up (`Tokens.barBorderGrowPx`) and takes it out of the float margin first; with a margin smaller than the growth, the border is cut off where the window meets the screen edge. The window's reserved space, and `Tokens.barExtent`, grow by the same amount, so windows, notifications, desktop widgets and the backdrop stay clear of the wider line. Widgets map into the bar window with `Tokens.barWindowMargin`, not `barMargin`, because the window now starts that much closer to the edge.
+
+The grown shape's chamfer is longer by `grow * (1.5 - sqrt 2)` (`chamferExtra`), which keeps the stroke's inner diagonal exactly where the 1px stroke's was. Joined SlideCards grow the same way on every side but the bar's, and still start 1px inside the strip so they cover its line.

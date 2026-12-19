@@ -8,6 +8,8 @@ Item {
   id: root
 
   property int chamferSize: 8
+  // Fractional addition to chamferSize, for shapes grown outward by a non-whole width.
+  property real chamferExtra: 0
   property bool cutTopLeft: false
   property bool cutTopRight: false
   property bool cutBottomLeft: false
@@ -35,7 +37,7 @@ Item {
   // Clockwise ring inset by `inset`; chamfer endpoints shift by inset*(sqrt(2)-1) to keep the diagonal parallel.
   function outline(inset: real): var {
     const d = inset;
-    const c = root.chamferSize + d * (Math.SQRT2 - 1);
+    const c = root.chamferSize + root.chamferExtra + d * (Math.SQRT2 - 1);
     const w = root.width;
     const h = root.height;
     const pts = [];
