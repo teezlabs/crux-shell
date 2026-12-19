@@ -150,7 +150,7 @@ Item {
           required property int index
 
           // Containers look: a stretched marker stands for the current workspace, with no numbers.
-          readonly property int longSide: Tokens.barBlocks ? (cell.active ? 34 : 14) : 28
+          property int longSide: Tokens.barBlocks ? (cell.active ? 34 : 14) : 28
           readonly property int shortSide: Tokens.barModuleHeight - (Tokens.barDocked ? 10 : 8)
           readonly property bool classic: !Tokens.barDocked
 
