@@ -932,7 +932,7 @@ Order is set by dragging, after noctalia's section editor and its Control Center
 
 The first version was hard to read. Departure Mono is drawn on an 11px grid, so the 12px body text smeared; descriptions were 3.8:1 against the surface; and the open page was only a text color and a 2px mark. Text now steps 15/13/11, descriptions use `Colors.hintText` (6.5:1), and the open page gets a filled cell.
 
-The page for arranging screens was removed on 2026-12-18 at the user's request; monitors are set in the Hyprland config. A `~/.config/hypr/crux-monitors.lua` it saved earlier still works, since `hyprland.lua` loads it without crux.
+The page for arranging screens was removed on 2026-12-18 at the user's request; monitors are set in the Hyprland config. The `~/.config/hypr/crux-monitors.lua` it saved on this machine was merged into `hyprland.lua` and removed the same day. On another machine, a saved one keeps working for as long as `hyprland.lua` loads it.
 
 ## Launcher SSH and web search
 

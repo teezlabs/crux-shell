@@ -6,7 +6,7 @@ Crux is the live desktop. Every relaunch takes down the user's real bar, notific
 
 - One confirmed change at a time. Never batch several unconfirmed features into one boot test
 - Each step is its own commit, so a bad one reverts cleanly
-- Never `pkill qs` broadly. Kill only `qs -c crux` (other configs, like `qs -c overview`, also run)
+- Never `pkill qs` broadly. Kill only `qs -c crux` (other configs, like `qs -c keybinds`, also run)
 
 ## Restart
 

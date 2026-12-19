@@ -23,7 +23,7 @@
 
 **Bar**
 - Sits on any edge, per monitor, as a docked strip or a floating outlined pill
-- 36 widgets: workspaces, clock, media, tray, audio, network, Bluetooth, battery, system stats, updates and more
+- 34 widgets: workspaces, clock, media, tray, audio, network, Bluetooth, battery, system stats, updates and more
 - Long-press and drag to reorder widgets, including between sections
 - Widget drawers open joined to the bar's outline, or unfold straight out of the widget on a floating bar
 - A wallpaper backdrop hides windows that a scrolling layout parks off-screen
@@ -37,7 +37,7 @@
 - Built-in lock screen, polkit agent and idle handling (screen off, lock, suspend)
 - Night light and clipboard history
 - Plugins for the bar, Control Center and desktop. Philips Hue, Tailscale and a homelab status card are included, off until you turn them on
-- A settings panel for everything, with search (press `/`)
+- A settings panel for everything, with search (press `/`), and a setup walkthrough on first run
 
 **Theming**
 - Wallpaper browser: your local folder as slanted slices, or Wallhaven search as a grid
@@ -109,7 +109,7 @@ To switch between the two packages, install the other one and let yay remove the
 
 Everything is in the settings panel, with search (press `/`). It saves to `~/.config/crux/settings.json`, which you shouldn't need to edit.
 
-The [wiki](https://github.com/teezlabs/crux-shell/wiki) covers the rest: [every IPC target](https://github.com/teezlabs/crux-shell/wiki/IPC) for keybinds and scripts, and [settings that go beyond the panel](https://github.com/teezlabs/crux-shell/wiki/Settings) (color presets, plugins, hooks, window corners, launcher prefixes).
+The [docs](https://teezlabs.github.io/crux-shell/docs/) cover the rest: [every IPC target](https://teezlabs.github.io/crux-shell/docs/reference/ipc/) for keybinds and scripts, and [settings that go beyond the panel](https://teezlabs.github.io/crux-shell/docs/reference/settings/) (color presets, plugins, hooks, window corners, launcher prefixes).
 
 ## Keybinds
 
@@ -121,7 +121,7 @@ qs ipc -c crux call controlCenter toggle
 qs ipc -c crux call settings toggle
 ```
 
-`qs ipc -c crux show` lists every target, and the [IPC page](https://github.com/teezlabs/crux-shell/wiki/IPC) explains them.
+`qs ipc -c crux show` lists every target, and the [IPC page](https://teezlabs.github.io/crux-shell/docs/reference/ipc/) explains them.
 
 ## Contributing
 
