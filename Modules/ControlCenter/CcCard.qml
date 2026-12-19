@@ -19,15 +19,7 @@ Item {
     chamferSize: Tokens.chamferModule
     cutTopRight: true
     cutBottomLeft: true
-    fillColor: Colors.surfaceContainer
-    strokeColor: Colors.outline
-    strokeWidth: Tokens.borderModule
-    shadow: true
-    shadowBlur: Tokens.shadowBlurCard
-    shadowOpacity: Tokens.shadowOpacityCard
-    shadowOffset: Tokens.shadowOffsetCard
-    rimLight: true
-    rimOpacity: Tokens.rimOpacityCard
+    fillColor: Colors.surfaceContainerHigh
   }
 
   ColumnLayout {

@@ -25,9 +25,7 @@ Item {
     chamferSize: Tokens.chamferModule
     cutTopRight: true
     cutBottomLeft: true
-    fillColor: root.active ? Colors.alpha(Colors.primary, hover.hovered ? 0.2 : 0.14) : (hover.hovered ? Colors.surfaceContainerHigh : Colors.surfaceContainerLow)
-    strokeColor: root.active ? Colors.alpha(Colors.primary, 0.55) : Colors.outlineVariant
-    strokeWidth: Tokens.borderModule
+    fillColor: root.active ? Colors.alpha(Colors.primary, hover.hovered ? 0.32 : 0.24) : (hover.hovered ? Colors.flatHover : Colors.flatFill)
   }
 
   RowLayout {

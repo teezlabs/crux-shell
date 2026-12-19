@@ -139,9 +139,7 @@ ColumnLayout {
           chamferSize: Tokens.chamferIcon
           cutTopRight: true
           cutBottomLeft: true
-          fillColor: profileTile.active ? Colors.primaryContainer : (profileHover.hovered ? Colors.surfaceContainerHigh : Colors.surfaceContainer)
-          strokeColor: profileTile.active ? Colors.primary : Colors.outline
-          strokeWidth: Tokens.borderModule
+          fillColor: profileTile.active ? Colors.primaryContainer : (profileHover.hovered ? Colors.flatHover : Colors.flatFill)
         }
 
         NText {

@@ -444,9 +444,7 @@ ColumnLayout {
             chamferSize: Tokens.chamferIcon
             cutTopRight: true
             cutBottomLeft: true
-            fillColor: dnsPill.selected ? Colors.primaryContainer : (dnsHover.hovered ? Colors.surfaceContainerHigh : Colors.surfaceContainerLow)
-            strokeColor: dnsPill.selected ? Colors.primary : Colors.outlineVariant
-            strokeWidth: Tokens.borderModule
+            fillColor: dnsPill.selected ? Colors.primaryContainer : (dnsHover.hovered ? Colors.flatHover : Colors.flatFill)
           }
           NText {
             anchors.centerIn: parent
@@ -510,8 +508,8 @@ ColumnLayout {
               chamferSize: Tokens.chamferIcon
               cutTopRight: true
               cutBottomLeft: true
-              fillColor: Colors.surface
-              strokeColor: pwInput.activeFocus ? Colors.primary : Colors.outline
+              fillColor: Colors.flatFill
+              strokeColor: pwInput.activeFocus ? Colors.primary : "transparent"
               strokeWidth: Tokens.borderModule
             }
             TextInput {

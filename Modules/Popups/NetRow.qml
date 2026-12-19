@@ -189,9 +189,7 @@ ColumnLayout {
           chamferSize: Tokens.chamferIcon
           cutTopRight: true
           cutBottomLeft: true
-          fillColor: actHover.hovered ? Colors.alpha(act.danger ? Colors.error : Colors.primary, 0.16) : Colors.surfaceContainerLow
-          strokeColor: act.danger ? Colors.alpha(Colors.error, actHover.hovered ? 0.7 : Tokens.destructiveBorderAlpha * 2) : (actHover.hovered ? Colors.alpha(Colors.primary, 0.6) : Colors.outlineVariant)
-          strokeWidth: Tokens.borderModule
+          fillColor: actHover.hovered ? Colors.alpha(act.danger ? Colors.error : Colors.primary, 0.24) : act.danger ? Colors.alpha(Colors.error, 0.16) : Colors.flatFill
         }
         RowLayout {
           id: actRow

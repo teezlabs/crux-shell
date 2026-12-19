@@ -21,9 +21,7 @@ Item {
     chamferSize: Tokens.chamferModule
     cutTopRight: true
     cutBottomLeft: true
-    fillColor: root.active ? Colors.alpha(Colors.primary, 0.07) : Colors.surfaceContainer
-    strokeColor: root.active ? Colors.alpha(Colors.primary, 0.5) : Colors.outlineVariant
-    strokeWidth: Tokens.borderModule
+    fillColor: root.active ? Colors.alpha(Colors.primary, 0.12) : Colors.surfaceContainerHigh
   }
 
   ColumnLayout {
