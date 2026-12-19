@@ -73,13 +73,12 @@ ColumnLayout {
     Layout.topMargin: Tokens.spaceMd
     Layout.preferredHeight: 44
 
-    NIcon {
+    NSymbol {
       anchors.left: parent.left
       anchors.leftMargin: 18
       anchors.verticalCenter: parent.verticalCenter
-      width: 16
-      height: 16
-      iconName: "search"
+      size: 16
+      name: "search"
       color: searchInput.activeFocus ? Colors.primary : Colors.hintText
     }
 
@@ -174,14 +173,13 @@ ColumnLayout {
               hovered: groupHover.hovered
             }
 
-            NIcon {
+            NSymbol {
               id: groupIcon
               anchors.left: parent.left
               anchors.leftMargin: 18
               anchors.verticalCenter: parent.verticalCenter
-              width: 16
-              height: 16
-              iconName: group.modelData.icon
+              size: 16
+              name: group.modelData.icon
               color: groupLabel.color
             }
 

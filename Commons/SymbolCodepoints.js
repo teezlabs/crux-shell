@@ -102,5 +102,15 @@ var map = {
   "speaker_group": 0xe32e,
   "shuffle": 0xe043,
   "repeat": 0xe040,
-  "repeat_one": 0xe041
+  "repeat_one": 0xe041,
+  "home": 0xe9b2,
+  "brush": 0xe3ae,
+  "toolbar": 0xe9f7,
+  "widgets": 0xe1bd,
+  "dashboard": 0xe871,
+  "apps": 0xe5c3,
+  "tune": 0xe429,
+  "group": 0xea21,
+  "extension": 0xe87b,
+  "info": 0xe88e
 };
