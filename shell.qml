@@ -14,7 +14,6 @@ import qs.Modules.Bar
 import qs.Modules.ControlCenter
 import qs.Modules.Notifications
 import qs.Modules.Popups
-import qs.Modules.Sidebar
 import qs.Modules.Wallpaper
 import qs.Modules.LockScreen
 import qs.Modules.OSD
@@ -437,10 +436,6 @@ ShellRoot {
       }
 
       NotificationsWindow {
-        targetScreen: root.screen
-      }
-
-      SidebarWindow {
         targetScreen: root.screen
       }
 

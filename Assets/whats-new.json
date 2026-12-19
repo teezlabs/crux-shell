@@ -1,5 +1,17 @@
 [
   {
+    "id": "2026-12-no-sidebar",
+    "version": "",
+    "items": [
+      {
+        "symbol": "close",
+        "title": "The Sidebar is gone",
+        "text": "Control Center and Notification History cover what it showed.",
+        "page": ""
+      }
+    ]
+  },
+  {
     "id": "2026-12-0.5.4",
     "version": "0.5.4",
     "date": "December 2026",
