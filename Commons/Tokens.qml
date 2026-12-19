@@ -70,6 +70,10 @@ QtObject {
   readonly property bool barDocked: Settings.isLoaded && Settings.data.bar.showBackground && !Settings.data.bar.floating
   // No plates or outlines around widgets: grouped, or docked, where the strip is the one surface.
   readonly property bool barBare: Settings.isLoaded && (Settings.data.bar.groupSections || barDocked)
+  // The two docked looks, after Material: tonal surfaces in place of outlines, and a roomier bar.
+  readonly property bool barRail: barDocked && Settings.data.bar.dockedStyle !== "containers"
+  readonly property bool barBlocks: barDocked && Settings.data.bar.dockedStyle === "containers"
+  readonly property int barThickness: !Settings.isLoaded ? 42 : barDocked ? Math.max(44, Settings.data.bar.thickness) : Settings.data.bar.thickness
   readonly property int barMargin: Settings.isLoaded && Settings.data.bar.floating ? Settings.data.bar.floatMargin : 0
   readonly property bool barFloating: Settings.isLoaded && Settings.data.bar.floating
   // Floating strip drawn as one outlined pill that drawers join, with no group plates inside.
@@ -77,7 +81,7 @@ QtObject {
   // Pill: cell cut 7 plus a 5px side inset x (2 - sqrt 2).
   readonly property int chamferBarFloating: 10
   // Screen edge to the bar's inner edge.
-  readonly property int barExtent: (Settings.isLoaded ? Settings.data.bar.thickness : 0) + barMargin + (barDocked ? barJoinGap : 0)
+  readonly property int barExtent: (Settings.isLoaded ? barThickness : 0) + barMargin + (barDocked ? barJoinGap : 0)
 
   // Radius for the few rounded surfaces (the polkit dialog); crux otherwise uses chamfers.
   readonly property int radiusXXS: 2
@@ -194,7 +198,7 @@ QtObject {
   // §6.1 Bar geometry
   readonly property int barHeight: 42
   // Bar cells keep 5px clear inside the bar's thickness (32 / 30 at the default 42).
-  readonly property int barCell: Math.max(20, (Settings.isLoaded ? Settings.data.bar.thickness : 42) - 10)
+  readonly property int barCell: Math.max(20, barThickness - 10)
   readonly property int barModuleHeight: barCell - 2
   readonly property int barModuleSpacing: 6
   readonly property int barSidePadding: 10

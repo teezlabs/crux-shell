@@ -317,7 +317,7 @@ ShellRoot {
       readonly property bool screenIsPortrait: screen.height > screen.width
       // docs/design-notes.md, "Portrait-monitor bar"; only widgets confirmed safe use it.
       readonly property bool contentVertical: barIsVertical || screenIsPortrait
-      readonly property int effectiveThickness: Settings.data.bar.thickness
+      readonly property int effectiveThickness: Tokens.barThickness
       readonly property bool autoHide: Settings.data.bar.autoHide
       readonly property bool shownOnThisScreen: Settings.data.bar.monitors.length === 0 || Settings.data.bar.monitors.includes(screen.name)
       property bool hovered: false
@@ -385,7 +385,7 @@ ShellRoot {
           chamferSize: Settings.data.bar.floating ? Tokens.chamferBarFloating : 0
           cutTopRight: Settings.data.bar.floating
           cutBottomLeft: Settings.data.bar.floating
-          fillColor: Colors.alpha(Colors.barSurface, Settings.data.bar.barBackgroundOpacity)
+          fillColor: Colors.alpha(Tokens.barBlocks ? Colors.surface : Colors.barSurface, Settings.data.bar.barBackgroundOpacity)
           strokeColor: Tokens.barPill ? Colors.outline : "transparent"
           strokeWidth: Tokens.borderPanel
         }
@@ -408,12 +408,13 @@ ShellRoot {
         Rectangle {
           readonly property bool bordered: Settings.data.bar.showBorder
           readonly property real line: bordered ? Settings.data.bar.borderWidth : Tokens.borderPanel
-          visible: !Settings.data.bar.floating && (bordered || Tokens.barDocked)
+          // A docked strip has no line; its tone sets it apart.
+          visible: !Settings.data.bar.floating && bordered && !Tokens.barDocked
           x: root.barPosition === "left" ? parent.width - width : 0
           y: root.barPosition === "top" ? parent.height - height : 0
           width: root.barIsVertical ? line : parent.width
           height: root.barIsVertical ? parent.height : line
-          color: Colors.barLine
+          color: Colors.alpha(Colors.primary, 0.32)
         }
 
         // Modules keep the configured thickness, centred in the strip that joinGap widens.

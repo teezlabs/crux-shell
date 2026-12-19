@@ -24,10 +24,10 @@ Item {
   readonly property bool barBottom: root.barPos === "bottom"
   readonly property bool barTop: !root.barLeft && !root.barRight && !root.barBottom
 
-  // Docked strip: the card overlaps the bar's inner edge line so the two outlines join.
-  readonly property bool joined: Tokens.barDocked || Tokens.barPill
-  // Floating (or no strip): the card stands off the bar by the bar's own margin, fully outlined.
-  readonly property real barOffset: Tokens.barExtent + (root.joined ? -Tokens.borderPanel : Tokens.barMargin)
+  // Floating pill: the card overlaps the bar's inner edge so the two outlines join.
+  readonly property bool joined: Tokens.barPill
+  // Otherwise it stands off the bar: by the bar's own margin, or a fixed gap from a docked strip.
+  readonly property real barOffset: Tokens.barExtent + (root.joined ? -Tokens.borderPanel : Tokens.barDocked ? Tokens.spaceMd : Tokens.barMargin)
   // Keeps the card within a floating bar's ends.
   readonly property real crossInset: Math.max(8, Tokens.barMargin)
 
@@ -180,8 +180,9 @@ Item {
     cutBottomLeft: root.barTop || root.barRight
     cutBottomRight: root.barTop || root.barLeft
     omitStrokeSide: !root.joined ? "" : (root.barBottom ? "bottom" : (root.barLeft ? "left" : (root.barRight ? "right" : "top")))
-    fillColor: root.joined ? Colors.alpha(Colors.barSurface, Settings.data.bar.barBackgroundOpacity) : Colors.alpha(Colors.surface, Tokens.panelOpacity)
-    strokeColor: Tokens.barDocked ? Colors.barLine : Colors.outline
+    fillColor: root.joined ? Colors.alpha(Colors.barSurface, Settings.data.bar.barBackgroundOpacity) : Colors.alpha(Tokens.barDocked ? Colors.surfaceContainer : Colors.surface, Tokens.panelOpacity)
+    // Docked popups are tonal sheets, not outlined ones.
+    strokeColor: Tokens.barDocked ? "transparent" : Colors.outline
     strokeWidth: Tokens.borderPanel
     // Rim only: body clips for the collapse, which would cut a shadow off at the edge.
     rimLight: root.barLeft || root.barRight

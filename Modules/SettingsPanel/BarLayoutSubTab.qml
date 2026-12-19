@@ -157,6 +157,27 @@ NScrollView {
       }
 
       SettingRow {
+        visible: !Settings.data.bar.floating
+        label: "Docked style"
+        NSegmented {
+          model: [
+            {
+              "key": "rail",
+              "label": "Rail"
+            },
+            {
+              "key": "containers",
+              "label": "Containers"
+            }
+          ]
+          currentKey: Settings.data.bar.dockedStyle
+          tileWidth: 110
+          uppercase: false
+          onSelected: key => Settings.data.bar.dockedStyle = key
+        }
+      }
+
+      SettingRow {
         label: "Floating gap"
         enabled: Settings.data.bar.floating
         opacity: enabled ? 1 : 0.4

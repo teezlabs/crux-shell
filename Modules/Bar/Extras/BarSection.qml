@@ -97,7 +97,8 @@ Item {
   readonly property real _groupMain: (sectionRoot.vertical ? sectionRoot.height : sectionRoot.width) - sectionRoot.trailingSize + sectionRoot.groupInset * 2
 
   Chamfer {
-    visible: sectionRoot.grouped && !Tokens.barPill && !Tokens.barDocked
+    // Docked, every section gets a block in the containers look, only the end section on the rail.
+    visible: sectionRoot.grouped && !Tokens.barPill && (!Tokens.barDocked || Tokens.barBlocks || sectionRoot.section === "right")
     x: sectionRoot.vertical ? -sectionRoot.groupPadding : -sectionRoot.groupInset
     y: sectionRoot.vertical ? -sectionRoot.groupInset : -sectionRoot.groupPadding
     width: sectionRoot.vertical ? sectionRoot.width + sectionRoot.groupPadding * 2 : sectionRoot._groupMain
@@ -110,9 +111,9 @@ Item {
     cutBottomLeft: sectionRoot.section !== "left"
     // One step lighter than the bar strip so the plate reads as raised.
     fillColor: Colors.alpha(Colors.surfaceContainerHigh, Tokens.barModuleAlpha)
-    strokeColor: Colors.outlineVariant
+    strokeColor: Tokens.barDocked ? "transparent" : Colors.outlineVariant
     strokeWidth: Tokens.borderModule
-    rimLight: true
+    rimLight: !Tokens.barDocked
     rimOpacity: Tokens.rimOpacityCard
   }
 
@@ -181,6 +182,16 @@ Item {
             NumberAnimation {
               duration: Tokens.durationDragLift
             }
+          }
+
+          // The rail's one raised button, as a Material rail has.
+          Chamfer {
+            anchors.fill: loader
+            visible: Tokens.barRail && wrapper.modelData.id === "ControlCenter"
+            chamferSize: Tokens.chamferModule
+            cutTopRight: true
+            cutBottomLeft: true
+            fillColor: Colors.primaryContainer
           }
 
           BarWidgetLoader {

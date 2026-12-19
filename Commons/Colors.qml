@@ -43,9 +43,6 @@ Singleton {
   readonly property color hintText: alpha(surfaceTextMuted, 0.8)
   readonly property color hairline: alpha(surfaceTextMuted, 0.14)
 
-  // The docked bar's inner line, shared with the popups that grow out of it.
-  readonly property color barLine: Settings.data.bar.showBorder ? alpha(primary, 0.32) : outlineVariant
-
   // Convenience: color + alpha, for hover fills / scrims.
   function alpha(c, a) {
     return Qt.rgba(c.r, c.g, c.b, a);

@@ -1,13 +1,13 @@
 [
   {
-    "id": "2026-12-flat-dock",
+    "id": "2026-12-docked",
     "version": "",
     "date": "December 2026",
     "items": [
       {
         "symbol": "computer",
-        "title": "A cleaner docked bar",
-        "text": "With Floating off, the bar is one flat strip with no boxes around the widgets.",
+        "title": "A new docked bar",
+        "text": "With Floating off, pick Rail or Containers under Bar, Position & size.",
         "page": "bar/layout"
       }
     ]

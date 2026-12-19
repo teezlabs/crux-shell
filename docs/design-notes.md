@@ -941,7 +941,7 @@ The popup shows hand-written notes from `Assets/whats-new.json`, not GitHub's ge
 
 ## The docked bar
 
-With Floating off the bar is one flat strip with a single line on its inner edge, and popups take that line's color so they read as growing out of it. Widget groups and modules draw no plates there: a plate inside a strip read as a box inside a box. A frame around the whole screen, after noctalia, was built and dropped on 2026-12-18 because the user didn't like it.
+With Floating off the bar takes ideas from Material: tonal layers in place of outlines, a bar at least 44px thick, and popups as unoutlined sheets standing just off it. Two looks are on trial from 2026-12-18 in `bar.dockedStyle`, and the one the user doesn't keep should be removed: `rail` (a filled workspace marker, the Control Center button raised, the end section in a block) and `containers` (every section in a block, a stretched marker with no numbers). A frame around the screen, after noctalia, was built the same day and dropped because the user didn't like it.
 
 ## The greetd greeter
 

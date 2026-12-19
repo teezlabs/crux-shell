@@ -16,6 +16,8 @@ JsonObject {
 
     // One chamfered surface per section with the widgets flat inside it, instead of a module per widget.
     property bool groupSections: true
+    // How the bar looks with floating off: "rail" or "containers".
+    property string dockedStyle: "rail"
     // Detached floating modules when true, a flush edge-to-edge strip when false.
     property bool floating: true
     // A real bar-strip background, separate from the per-module fill opacity.
