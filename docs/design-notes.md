@@ -937,7 +937,7 @@ Changing a mapped bar's anchors makes Hyprland animate the layer from its old bo
 
 ## What's new
 
-The popup shows hand-written notes from `Assets/whats-new.json`, not GitHub's generated ones, which list PR titles. The file ships with the code, so it needs no network and can't describe a version you don't have. Entries are keyed by an `id` rather than the version, because `pkgver` is only raised at release time and `crux-shell-git` users are always between versions. It opens once, on the focused monitor, counts as seen once it's closed, and stays away from first runs and fullscreen windows.
+The popup shows hand-written notes from `Assets/whats-new.json`, not GitHub's generated ones, which list PR titles. The file ships with the code, so it needs no network and can't describe a version you don't have. An entry is shown only once it has a `version`, which the release PR fills in, so nothing opens for work that is merged but not released. It's still keyed by `id`, so that renaming or renumbering a release can't reopen it. It opens once, on the focused monitor, counts as seen once it's closed, and stays away from first runs and fullscreen windows.
 
 ## The framed bar
 

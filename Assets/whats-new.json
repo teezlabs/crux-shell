@@ -1,6 +1,7 @@
 [
   {
     "id": "2026-12-framed",
+    "version": "",
     "date": "December 2026",
     "items": [
       {
@@ -13,6 +14,7 @@
   },
   {
     "id": "2026-12-settings",
+    "version": "0.5.3",
     "date": "December 2026",
     "items": [
       {
