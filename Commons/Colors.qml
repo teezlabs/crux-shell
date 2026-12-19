@@ -17,6 +17,8 @@ Singleton {
   readonly property color outlineVariant: Settings.data.theme.outlineVariant
   // The bar's line, carried on around its popups.
   readonly property color barLine: alpha(primary, 0.32)
+  // Every floating surface's outline: the bar's line when the Border option is on.
+  readonly property color panelLine: Settings.data.bar.showBorder ? barLine : outline
   readonly property color primary: Settings.data.theme.primary
   readonly property color primaryContainer: Settings.data.theme.primaryContainer
   readonly property color primaryContainerText: Settings.data.theme.primaryContainerText

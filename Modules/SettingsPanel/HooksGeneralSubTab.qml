@@ -19,7 +19,7 @@ NScrollView {
 
     SettingRow {
       label: "Enable hooks"
-      FlatToggle {
+      NToggle {
         checked: Settings.data.hooks.enabled
         onToggled: value => Settings.data.hooks.enabled = value
       }

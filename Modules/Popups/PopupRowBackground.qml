@@ -11,11 +11,8 @@ Item {
 
   anchors.fill: parent
 
-  Chamfer {
+  NPlate {
     anchors.fill: parent
-    chamferSize: Tokens.chamferIcon
-    cutTopRight: true
-    cutBottomLeft: true
     fillColor: root.selected ? Colors.alpha(Colors.primary, root.hovered ? 0.16 : 0.10) : (root.hovered ? Colors.surfaceContainerHigh : "transparent")
   }
 

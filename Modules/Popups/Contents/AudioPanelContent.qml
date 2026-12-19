@@ -96,10 +96,11 @@ ColumnLayout {
               onTapped: if (section.node && section.node.audio)
                 section.node.audio.muted = !section.node.audio.muted
             }
-            CcLevelSlider {
+            NSlider {
+              to: 100
               Layout.fillWidth: true
               value: section.pct
-              interactive: !!section.node
+              enabled: !!section.node
               onMoved: pct => {
                 if (!section.node || !section.node.audio)
                   return;

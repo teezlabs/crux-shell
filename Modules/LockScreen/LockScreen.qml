@@ -382,9 +382,7 @@ Loader {
                     chamferSize: Tokens.chamferIcon
                     cutTopRight: true
                     cutBottomLeft: true
-                    fillColor: powerBtn.armed ? Colors.alpha(Colors.error, 0.25) : (powerMouse.containsMouse ? Colors.surfaceContainerHigh : "transparent")
-                    strokeColor: Colors.alpha(Colors.error, powerBtn.armed ? 1 : (powerMouse.containsMouse ? 0.7 : 0.4))
-                    strokeWidth: Tokens.borderModule
+                    fillColor: Colors.alpha(Colors.error, powerBtn.armed ? 0.4 : powerMouse.containsMouse ? 0.26 : 0.16)
                   }
 
                   Canvas {
@@ -483,7 +481,7 @@ Loader {
               cutTopRight: true
               cutBottomLeft: true
               fillColor: Colors.alpha(Colors.surface, Tokens.panelOpacity)
-              strokeColor: Colors.outline
+              strokeColor: Colors.panelLine
               strokeWidth: Tokens.borderPanel
             }
 
@@ -606,11 +604,11 @@ Loader {
 
                 readonly property color urgencyColor: modelData.urgency === 2 ? Colors.primary : (modelData.urgency === 0 ? Colors.outline : Colors.tertiary)
 
-                Rectangle {
+                Chamfer {
                   anchors.fill: parent
-                  color: Colors.alpha(Colors.surfaceContainer, 0.94)
-                  border.color: Colors.outlineVariant
-                  border.width: Tokens.borderPanel
+                  chamferSize: Tokens.chamferIcon
+                  cutTopRight: true
+                  fillColor: Colors.alpha(Colors.surfaceContainerHigh, 0.94)
                 }
                 Rectangle {
                   anchors.left: parent.left

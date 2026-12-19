@@ -30,7 +30,7 @@ NScrollView {
 
     SettingRow {
       label: "Enabled"
-      FlatToggle {
+      NToggle {
         checked: Settings.data.nightLight.enabled
         onToggled: checked => {
           Settings.data.nightLight.enabled = checked;
@@ -42,7 +42,7 @@ NScrollView {
 
     SettingRow {
       label: "Force now"
-      FlatToggle {
+      NToggle {
         enabled: Settings.data.nightLight.enabled
         checked: Settings.data.nightLight.forced
         onToggled: checked => Settings.data.nightLight.forced = checked
@@ -51,7 +51,7 @@ NScrollView {
 
     SettingRow {
       label: "Use my location"
-      FlatToggle {
+      NToggle {
         checked: Settings.data.nightLight.useLocation
         onToggled: checked => Settings.data.nightLight.useLocation = checked
       }
@@ -64,7 +64,7 @@ NScrollView {
 
     SettingRow {
       label: "Night temp"
-      FlatSlider {
+      NSlider {
         id: nightSlider
         Layout.preferredWidth: 200
         from: 1000
@@ -85,7 +85,7 @@ NScrollView {
 
     SettingRow {
       label: "Day temp"
-      FlatSlider {
+      NSlider {
         id: daySlider
         Layout.preferredWidth: 200
         from: 1000

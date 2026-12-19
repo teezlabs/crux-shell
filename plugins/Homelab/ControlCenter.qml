@@ -144,14 +144,9 @@ CcCard {
         Layout.fillWidth: true
         implicitHeight: 30
 
-        Chamfer {
+        NPlate {
           anchors.fill: parent
-          chamferSize: Tokens.chamferIcon
-          cutTopRight: true
-          cutBottomLeft: true
-          fillColor: Colors.surfaceContainerLow
-          strokeColor: hostCell.known && !hostCell.up ? Colors.alpha(Colors.error, Tokens.destructiveBorderAlpha * 2) : Colors.outlineVariant
-          strokeWidth: Tokens.borderModule
+          fillColor: hostCell.known && !hostCell.up ? Colors.alpha(Colors.error, 0.16) : Colors.flatFill
         }
 
         RowLayout {

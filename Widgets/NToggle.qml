@@ -1,31 +1,25 @@
 import QtQuick
 import qs.Commons
 
-// Chamfered toggle: primaryContainer fill and primary border when on, sliding chamfered thumb.
+// Material switch with chamfered corners: solid primary track when on, and a thumb that grows.
 Item {
   id: root
 
   property bool checked: false
-  property bool flat: false
   signal toggled(bool checked)
 
-  implicitWidth: 36
-  implicitHeight: 20
+  implicitWidth: 40
+  implicitHeight: 22
 
-  Chamfer {
+  NPlate {
     anchors.fill: parent
-    chamferSize: Tokens.chamferIcon
-    cutTopRight: true
-    cutBottomLeft: true
-    fillColor: root.flat ? (root.checked ? Colors.flatActive : Colors.flatHover) : (root.checked ? Colors.primaryContainer : Colors.surfaceContainerHigh)
-    strokeColor: root.checked ? Colors.primary : Colors.outline
-    strokeWidth: root.flat ? 0 : Tokens.borderModule
+    fillColor: root.checked ? Colors.primary : Colors.flatHover
   }
 
   // Square thumb cut on the corner facing the track's cut, so it follows whichever side it sits on.
   Chamfer {
     id: thumb
-    readonly property real inset: 3
+    readonly property real inset: root.checked ? 3 : 5
     width: parent.height - inset * 2
     height: parent.height - inset * 2
     anchors.verticalCenter: parent.verticalCenter
@@ -34,7 +28,7 @@ Item {
     chamferSize: Tokens.chamferIcon - inset * (2 - Math.SQRT2)
     cutTopRight: thumb.x > (root.width - thumb.width) / 2
     cutBottomLeft: !thumb.cutTopRight
-    fillColor: root.checked ? Colors.primary : Colors.labelText
+    fillColor: root.checked ? Colors.primaryText : Colors.surfaceTextMuted
 
     Behavior on x {
       NumberAnimation {

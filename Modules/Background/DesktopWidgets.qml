@@ -145,11 +145,9 @@ Variants {
       width: toolRow.implicitWidth + Tokens.spaceLg * 2
       height: toolRow.implicitHeight + Tokens.spaceMd * 2
 
-      Chamfer {
+      NPlate {
         anchors.fill: parent
         chamferSize: Tokens.chamferPanel
-        cutTopRight: true
-        cutBottomLeft: true
         fillColor: Colors.alpha(Colors.surface, Tokens.panelOpacity)
         strokeColor: Colors.primary
         strokeWidth: Tokens.borderPanel
@@ -356,13 +354,13 @@ Variants {
               color: Colors.labelText
               elide: Text.ElideRight
             }
-            CcLevelSlider {
+            NSlider {
+              to: 100
+              implicitHeight: 14
               Layout.fillWidth: true
               Layout.topMargin: Tokens.spaceXs
-              thumbRadius: 5
-              trackHeight: 3
               value: MediaService.length > 0 ? (MediaService.position / MediaService.length) * 100 : 0
-              interactive: !!mediaCard.player && mediaCard.player.canSeek
+              enabled: !!mediaCard.player && mediaCard.player.canSeek
               onMoved: pct => {
                 if (mediaCard.player && mediaCard.player.canSeek)
                   mediaCard.player.position = (pct / 100) * MediaService.length;

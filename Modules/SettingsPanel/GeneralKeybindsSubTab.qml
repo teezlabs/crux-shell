@@ -31,11 +31,9 @@ ColumnLayout {
     Layout.fillWidth: true
     Layout.fillHeight: true
 
-    Chamfer {
+    NPlate {
       anchors.fill: parent
       chamferSize: Tokens.chamferModule
-      cutTopRight: true
-      cutBottomLeft: true
       fillColor: Colors.flatFill
     }
 

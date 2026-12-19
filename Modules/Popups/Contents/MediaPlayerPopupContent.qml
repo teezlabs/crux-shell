@@ -42,14 +42,10 @@ ColumnLayout {
       Layout.preferredWidth: 92
       Layout.preferredHeight: 92
 
-      Chamfer {
+      NPlate {
         anchors.fill: parent
         chamferSize: Tokens.chamferModule
-        cutTopRight: true
-        cutBottomLeft: true
-        fillColor: Colors.surfaceContainer
-        strokeColor: Colors.outline
-        strokeWidth: Tokens.borderModule
+        fillColor: Colors.surfaceContainerHigh
       }
 
       Image {

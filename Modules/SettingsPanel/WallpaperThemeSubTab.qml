@@ -23,7 +23,7 @@ NScrollView {
 
       SettingRow {
         label: "Auto-theme"
-        FlatToggle {
+        NToggle {
           checked: Settings.data.wallpaper.autoTheme
           onToggled: checked => Settings.data.wallpaper.autoTheme = checked
         }
@@ -97,11 +97,8 @@ NScrollView {
               width: schemeLabel.implicitWidth + 20
               height: 26
 
-              Chamfer {
+              NPlate {
                 anchors.fill: parent
-                chamferSize: Tokens.chamferIcon
-                cutTopRight: true
-                cutBottomLeft: true
                 fillColor: schemePill.selected ? Colors.flatActive : Colors.flatFill
               }
 
@@ -132,13 +129,13 @@ NScrollView {
       RowLayout {
         spacing: 10
 
-        FlatButton {
+        NButton {
           enabled: Settings.data.wallpaper.path !== "" && !Matugen.running
           text: Matugen.running ? "Generating…" : "Regenerate colors now"
           onClicked: Matugen.generateFrom(Settings.data.wallpaper.path)
         }
 
-        FlatButton {
+        NButton {
           enabled: Settings.data.wallpaper.path !== "" && !Matugen.running
           text: "Cycle color (" + Settings.data.wallpaper.matugenColorIndex + "/4)"
           onClicked: Matugen.cycleColorIndex()
@@ -226,11 +223,8 @@ NScrollView {
             width: tplLabel.implicitWidth + 20
             height: 26
 
-            Chamfer {
+            NPlate {
               anchors.fill: parent
-              chamferSize: Tokens.chamferIcon
-              cutTopRight: true
-              cutBottomLeft: true
               fillColor: tplPill.selected ? Colors.flatActive : Colors.flatFill
             }
 

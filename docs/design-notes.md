@@ -712,52 +712,6 @@ A floating bar with a strip (`Tokens.barPill`) is the same idea as one outlined 
 
 `Chamfer`'s open stroke uses `SquareCap`. Its run starts half a stroke in from the omitted edge, so a flat cap left the corner pixel of the join unpainted, a 1px notch visible in every capture.
 
-## The drawer fillet (ConcaveCorner)
-
-**Removed 2026-10-14 — the user found the flared joint sloppy.** SlideCard
-now meets the bar with straight sides and no fillets; only the two far
-corners are chamfered, and the rim light is off on the bar-facing edge (it
-drew a seam there once the fillets stopped covering its ends). Don't bring
-the fillets back. `ConcaveCorner.qml` stays in the UI kit, unused. The
-history below is kept for context.
-
-A popup that opens off the bar used to read as a separate box parked next
-to a strip. noctalia solves this with a concave corner at each end of the
-shared edge, so the panel appears to flare outward and merge into the bar.
-Its version lives in `Modules/MainScreen/Backgrounds/ShapeCornerHelper.qml`
-— a per-corner inversion built from `PathArc` direction plus sign
-multipliers. crux's `Widgets/ConcaveCorner.qml` draws one corner and
-rotates it 0/90/180/270 instead; the geometry is identical every time, so
-four hand-written variants would be four places to get it wrong.
-
-Two things were not obvious:
-
-**Fill alone is invisible.** noctalia's panels are solid surfaces, so a
-fillet filled with the panel colour is all it needs. crux's panels read by
-their *outline* — over a dark wallpaper a surface-coloured fillet is
-indistinguishable from the desktop behind it. `ConcaveCorner` therefore
-strokes the arc as well, and only the arc: its two straight legs sit flush
-against the panel and the bar, so stroking them would draw a seam through
-the exact junction the shape exists to hide.
-
-**The card's own stroke has to get out of the way.** With
-`omitStrokeSide` the card already skips the edge touching the bar, but its
-two side strokes still ran the full height. The arc leaves the side one
-`cornerSize` below that edge, so the leftover stub above the tangent point
-made the junction render as a Y. `Chamfer.strokeTrim` pulls both free ends
-of the open stroke back along their own edges by that distance; the side
-stroke now ends exactly where the arc picks it up.
-
-`SlideCard` keeps `clip: false` and moved its clipped content into an
-inner `body` item — the fillets deliberately paint outside the card's
-bounds, while the collapse animation still needs the content clipped.
-
-Verifying this needed rendered pixels, not logs: every wrong version above
-booted clean. Tinting `_cornerFill` bright red and counting matching
-pixels in a `grim` capture located the shapes; column probes
-(`im.getpixel` down a few x values across the junction) gave the exact
-tangent points.
-
 ## The tray drawer
 
 Pinned tray icons stay in the bar; everything else hides behind a chevron

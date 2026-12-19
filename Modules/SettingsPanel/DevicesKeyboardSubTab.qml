@@ -96,28 +96,28 @@ NScrollView {
 
       SettingRow {
         label: "Show Caps Lock"
-        FlatToggle {
+        NToggle {
           checked: Settings.data.lockKeys.showCapsLock
           onToggled: checked => Settings.data.lockKeys.showCapsLock = checked
         }
       }
       SettingRow {
         label: "Show Num Lock"
-        FlatToggle {
+        NToggle {
           checked: Settings.data.lockKeys.showNumLock
           onToggled: checked => Settings.data.lockKeys.showNumLock = checked
         }
       }
       SettingRow {
         label: "Show Scroll Lock"
-        FlatToggle {
+        NToggle {
           checked: Settings.data.lockKeys.showScrollLock
           onToggled: checked => Settings.data.lockKeys.showScrollLock = checked
         }
       }
       SettingRow {
         label: "Hide when off"
-        FlatToggle {
+        NToggle {
           checked: Settings.data.lockKeys.hideWhenOff
           onToggled: checked => Settings.data.lockKeys.hideWhenOff = checked
         }
@@ -129,7 +129,7 @@ NScrollView {
 
       SettingRow {
         label: "Reverse scrolling"
-        FlatToggle {
+        NToggle {
           checked: Settings.data.general.reverseScroll
           onToggled: checked => Settings.data.general.reverseScroll = checked
         }

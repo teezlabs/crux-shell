@@ -168,11 +168,8 @@ ColumnLayout {
             Layout.fillWidth: true
             implicitHeight: tileCol.implicitHeight + Tokens.spaceMd * 2
 
-            Chamfer {
+            NPlate {
               anchors.fill: parent
-              chamferSize: Tokens.chamferIcon
-              cutTopRight: true
-              cutBottomLeft: true
               fillColor: Colors.surfaceContainerHigh
             }
 

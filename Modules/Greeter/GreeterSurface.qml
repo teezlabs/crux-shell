@@ -167,9 +167,7 @@ PanelWindow {
             chamferSize: Tokens.chamferIcon
             cutTopRight: true
             cutBottomLeft: true
-            fillColor: powerBtn.armed ? Colors.alpha(Colors.error, 0.25) : (powerHover.hovered ? Colors.surfaceContainerHigh : "transparent")
-            strokeColor: Colors.alpha(Colors.error, powerBtn.armed ? 1 : (powerHover.hovered ? 0.7 : 0.4))
-            strokeWidth: Tokens.borderModule
+            fillColor: Colors.alpha(Colors.error, powerBtn.armed ? 0.4 : powerHover.hovered ? 0.26 : 0.16)
           }
 
           Canvas {
@@ -279,9 +277,7 @@ PanelWindow {
             chamferSize: Tokens.chamferIcon
             cutTopRight: true
             cutBottomLeft: true
-            fillColor: userPill.selected ? Colors.primary : Colors.alpha(Colors.surfaceContainerHigh, userHover.hovered ? 0.9 : 0.6)
-            strokeColor: userPill.selected ? Colors.primary : Colors.outline
-            strokeWidth: Tokens.borderModule
+            fillColor: userPill.selected ? Colors.primary : userHover.hovered ? Colors.flatHover : Colors.flatFill
           }
 
           NText {
@@ -315,7 +311,7 @@ PanelWindow {
         cutTopRight: true
         cutBottomLeft: true
         fillColor: Colors.alpha(Colors.surface, Tokens.panelOpacity)
-        strokeColor: passwordInput.activeFocus ? Colors.primary : Colors.outline
+        strokeColor: passwordInput.activeFocus ? Colors.primary : Colors.panelLine
         strokeWidth: Tokens.borderPanel
       }
 

@@ -70,13 +70,11 @@ PanelWindow {
     width: 220
     height: Math.min(480, list.contentHeight + 8) + (pinRow.visible ? pinRow.height + 5 : 0)
 
-    Chamfer {
+    NPlate {
       anchors.fill: parent
       chamferSize: Tokens.chamferPanel
-      cutTopRight: true
-      cutBottomLeft: true
       fillColor: Colors.alpha(Colors.surface, Tokens.panelOpacity)
-      strokeColor: Colors.outline
+      strokeColor: Colors.panelLine
       strokeWidth: Tokens.borderPanel
     }
 

@@ -70,7 +70,7 @@ NScrollView {
           required property string modelData
           label: modelData
 
-          FlatTextInput {
+          NTextInput {
             Layout.preferredWidth: 130
             text: Settings.data.sessionMenu.actionNames[modelData] || ""
             placeholderText: "Rename"
@@ -79,7 +79,7 @@ NScrollView {
 
           RowLayout {
             spacing: 6
-            FlatToggle {
+            NToggle {
               checked: Settings.data.sessionMenu.enabledActions.indexOf(modelData) !== -1
               onToggled: root.toggleInList("enabledActions", modelData)
             }
@@ -92,7 +92,7 @@ NScrollView {
 
           RowLayout {
             spacing: 6
-            FlatToggle {
+            NToggle {
               checked: Settings.data.sessionMenu.confirmActions.indexOf(modelData) !== -1
               onToggled: root.toggleInList("confirmActions", modelData)
             }
@@ -125,7 +125,7 @@ NScrollView {
           Layout.fillWidth: true
           spacing: Tokens.spaceMd
 
-          FlatTextInput {
+          NTextInput {
             Layout.preferredWidth: 110
             text: customRow.entry.label || ""
             placeholderText: "Name"
@@ -133,7 +133,7 @@ NScrollView {
               "label": text.trim()
             })
           }
-          FlatTextInput {
+          NTextInput {
             Layout.preferredWidth: 42
             text: customRow.entry.key || ""
             placeholderText: "Key"
@@ -145,7 +145,7 @@ NScrollView {
               "key": text.toUpperCase()
             })
           }
-          FlatTextInput {
+          NTextInput {
             Layout.fillWidth: true
             text: customRow.entry.command || ""
             placeholderText: "Command"
@@ -153,7 +153,7 @@ NScrollView {
               "command": text.trim()
             })
           }
-          FlatToggle {
+          NToggle {
             checked: customRow.entry.confirm === true
             onToggled: checked => root.updateCustom(customRow.index, {
               "confirm": checked
@@ -164,14 +164,14 @@ NScrollView {
             color: Colors.hintText
             size: NText.Size.Body
           }
-          FlatButton {
+          NButton {
             text: "Remove"
             onClicked: root.removeCustom(customRow.index)
           }
         }
       }
 
-      FlatButton {
+      NButton {
         text: "Add action"
         onClicked: Settings.data.sessionMenu.customActions = Settings.data.sessionMenu.customActions.concat([
           {

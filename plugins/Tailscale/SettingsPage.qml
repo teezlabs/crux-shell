@@ -98,7 +98,7 @@ NScrollView {
       SettingRow {
         label: !TailscaleState.available ? "Tailscale isn't running" : TailscaleState.busy ? (TailscaleState.active ? "Disconnecting…" : "Connecting…") : TailscaleState.active ? "Connected" : "Disconnected"
         description: !TailscaleState.available ? "Install it, then start the tailscaled service." : TailscaleState.needsLogin ? "Log in first: run tailscale login in a terminal." : ""
-        FlatToggle {
+        NToggle {
           visible: TailscaleState.available && !TailscaleState.needsLogin
           enabled: !TailscaleState.busy
           opacity: enabled ? 1 : 0.5
@@ -150,7 +150,7 @@ NScrollView {
       SettingRow {
         label: "Use Tailscale DNS"
         description: "Reach devices by name"
-        FlatToggle {
+        NToggle {
           checked: TailscaleState.acceptDns
           onToggled: checked => TailscaleState.setPref("accept-dns", checked)
         }
@@ -158,7 +158,7 @@ NScrollView {
       SettingRow {
         label: "Use shared networks"
         description: "Reach networks your other devices share"
-        FlatToggle {
+        NToggle {
           checked: TailscaleState.acceptRoutes
           onToggled: checked => TailscaleState.setPref("accept-routes", checked)
         }
@@ -166,7 +166,7 @@ NScrollView {
       SettingRow {
         label: "Block incoming connections"
         description: "Your other devices can't connect to this PC"
-        FlatToggle {
+        NToggle {
           checked: TailscaleState.shieldsUp
           onToggled: checked => TailscaleState.setPref("shields-up", checked)
         }

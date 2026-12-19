@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import qs.Commons
 
-// Chamfered pills, exactly one selected, bindable straight to a setting.
+// Material segmented buttons, chamfered: exactly one selected, bindable straight to a setting.
 RowLayout {
   id: root
 
@@ -49,12 +49,9 @@ RowLayout {
       implicitWidth: Math.max(root.tileWidth, tileLabel.implicitWidth + 20)
       implicitHeight: root.tileHeight
 
-      Chamfer {
+      NPlate {
         anchors.fill: parent
-        chamferSize: Tokens.chamferIcon
-        cutTopRight: true
-        cutBottomLeft: true
-        fillColor: tile.active ? Colors.flatActive : (tileHover.hovered ? Colors.flatHover : Colors.flatFill)
+        fillColor: tile.active ? Colors.primary : (tileHover.hovered ? Colors.flatHover : Colors.flatFill)
       }
 
       NText {
@@ -63,7 +60,7 @@ RowLayout {
         text: root.uppercase ? String(tile.modelData.label).toUpperCase() : tile.modelData.label
         size: NText.Size.Caption
         tracking: true
-        color: tile.active ? Colors.primary : Colors.surfaceTextMuted
+        color: tile.active ? Colors.primaryText : Colors.surfaceTextMuted
       }
 
       HoverHandler {

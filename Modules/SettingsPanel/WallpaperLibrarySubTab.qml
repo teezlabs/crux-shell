@@ -51,7 +51,7 @@ NScrollView {
           Layout.fillWidth: true
           spacing: 10
 
-          FlatTextInput {
+          NTextInput {
             id: dirInput
             Layout.fillWidth: true
             height: 28
@@ -93,11 +93,8 @@ NScrollView {
               Layout.preferredWidth: thumbGrid.cellWidth
               Layout.preferredHeight: thumbGrid.cellHeight
 
-              Chamfer {
+              NPlate {
                 anchors.fill: parent
-                chamferSize: Tokens.chamferIcon
-                cutTopRight: true
-                cutBottomLeft: true
                 fillColor: Colors.flatFill
                 strokeColor: thumb.isCurrent ? Colors.primary : (thumbHover.hovered ? Colors.alpha(Colors.primary, 0.5) : "transparent")
                 strokeWidth: thumb.isCurrent ? 2 : Tokens.borderModule
@@ -139,7 +136,7 @@ NScrollView {
 
       SettingRow {
         label: "Close on select"
-        FlatToggle {
+        NToggle {
           checked: Settings.data.wallpaper.closeOnSelect
           onToggled: checked => Settings.data.wallpaper.closeOnSelect = checked
         }
@@ -156,7 +153,7 @@ NScrollView {
 
       SettingRow {
         label: "Auto-cycle"
-        FlatToggle {
+        NToggle {
           checked: Settings.data.wallpaper.autoCycle
           onToggled: checked => Settings.data.wallpaper.autoCycle = checked
         }
@@ -189,7 +186,7 @@ NScrollView {
           }
         }
 
-        FlatSlider {
+        NSlider {
           Layout.fillWidth: true
           from: 1
           to: 240
@@ -235,11 +232,8 @@ NScrollView {
             width: orderLabel.implicitWidth + 20
             height: 26
 
-            Chamfer {
+            NPlate {
               anchors.fill: parent
-              chamferSize: Tokens.chamferIcon
-              cutTopRight: true
-              cutBottomLeft: true
               fillColor: orderPill.selected ? Colors.flatActive : Colors.flatFill
             }
 
@@ -325,7 +319,7 @@ NScrollView {
           }
         }
 
-        FlatSlider {
+        NSlider {
           Layout.fillWidth: true
           from: 200
           to: 2000
@@ -355,7 +349,7 @@ NScrollView {
           }
         }
 
-        FlatSlider {
+        NSlider {
           Layout.fillWidth: true
           from: 0
           to: 0.3
@@ -382,11 +376,8 @@ NScrollView {
         Item {
           Layout.fillWidth: true
           height: 28
-          Chamfer {
+          NPlate {
             anchors.fill: parent
-            chamferSize: Tokens.chamferIcon
-            cutTopRight: true
-            cutBottomLeft: true
             fillColor: Colors.flatFill
             strokeColor: whApiKeyInput.activeFocus ? Colors.primary : "transparent"
             strokeWidth: Tokens.borderModule

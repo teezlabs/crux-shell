@@ -30,7 +30,7 @@ NScrollView {
             readonly property bool enabled_: Settings.data.bar.monitors.length === 0 || Settings.data.bar.monitors.includes(modelData.name)
             spacing: 10
 
-            FlatToggle {
+            NToggle {
               checked: parent.enabled_
               onToggled: {
                 var list = Settings.data.bar.monitors.slice();
@@ -84,7 +84,7 @@ NScrollView {
             RowLayout {
               spacing: 10
 
-              FlatToggle {
+              NToggle {
                 checked: overrideRow.isCustom
                 onToggled: {
                   if (overrideRow.isCustom) {

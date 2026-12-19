@@ -1,7 +1,7 @@
 import QtQuick
 import qs.Commons
 
-// Chamfered button: neutral (default), accent for a call to action, destructive on the error tone.
+// Material button, chamfered: tonal (default), filled for a call to action, tinted for destructive.
 // TapHandler/HoverHandler only; a MouseArea breaks bar drag reordering.
 Item {
   id: root
@@ -10,11 +10,9 @@ Item {
   // "neutral" | "accent" | "destructive"
   property string variant: "neutral"
   property bool uppercase: false
-  property int textSize: NText.Size.BodySm
+  property int textSize: NText.Size.Body
   property bool invertChamfer: false
   property real horizontalPadding: 12
-  // No outline; the fill alone marks it as a control.
-  property bool flat: false
   // Extra content left of the label — an icon, a swatch, a status dot.
   default property alias content: leading.data
 
@@ -25,24 +23,13 @@ Item {
   readonly property bool destructive: root.variant === "destructive"
 
   readonly property color fill: {
-    if (root.flat)
-      return root.accent ? Colors.flatActive : (hover.hovered ? Colors.flatHover : Colors.flatFill);
-    if (hover.hovered)
-      return Colors.surfaceContainerHigh;
-    return root.accent ? Colors.primaryContainer : Colors.surfaceContainer;
-  }
-  readonly property color stroke: {
-    if (root.destructive)
-      return Colors.alpha(Colors.error, Tokens.destructiveBorderAlpha);
-    return root.accent ? Colors.primary : Colors.outline;
-  }
-  readonly property color labelColor: {
-    if (root.destructive)
-      return Colors.error;
     if (root.accent)
-      return root.flat ? Colors.primary : Colors.primaryContainerText;
-    return Colors.surfaceText;
+      return hover.hovered ? Colors.mix(Colors.primary, Colors.surfaceText, 0.12) : Colors.primary;
+    if (root.destructive)
+      return Colors.alpha(Colors.error, hover.hovered ? 0.26 : 0.16);
+    return hover.hovered ? Colors.flatHover : Colors.flatFill;
   }
+  readonly property color labelColor: root.accent ? Colors.primaryText : root.destructive ? Colors.error : Colors.surfaceText
 
   implicitHeight: 30
   implicitWidth: leading.implicitWidth + (leading.implicitWidth > 0 && label.implicitWidth > 0 ? 6 : 0) + label.implicitWidth + root.horizontalPadding * 2
@@ -56,8 +43,6 @@ Item {
     cutTopRight: !root.invertChamfer
     cutBottomLeft: !root.invertChamfer
     fillColor: root.fill
-    strokeColor: root.stroke
-    strokeWidth: root.flat ? 0 : Tokens.borderModule
   }
 
   Row {

@@ -57,7 +57,7 @@ NScrollView {
 
     SettingRow {
       label: "Respect app timeout"
-      FlatToggle {
+      NToggle {
         checked: Settings.data.notifications.respectAppExpireTimeout
         onToggled: checked => Settings.data.notifications.respectAppExpireTimeout = checked
       }

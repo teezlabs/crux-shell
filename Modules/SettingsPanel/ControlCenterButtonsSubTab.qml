@@ -41,7 +41,7 @@ NScrollView {
       label: "Screenshot command"
       description: "Flags work, e.g. rishot -c"
 
-      FlatTextInput {
+      NTextInput {
         Layout.preferredWidth: 220
         height: 28
         text: Settings.data.controlCenter.screenshotCommand

@@ -131,11 +131,8 @@ Item {
         }
       }
 
-      Chamfer {
+      NPlate {
         anchors.fill: parent
-        chamferSize: Tokens.chamferIcon
-        cutTopRight: true
-        cutBottomLeft: true
         fillColor: tile.held ? Colors.surfaceContainerHigh : (tileHover.hovered ? Colors.flatHover : Colors.flatFill)
         strokeColor: Colors.primary
         strokeWidth: tile.held ? Tokens.borderModule : 0
@@ -232,7 +229,7 @@ Item {
           color: hovered ? Colors.error : Colors.hintText
           onClicked: Qt.callLater(root.removed, tile.index)
         }
-        FlatToggle {
+        NToggle {
           visible: root.toggles && !tile.modelData.fixed
           checked: !!tile.modelData.on
           onToggled: checked => Qt.callLater(root.toggled, tile.index, checked)
@@ -255,7 +252,7 @@ Item {
     }
   }
 
-  FlatComboBox {
+  NComboBox {
     id: adder
     visible: root.addModel.length > 0 && !root.foreignOver
     x: root.slotX(root.count)

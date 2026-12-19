@@ -150,14 +150,12 @@ Item {
             }
           }
 
-          Chamfer {
+          NPlate {
             anchors.centerIn: parent
             visible: root.boxes
             width: root.vertical ? 10 : parent.width
             height: root.vertical ? parent.height : 10
             chamferSize: 3
-            cutTopRight: true
-            cutBottomLeft: true
             fillColor: cell.active ? Colors.primary : cell.shown ? Colors.alpha(Colors.primary, 0.6) : cell.occupied ? Colors.alpha(Colors.surfaceText, 0.5) : Colors.alpha(Colors.surfaceText, 0.15)
           }
           readonly property bool isFirst: index === 0

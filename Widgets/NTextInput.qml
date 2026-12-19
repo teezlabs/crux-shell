@@ -1,7 +1,7 @@
 import QtQuick
 import qs.Commons
 
-// Chamfered single-line text field.
+// Material filled text field, chamfered; outlined only while focused.
 Item {
   id: root
 
@@ -14,9 +14,7 @@ Item {
   property bool mono: false
   // Overrides the token family, for font-picker fields previewing their value.
   property string fontFamily: ""
-  // Outlined only while focused.
-  property bool flat: false
-  property color fillColor: root.flat ? Colors.flatFill : Colors.surface
+  property color fillColor: Colors.flatFill
   property real horizontalPadding: 8
 
   signal editingFinished
@@ -31,13 +29,10 @@ Item {
     input.forceActiveFocus();
   }
 
-  Chamfer {
+  NPlate {
     anchors.fill: parent
-    chamferSize: Tokens.chamferIcon
-    cutTopRight: true
-    cutBottomLeft: true
     fillColor: root.fillColor
-    strokeColor: input.activeFocus ? Colors.primary : (root.flat ? "transparent" : Colors.outline)
+    strokeColor: input.activeFocus ? Colors.primary : "transparent"
     strokeWidth: Tokens.borderModule
   }
 
@@ -45,9 +40,9 @@ Item {
     id: placeholder
     anchors.fill: input
     visible: input.text === "" && !input.activeFocus
-    size: root.flat ? NText.Size.Body : NText.Size.BodySm
+    size: NText.Size.Body
     mono: root.mono
-    color: root.flat ? Colors.labelText : Colors.disabledText
+    color: Colors.hintText
     verticalAlignment: Text.AlignVCenter
   }
 
@@ -62,7 +57,7 @@ Item {
     selectionColor: Colors.primaryContainer
     selectedTextColor: Colors.primaryContainerText
     font.family: root.fontFamily !== "" ? root.fontFamily : (root.mono ? Tokens.monoFontFamily : Tokens.fontFamily)
-    font.pixelSize: root.flat ? Tokens.bodySize : Tokens.bodySmSize
+    font.pixelSize: Tokens.bodySize
     selectByMouse: true
     onEditingFinished: root.editingFinished()
     onAccepted: root.accepted()

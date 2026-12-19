@@ -32,13 +32,11 @@ Row {
       implicitWidth: root.screenWidth
       implicitHeight: root.screenHeight + Tokens.spaceMd + label.implicitHeight
 
-      Chamfer {
+      NPlate {
         id: monitor
         width: root.screenWidth
         height: root.screenHeight
         chamferSize: Tokens.chamferModule
-        cutTopRight: true
-        cutBottomLeft: true
         fillColor: choice.active ? Colors.flatActive : (hover.hovered ? Colors.flatHover : Colors.flatFill)
         strokeColor: choice.active ? Colors.primary : "transparent"
         strokeWidth: Tokens.borderModule

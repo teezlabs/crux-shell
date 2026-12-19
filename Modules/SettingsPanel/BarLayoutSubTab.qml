@@ -56,11 +56,8 @@ NScrollView {
             Layout.preferredWidth: densityLabel.implicitWidth + 20
             height: 26
 
-            Chamfer {
+            NPlate {
               anchors.fill: parent
-              chamferSize: Tokens.chamferIcon
-              cutTopRight: true
-              cutBottomLeft: true
               fillColor: densityHover.hovered ? Colors.flatHover : Colors.flatFill
             }
 
@@ -132,7 +129,7 @@ NScrollView {
 
       SettingRow {
         label: "Group sections"
-        FlatToggle {
+        NToggle {
           // A bar background always groups.
           enabled: !Settings.data.bar.showBackground
           opacity: enabled ? 1 : 0.4
@@ -148,7 +145,7 @@ NScrollView {
 
       SettingRow {
         label: "Floating"
-        FlatToggle {
+        NToggle {
           checked: Settings.data.bar.floating
           onToggled: checked => Settings.data.bar.floating = checked
         }

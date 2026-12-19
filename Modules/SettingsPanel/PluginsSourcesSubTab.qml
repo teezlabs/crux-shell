@@ -29,11 +29,8 @@ NScrollView {
           Layout.fillWidth: true
           Layout.preferredHeight: 30
 
-          Chamfer {
+          NPlate {
             anchors.fill: parent
-            chamferSize: Tokens.chamferIcon
-            cutTopRight: true
-            cutBottomLeft: true
             fillColor: Colors.flatFill
             strokeColor: urlInput.activeFocus ? Colors.primary : "transparent"
             strokeWidth: Tokens.borderModule
@@ -69,11 +66,8 @@ NScrollView {
             Layout.fillWidth: true
             Layout.preferredHeight: 30
 
-            Chamfer {
+            NPlate {
               anchors.fill: parent
-              chamferSize: Tokens.chamferIcon
-              cutTopRight: true
-              cutBottomLeft: true
               fillColor: Colors.flatFill
               strokeColor: nameInput.activeFocus ? Colors.primary : "transparent"
               strokeWidth: Tokens.borderModule
@@ -106,11 +100,8 @@ NScrollView {
             width: addLabel.implicitWidth + 24
             height: 28
 
-            Chamfer {
+            NPlate {
               anchors.fill: parent
-              chamferSize: Tokens.chamferIcon
-              cutTopRight: true
-              cutBottomLeft: true
               fillColor: addHover.hovered ? Colors.flatHover : Colors.flatFill
             }
             NText {
@@ -164,11 +155,8 @@ NScrollView {
             Layout.fillWidth: true
             height: 40
 
-            Chamfer {
+            NPlate {
               anchors.fill: parent
-              chamferSize: Tokens.chamferIcon
-              cutTopRight: true
-              cutBottomLeft: true
               fillColor: Colors.flatFill
             }
 
@@ -197,7 +185,7 @@ NScrollView {
                 }
               }
 
-              FlatToggle {
+              NToggle {
                 checked: srcRow.modelData.enabled !== false
                 onToggled: checked => {
                   var list = Settings.data.plugins.sources.slice();

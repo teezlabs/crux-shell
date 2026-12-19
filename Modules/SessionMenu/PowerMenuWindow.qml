@@ -150,20 +150,16 @@ NPanelWindow {
   }
 
   // Nearly transparent backdrop that gives Hyprland something to blur behind the tiles.
-  Chamfer {
+  NPlate {
     readonly property int pad: 20
     x: layout.x - pad
     y: layout.y - pad
     width: layout.width + pad * 2
     height: layout.height + pad * 2
     chamferSize: Tokens.chamferPanel
-    cutTopRight: true
-    cutBottomLeft: true
     fillColor: Colors.alpha(Colors.surface, 0.18)
-    strokeColor: Colors.alpha(Colors.outline, 0.4)
+    strokeColor: Settings.data.bar.showBorder ? Colors.barLine : "transparent"
     strokeWidth: Tokens.borderModule
-    // No shadow: its soft pixels get blurred into a halo under this namespace's blur threshold.
-    rimLight: true
   }
 
   ColumnLayout {
@@ -192,20 +188,11 @@ NPanelWindow {
           width: 108
           height: 108
 
-          Chamfer {
+          NPlate {
             anchors.fill: parent
             chamferSize: 10 // spec §6.9: "each chamfered 10px" (an explicit override of the shared 8-10px tier)
-            cutTopRight: true
-            cutBottomLeft: true
-            // Spec: LOCK is default-focused with a flat primary_container fill.
-            fillColor: Colors.alpha(tile.selected ? Colors.primaryContainer : Colors.surfaceContainer, Tokens.barModuleOpacity)
-            shadow: true
-            shadowBlur: Tokens.shadowBlurCard
-            shadowOpacity: Tokens.shadowOpacityCard
-            shadowOffset: Tokens.shadowOffsetCard
-            rimLight: true
-            rimOpacity: Tokens.rimOpacityCard
-            strokeColor: tile.armed ? Colors.error : (tile.hasPermanentTint ? tile.permanentTint : (tile.selected ? Colors.primary : Colors.outline))
+            fillColor: tile.selected ? Colors.primaryContainer : tile.hasPermanentTint ? Colors.alpha(tile.permanentTint, 0.16) : Colors.alpha(Colors.surfaceContainerHigh, Tokens.barModuleOpacity)
+            strokeColor: tile.armed ? Colors.error : tile.selected ? tile.accentColor : "transparent"
             strokeWidth: tile.selected || tile.armed ? 2 : Tokens.borderModule
           }
 

@@ -48,7 +48,7 @@ NScrollView {
 
     SettingRow {
       label: "Show weather"
-      FlatToggle {
+      NToggle {
         checked: Settings.data.controlCenter.showWeather
         onToggled: checked => Settings.data.controlCenter.showWeather = checked
       }

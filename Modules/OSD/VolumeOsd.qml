@@ -90,7 +90,7 @@ PanelWindow {
       cutBottomLeft: true
       cutBottomRight: false
       fillColor: Colors.alpha(Colors.surface, Settings.data.osd.backgroundOpacity)
-      strokeColor: root.muted ? Colors.alpha(Colors.error, Tokens.destructiveBorderAlpha) : Colors.outline
+      strokeColor: root.muted ? Colors.alpha(Colors.error, Tokens.destructiveBorderAlpha) : Colors.panelLine
       strokeWidth: Tokens.borderPanel
     }
 

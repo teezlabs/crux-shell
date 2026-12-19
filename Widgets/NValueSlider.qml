@@ -22,7 +22,6 @@ RowLayout {
 
   NSlider {
     id: slider
-    flat: true
     Layout.fillWidth: root.sliderWidth <= 0
     Layout.preferredWidth: root.sliderWidth > 0 ? root.sliderWidth : implicitWidth
     from: root.from

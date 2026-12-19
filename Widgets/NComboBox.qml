@@ -12,11 +12,10 @@ Item {
   property string placeholder: ""
   // Prefix before the value ("QUALITY: 1080p+") for compact filter rails.
   property string label: ""
-  property int textSize: NText.Size.BodySm
+  property int textSize: NText.Size.Body
   property real popupMaxHeight: 220
   // A long list (font families run to ~600) needs filtering to be usable.
   property bool searchable: false
-  property bool flat: false
   property string query: ""
 
   signal selected(string key)
@@ -70,14 +69,11 @@ Item {
   implicitHeight: 28
   opacity: enabled ? 1.0 : 0.5
 
-  Chamfer {
+  NPlate {
     anchors.fill: parent
-    chamferSize: Tokens.chamferIcon
-    cutTopRight: true
-    cutBottomLeft: true
-    fillColor: root.flat ? (hover.hovered || popup.opened ? Colors.flatHover : Colors.flatFill) : (hover.hovered || popup.opened ? Colors.surfaceContainerHigh : Colors.surfaceContainer)
-    strokeColor: popup.opened ? Colors.primary : Colors.outline
-    strokeWidth: root.flat ? 0 : Tokens.borderModule
+    fillColor: hover.hovered || popup.opened ? Colors.flatHover : Colors.flatFill
+    strokeColor: popup.opened ? Colors.primary : "transparent"
+    strokeWidth: Tokens.borderModule
   }
 
   NText {
@@ -89,7 +85,7 @@ Item {
     anchors.verticalCenter: parent.verticalCenter
     text: root.label === "" ? root.currentLabel : (root.label + ": " + root.currentLabel)
     size: root.textSize
-    color: root.currentKey === "" ? (root.flat ? Colors.hintText : Colors.labelText) : Colors.surfaceText
+    color: root.currentKey === "" ? Colors.hintText : Colors.surfaceText
   }
 
   // Caret drawn geometrically — no glyph font dependency.
@@ -137,10 +133,7 @@ Item {
     implicitHeight: Math.min(root.popupMaxHeight, list.contentHeight + 8 + (root.searchable ? 30 : 0))
     padding: 4
 
-    background: Chamfer {
-      chamferSize: Tokens.chamferIcon
-      cutTopRight: true
-      cutBottomLeft: true
+    background: NPlate {
       fillColor: Colors.surfaceContainerHigh
       strokeColor: Colors.outline
       strokeWidth: Tokens.borderModule
@@ -199,7 +192,7 @@ Item {
 
         Rectangle {
           anchors.fill: parent
-          color: row.current && root.flat ? Colors.flatActive : (rowHover.hovered ? Colors.surfaceContainer : "transparent")
+          color: row.current ? Colors.flatActive : (rowHover.hovered ? Colors.surfaceContainer : "transparent")
         }
 
         // Selection marker, per the spec's left-edge marker convention.

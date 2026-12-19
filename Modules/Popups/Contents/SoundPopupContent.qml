@@ -47,14 +47,9 @@ ColumnLayout {
       width: 28
       height: 28
 
-      Chamfer {
+      NPlate {
         anchors.fill: parent
-        chamferSize: Tokens.chamferIcon
-        cutTopRight: true
-        cutBottomLeft: true
-        fillColor: hoverMute.hovered ? Colors.surfaceContainerHigh : Colors.surfaceContainer
-        strokeColor: root.muted ? Colors.alpha(Colors.error, Tokens.destructiveBorderAlpha) : Colors.outline
-        strokeWidth: Tokens.borderModule
+        fillColor: root.muted ? Colors.alpha(Colors.error, 0.16) : (hoverMute.hovered ? Colors.flatHover : Colors.flatFill)
       }
 
       NText {

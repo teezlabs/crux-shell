@@ -59,7 +59,7 @@ NScrollView {
               Layout.fillWidth: true
             }
 
-            FlatToggle {
+            NToggle {
               checked: netRow.modelData.autoconnect
               onToggled: checked => NetworkManager.setAutoconnect(netRow.modelData.uuid, checked)
             }

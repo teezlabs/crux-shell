@@ -13,14 +13,9 @@ Item {
   implicitWidth: label.implicitWidth + 18
   implicitHeight: 24
 
-  Chamfer {
+  NPlate {
     anchors.fill: parent
-    chamferSize: Tokens.chamferIcon
-    cutTopRight: true
-    cutBottomLeft: true
-    fillColor: root.selected ? Colors.primaryContainer : (hover.hovered ? Colors.surfaceContainerHigh : Colors.surfaceContainer)
-    strokeColor: root.selected ? Colors.primary : Colors.outline
-    strokeWidth: Tokens.borderModule
+    fillColor: root.selected ? Colors.primaryContainer : (hover.hovered ? Colors.flatHover : Colors.flatFill)
   }
 
   NText {

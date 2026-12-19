@@ -9,6 +9,12 @@
         "title": "A new look for the bar",
         "text": "Each group of widgets sits in its own block, and popups join the bar. Pick boxes or numbers for workspaces.",
         "page": "bar/appearance"
+      },
+      {
+        "symbol": "computer",
+        "title": "New controls",
+        "text": "Switches, sliders, buttons and fields have one Material look everywhere.",
+        "page": ""
       }
     ]
   },

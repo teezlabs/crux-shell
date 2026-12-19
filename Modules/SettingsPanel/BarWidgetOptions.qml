@@ -23,7 +23,7 @@ ColumnLayout {
     property string hint: ""
     visible: root.kind === "CustomButton"
 
-    FlatTextInput {
+    NTextInput {
       Layout.fillWidth: true
       height: 28
       text: root.widget[field.key] || ""
@@ -96,7 +96,7 @@ ColumnLayout {
     visible: root.kind === "Tray"
     label: "Drawer"
     description: "Tuck away icons that aren't pinned"
-    FlatToggle {
+    NToggle {
       checked: root.widget.drawer !== false
       onToggled: checked => root.changed({
                                            "drawer": checked
@@ -106,7 +106,7 @@ ColumnLayout {
   SettingRow {
     visible: root.kind === "Tray"
     label: "Hide inactive icons"
-    FlatToggle {
+    NToggle {
       checked: root.widget.hidePassive === true
       onToggled: checked => root.changed({
                                            "hidePassive": checked

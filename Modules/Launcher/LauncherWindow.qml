@@ -224,7 +224,7 @@ NPanelWindow {
       cutBottomLeft: true
       cutBottomRight: false
       fillColor: Colors.alpha(Colors.surface, Tokens.panelOpacity)
-      strokeColor: Colors.outline
+      strokeColor: Colors.panelLine
       strokeWidth: Tokens.borderPanel
       shadow: true
       rimLight: true
@@ -419,27 +419,14 @@ NPanelWindow {
           width: ListView.view.width
           height: 48
 
-          Rectangle {
+          NPlate {
             anchors.fill: parent
-            color: rowItem.selected ? Colors.primaryContainer : "transparent"
-          }
-
-          Rectangle {
+            anchors.leftMargin: Tokens.spaceMd
+            anchors.rightMargin: Tokens.spaceMd
+            anchors.topMargin: 2
+            anchors.bottomMargin: 2
             visible: rowItem.selected
-            anchors.left: parent.left
-            anchors.top: parent.top
-            anchors.bottom: parent.bottom
-            width: 2
-            color: Colors.primary
-          }
-
-          Rectangle {
-            visible: !rowItem.selected
-            anchors.bottom: parent.bottom
-            anchors.left: parent.left
-            anchors.right: parent.right
-            height: 1
-            color: Colors.surfaceContainerHigh
+            fillColor: Colors.primaryContainer
           }
 
           RowLayout {
@@ -460,14 +447,9 @@ NPanelWindow {
               Layout.preferredHeight: 22
 
               // Fixed-size wrapper, not Layout.* directly on the Shape — avoids an infinite "_points" binding loop.
-              Chamfer {
+              NPlate {
                 anchors.fill: parent
-                chamferSize: Tokens.chamferIcon
-                cutTopRight: true
-                cutBottomLeft: true
-                fillColor: rowItem.selected ? Colors.primary : "transparent"
-                strokeColor: rowItem.selected ? Colors.primary : Colors.outline
-                strokeWidth: 1
+                fillColor: rowItem.selected ? Colors.primary : Colors.flatFill
               }
 
               // DesktopEntry.icon is a bare icon-theme name, not a path — Quickshell.iconPath() resolves it via the icon theme.
@@ -515,7 +497,7 @@ NPanelWindow {
         id: footer
         Layout.fillWidth: true
         Layout.preferredHeight: 40
-        color: Colors.surfaceContainerLow
+        color: "transparent"
 
         Row {
           anchors.centerIn: parent

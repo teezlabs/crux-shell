@@ -390,13 +390,11 @@ ShellRoot {
 
         // The border option, following the floating bar's chamfered shape. Docked, only the inner edge below has a line:
         // the other sides are the screen's own edges.
-        Chamfer {
+        NPlate {
           // Only around a real strip: without one it boxed in the widget plates, which cut the other corners.
           visible: Settings.data.bar.showBorder && Tokens.barPill
           anchors.fill: parent
           chamferSize: Tokens.chamferBarFloating
-          cutTopRight: true
-          cutBottomLeft: true
           fillColor: "transparent"
           strokeColor: Colors.barLine
           strokeWidth: Settings.data.bar.borderWidth

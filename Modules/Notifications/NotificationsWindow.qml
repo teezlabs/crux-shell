@@ -108,14 +108,12 @@ PanelWindow {
             card.modelData.dismiss()
         }
 
-        Chamfer {
+        NPlate {
           anchors.fill: parent
           chamferSize: Tokens.chamferModule
-          cutTopRight: true
-          cutBottomLeft: true
-          fillColor: Colors.alpha(Colors.surfaceContainer, Settings.data.notifications.backgroundOpacity)
+          fillColor: Colors.alpha(Colors.surfaceContainerHigh, Settings.data.notifications.backgroundOpacity)
           // Urgency shows in the outline, which follows the chamfer; a side stripe would cut across it.
-          strokeColor: card.urgencyLevel === NotificationUrgency.Critical ? card.urgencyColor : Colors.outlineVariant
+          strokeColor: card.urgencyLevel === NotificationUrgency.Critical ? card.urgencyColor : Settings.data.bar.showBorder ? Colors.barLine : "transparent"
           strokeWidth: Tokens.borderModule
           shadow: true
           shadowBlur: Tokens.shadowBlurCard
@@ -214,121 +212,25 @@ PanelWindow {
           RowLayout {
             Layout.fillWidth: true
             Layout.topMargin: 4
-            spacing: 0
-            visible: (card.modelData.actions || []).length > 0 || true
+            spacing: Tokens.spaceSm
 
-            // Adjoining bordered cells with collapsed shared edges; only the first cell draws its own left edge.
             Repeater {
               model: (card.modelData.actions || []).filter(a => a.identifier !== "inline-reply")
-              delegate: Rectangle {
-                id: actionCell
+              delegate: NButton {
                 required property var modelData
                 required property int index
-                readonly property bool isPrimary: index === 0
-                readonly property color tint: isPrimary ? Colors.primary : Colors.labelText
-                Layout.preferredHeight: 26
                 Layout.fillWidth: true
-                color: actHover.hovered ? Colors.alpha(Colors.primary, 0.14) : "transparent"
-
-                Rectangle {
-                  visible: actionCell.isPrimary
-                  anchors.left: parent.left
-                  anchors.top: parent.top
-                  anchors.bottom: parent.bottom
-                  width: Tokens.borderDivider
-                  color: actionCell.tint
-                }
-                Rectangle {
-                  anchors.top: parent.top
-                  anchors.left: parent.left
-                  anchors.right: parent.right
-                  height: Tokens.borderDivider
-                  color: actionCell.tint
-                }
-                Rectangle {
-                  anchors.bottom: parent.bottom
-                  anchors.left: parent.left
-                  anchors.right: parent.right
-                  height: Tokens.borderDivider
-                  color: actionCell.tint
-                }
-                Rectangle {
-                  anchors.right: parent.right
-                  anchors.top: parent.top
-                  anchors.bottom: parent.bottom
-                  width: Tokens.borderDivider
-                  color: actionCell.tint
-                }
-
-                NText {
-                  tracking: true
-                  anchors.centerIn: parent
-                  text: actionCell.modelData.text.toUpperCase()
-                  color: actionCell.tint
-                  size: NText.Size.LabelXs
-                }
-                HoverHandler {
-                  id: actHover
-                  cursorShape: Qt.PointingHandCursor
-                }
-                TapHandler {
-                  onTapped: actionCell.modelData.invoke()
-                }
+                text: modelData.text
+                variant: index === 0 ? "accent" : "neutral"
+                onClicked: modelData.invoke()
               }
             }
 
-            Rectangle {
-              id: dismissCell
-              readonly property bool isPrimary: (card.modelData.actions || []).length === 0
-              readonly property color tint: isPrimary ? Colors.error : Colors.labelText
-              Layout.preferredHeight: 26
+            NButton {
               Layout.fillWidth: true
-              color: dismissHover.hovered ? Colors.alpha(Colors.error, 0.14) : "transparent"
-
-              Rectangle {
-                visible: dismissCell.isPrimary
-                anchors.left: parent.left
-                anchors.top: parent.top
-                anchors.bottom: parent.bottom
-                width: Tokens.borderDivider
-                color: dismissCell.tint
-              }
-              Rectangle {
-                anchors.top: parent.top
-                anchors.left: parent.left
-                anchors.right: parent.right
-                height: Tokens.borderDivider
-                color: dismissCell.tint
-              }
-              Rectangle {
-                anchors.bottom: parent.bottom
-                anchors.left: parent.left
-                anchors.right: parent.right
-                height: Tokens.borderDivider
-                color: dismissCell.tint
-              }
-              Rectangle {
-                anchors.right: parent.right
-                anchors.top: parent.top
-                anchors.bottom: parent.bottom
-                width: Tokens.borderDivider
-                color: dismissCell.tint
-              }
-
-              NText {
-                tracking: true
-                anchors.centerIn: parent
-                text: "DISMISS"
-                color: dismissCell.tint
-                size: NText.Size.LabelXs
-              }
-              HoverHandler {
-                id: dismissHover
-                cursorShape: Qt.PointingHandCursor
-              }
-              TapHandler {
-                onTapped: card.modelData.dismiss()
-              }
+              text: "Dismiss"
+              variant: (card.modelData.actions || []).length === 0 ? "destructive" : "neutral"
+              onClicked: card.modelData.dismiss()
             }
           }
 

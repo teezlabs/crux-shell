@@ -18,7 +18,7 @@ NScrollView {
 
     SettingRow {
       label: "Enabled"
-      FlatToggle {
+      NToggle {
         checked: Settings.data.notifications.enabled
         onToggled: checked => Settings.data.notifications.enabled = checked
       }
@@ -33,7 +33,7 @@ NScrollView {
 
     SettingRow {
       label: "Do not disturb"
-      FlatToggle {
+      NToggle {
         checked: Settings.data.notifications.doNotDisturb
         onToggled: checked => Settings.data.notifications.doNotDisturb = checked
       }

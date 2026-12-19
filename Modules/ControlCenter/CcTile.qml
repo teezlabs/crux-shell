@@ -20,14 +20,10 @@ Item {
   Layout.fillWidth: true
   opacity: root.available ? 1 : 0.45
 
-  Chamfer {
+  NPlate {
     anchors.fill: parent
     chamferSize: Tokens.chamferModule
-    cutTopRight: true
-    cutBottomLeft: true
-    fillColor: root.active ? Colors.alpha(Colors.primary, hover.hovered ? 0.2 : 0.14) : (hover.hovered ? Colors.surfaceContainerHigh : Colors.surfaceContainerLow)
-    strokeColor: root.active ? Colors.alpha(Colors.primary, 0.55) : Colors.outlineVariant
-    strokeWidth: Tokens.borderModule
+    fillColor: root.active ? Colors.alpha(Colors.primary, hover.hovered ? 0.32 : 0.24) : (hover.hovered ? Colors.flatHover : Colors.flatFill)
   }
 
   RowLayout {
@@ -41,11 +37,8 @@ Item {
       Layout.preferredWidth: 34
       Layout.preferredHeight: 34
 
-      Chamfer {
+      NPlate {
         anchors.fill: parent
-        chamferSize: Tokens.chamferIcon
-        cutTopRight: true
-        cutBottomLeft: true
         fillColor: root.active ? Colors.primary : Colors.surfaceContainerHigh
       }
 

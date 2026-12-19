@@ -238,13 +238,11 @@ NPanelWindow {
     width: 1040
     height: 800
 
-    Chamfer {
+    NPlate {
       anchors.fill: parent
       chamferSize: Tokens.chamferPanel
-      cutTopRight: true
-      cutBottomLeft: true
       fillColor: Colors.alpha(Colors.barSurface, Tokens.panelOpacity)
-      strokeColor: Colors.outline
+      strokeColor: Colors.panelLine
       strokeWidth: Tokens.borderPanel
       shadow: true
       rimLight: true

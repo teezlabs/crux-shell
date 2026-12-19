@@ -10,11 +10,8 @@ Item {
   width: resetLabel.implicitWidth + 24
   height: 28
 
-  Chamfer {
+  NPlate {
     anchors.fill: parent
-    chamferSize: Tokens.chamferIcon
-    cutTopRight: true
-    cutBottomLeft: true
     fillColor: resetHover.hovered ? Colors.flatHover : Colors.flatFill
   }
   NText {

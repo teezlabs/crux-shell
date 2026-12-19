@@ -19,7 +19,7 @@ NScrollView {
 
     SettingRow {
       label: "Enabled"
-      FlatToggle {
+      NToggle {
         checked: Settings.data.idle.enabled
         onToggled: checked => Settings.data.idle.enabled = checked
       }
@@ -175,11 +175,8 @@ NScrollView {
     signal committed(string value)
     height: 26
 
-    Chamfer {
+    NPlate {
       anchors.fill: parent
-      chamferSize: Tokens.chamferIcon
-      cutTopRight: true
-      cutBottomLeft: true
       fillColor: Colors.flatFill
       strokeColor: input.activeFocus ? Colors.primary : "transparent"
       strokeWidth: Tokens.borderModule

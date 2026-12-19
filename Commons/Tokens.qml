@@ -81,9 +81,6 @@ QtObject {
   // Screen edge to the bar's inner edge.
   readonly property int barExtent: (Settings.isLoaded ? Settings.data.bar.thickness : 0) + barMargin + (barDocked ? barJoinGap : 0)
 
-  // Radius for the few rounded surfaces (the polkit dialog); crux otherwise uses chamfers.
-  readonly property int radiusXXS: 2
-
   // §4 Borders
   readonly property int borderPanel: 1
   readonly property int borderModule: 1
@@ -96,9 +93,6 @@ QtObject {
   readonly property real barModuleOpacity: 0.88
   // Fill alpha of the bar's module plates and group surfaces, from the user's settings.
   readonly property real barModuleAlpha: Settings.isLoaded ? Settings.data.bar.backgroundOpacity : 1
-  readonly property int blurBar: 16
-  readonly property int blurOsd: 20
-  readonly property int blurNotifications: 16
 
   // §5 Segmented meters — {cells, cellHeight} per context.
   readonly property int meterOsdCells: 20
@@ -122,8 +116,6 @@ QtObject {
   readonly property int easingOsdFade: Easing.OutQuad
   readonly property int durationNotifEnter: 180
   readonly property int easingNotifEnter: Easing.OutCubic
-  readonly property int durationNotifExit: 120
-  readonly property int easingNotifExit: Easing.InQuad
   readonly property int durationMeterFill: 90
   readonly property int easingMeterFill: Easing.Linear
   readonly property int durationWorkspaceMarker: 110
@@ -151,8 +143,6 @@ QtObject {
   // Colour transitions: short enough to read as the colour settling, not an animation.
   readonly property int durationColor: 180
   readonly property int easingColor: Easing.OutCubic
-  // A whole-palette change cross-fades more slowly.
-  readonly property int durationRetheme: 420
 
   // Press: swell on the way down, settle back more slowly so the release reads.
   readonly property real pressScale: 1.04
@@ -165,11 +155,6 @@ QtObject {
   readonly property real flashOpacity: 0.18
   readonly property int durationFlash: 350
   readonly property int easingFlash: Easing.OutExpo
-
-  // Sliding highlight: the leading edge outruns the trailing one, stretching toward travel (tab bars, workspaces).
-  readonly property int durationHighlightLead: 200
-  readonly property int durationHighlightTrail: 350
-  readonly property int easingHighlight: Easing.OutExpo
 
   // §8 Elevation (docs/look-and-feel.md, "Depth"): shadows follow the chamfered shape, three tiers, hard black.
   readonly property color shadowColor: "#000000"
@@ -185,19 +170,13 @@ QtObject {
   readonly property real shadowOffsetCard: 5
 
   // Bar modules and tiles: barely there.
-  readonly property real shadowBlurModule: 12
-  readonly property real shadowOpacityModule: 0.22
-  readonly property real shadowOffsetModule: 2
 
   // Rim light: a black shadow barely shows on a near-black desktop, so a lit top edge is what reads as lift.
   readonly property real rimOpacityPanel: 0.30
   readonly property real rimOpacityCard: 0.22
 
   // §6.1 Bar geometry
-  readonly property int barHeight: 42
   // Bar cells keep 5px clear inside the bar's thickness (32 / 30 at the default 42).
   readonly property int barCell: Math.max(20, (Settings.isLoaded ? Settings.data.bar.thickness : 42) - 10)
   readonly property int barModuleHeight: barCell - 2
-  readonly property int barModuleSpacing: 6
-  readonly property int barSidePadding: 10
 }
