@@ -8,11 +8,10 @@ This machine runs Hyprland with a Lua config. Crux talks to it through Quickshel
 ~/.config/hypr/
 ├── hyprland.lua       # monitors, env vars, exec-once, requires the rest
 ├── keybinds.lua       # raw hl.bind(mod(...), hl.dsp.exec_cmd(...))
-├── exec.lua           # autostart: qs -c crux, qs -c overview
+├── exec.lua           # autostart: qs -c crux
 ├── windowrules.lua    # window and layer rules, including blur by namespace
 ├── animations.lua
-├── plugins.lua        # hyprpm plugins (scrolloverview)
-└── active-shell       # names the shell autostart launches
+└── plugins.lua        # hyprpm plugins (scrolloverview)
 ```
 
 ## Dispatching
