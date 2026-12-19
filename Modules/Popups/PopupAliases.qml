@@ -7,7 +7,7 @@ import qs.Services
 QtObject {
   id: root
 
-  readonly property var names: ["sound", "battery", "bluetooth", "wifi", "microphone", "brightness", "clipboard", "claudeUsage", "notificationHistory", "systemStats", "controlCenter", "sidebar", "settings", "power", "wallpaperBrowser", "launcher", "calendar", "mediaPlayer", "weather", "whatsNew", "setupWizard"]
+  readonly property var names: ["sound", "battery", "bluetooth", "wifi", "microphone", "brightness", "clipboard", "claudeUsage", "notificationHistory", "systemStats", "controlCenter", "settings", "power", "wallpaperBrowser", "launcher", "calendar", "mediaPlayer", "weather", "whatsNew", "setupWizard"]
 
   readonly property Instantiator aliases: Instantiator {
     model: root.names

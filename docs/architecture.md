@@ -24,7 +24,7 @@ Modules/
     SlideCard, PopupIpc, PopupAlias(es), PopupHeader, PopupRowBackground
     Contents/            # popup bodies (<X>PopupContent.qml) and their *Model.js
   ControlCenter/         # Cc* components and toggles
-  <Feature>/             # Launcher, Notifications, Sidebar, SessionMenu, Wallpaper,
+  <Feature>/             # Launcher, Notifications, SessionMenu, Wallpaper,
                          # Background, LockScreen, OSD, Polkit, Tooltip, SettingsPanel
 Assets/                  # bundled fonts and images
 bin/crux-*               # CLI helpers

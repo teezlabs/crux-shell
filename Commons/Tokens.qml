@@ -57,7 +57,7 @@ QtObject {
   readonly property int rowHeight: 34
 
   // §4 Geometry — chamfer sizes, one per tier.
-  readonly property int chamferPanel: 14 // launcher, control center, sidebar, media, calendar
+  readonly property int chamferPanel: 14 // launcher, control center, media, calendar
   readonly property int chamferModule: 9 // bar module, OSD, power tile (spec range 8-10)
   readonly property int chamferIcon: 5 // icon / small tile
   // A cell inside a bar group: chamferModule less 4px inset x (2 - sqrt 2), so its cut runs parallel to the group's.

@@ -40,7 +40,6 @@ They open on the focused monitor. Each one also has a per-monitor target, `<name
 | `controlCenter` | Control Center |
 | `settings` | Settings panel |
 | `wallpaperBrowser` | Wallpaper browser |
-| `sidebar` | Sidebar (global only) |
 | `notificationHistory` | Notification history |
 | `calendar` | Calendar |
 | `weather` | Weather forecast |
