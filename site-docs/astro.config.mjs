@@ -30,7 +30,6 @@ export default defineConfig({
           items: [
             { label: "Overview", slug: "index" },
             { label: "Install", slug: "guides/install" },
-            { label: "Login screen", slug: "guides/login-screen" },
           ],
         },
         {

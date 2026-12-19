@@ -5,6 +5,12 @@
     "date": "December 2026",
     "items": [
       {
+        "symbol": "lock",
+        "title": "The greetd login screen is gone",
+        "text": "If you use it, switch to another login manager, such as SDDM, before you reboot.",
+        "page": ""
+      },
+      {
         "symbol": "computer",
         "title": "A new look for the bar",
         "text": "Each group of widgets sits in its own block, and popups join the bar. Pick boxes or numbers for workspaces.",
