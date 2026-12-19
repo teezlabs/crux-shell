@@ -29,7 +29,7 @@ Item {
   property real strokeWidth: 0
   // Skip the stroke on one edge ("top"/"right"/"bottom"/"left"); the fill still covers it.
   property string omitStrokeSide: ""
-  // Pulls both open stroke ends back so they meet a ConcaveCorner's tangent instead of forming a Y.
+  // Pulls both open stroke ends back so they meet a concave corner's tangent instead of forming a Y.
   property real strokeTrim: 0
 
   // Clockwise ring inset by `inset`; chamfer endpoints shift by inset*(sqrt(2)-1) to keep the diagonal parallel.

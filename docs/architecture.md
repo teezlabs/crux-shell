@@ -11,7 +11,7 @@ Commons/                 # tokens and the settings store; imports nothing from M
   Popups, PopupRegistration, Toast, TooltipService
   Settings.qml + SettingsSchema/<Domain>Settings.qml
 Services/                # singletons that own a process, DBus connection or hardware state
-Widgets/                 # the UI kit: N* controls, Chamfer, ConcaveCorner, NPanelWindow,
+Widgets/                 # the UI kit: N* controls, Chamfer, NPanelWindow,
                          # NPressFeedback, and shared pieces like SegMeter and CircularGauge
 Modules/
   Bar/
