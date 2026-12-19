@@ -111,7 +111,7 @@ PanelWindow {
         NPlate {
           anchors.fill: parent
           chamferSize: Tokens.chamferModule
-          fillColor: Colors.alpha(Colors.surfaceContainerHigh, Settings.data.notifications.backgroundOpacity)
+          fillColor: Colors.alpha(Colors.mix(Colors.surfaceContainerHigh, Colors.primary, 0.08), Settings.data.notifications.backgroundOpacity)
           // Urgency shows in the outline, which follows the chamfer; a side stripe would cut across it.
           strokeColor: card.urgencyLevel === NotificationUrgency.Critical ? card.urgencyColor : Settings.data.bar.showBorder ? Colors.barLine : "transparent"
           strokeWidth: Tokens.borderModule
@@ -150,7 +150,7 @@ PanelWindow {
             NText {
               tracking: true
               text: (card.modelData.appName || "").toUpperCase()
-              color: Colors.labelText
+              color: Colors.primary
               size: NText.Size.LabelXs
             }
             Item {
@@ -244,7 +244,6 @@ PanelWindow {
             NButton {
               Layout.fillWidth: true
               text: "Dismiss"
-              variant: card.buttonActions.length === 0 ? "destructive" : "neutral"
               onClicked: card.modelData.dismiss()
             }
           }
