@@ -72,3 +72,4 @@ There is no automated suite. The checks are:
 
 1. A boot log that ends at `Configuration Loaded` with no `WARN` lines ([`dev-loop.md`](agents/skills/dev-loop.md))
 2. Visual verification in the running shell for anything visible ([`visual-verification.md`](agents/skills/visual-verification.md))
+3. `packaging/check-whats-new.py` for `Assets/whats-new.json`; `whats-new-check.yml` runs it on pull requests

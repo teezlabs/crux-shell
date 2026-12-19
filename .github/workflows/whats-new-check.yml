@@ -1,0 +1,16 @@
+name: What's New check
+
+# Assets/whats-new.json must parse, keep entries to about five items, and only name real settings pages and bundled symbols.
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check whats-new.json
+        run: python3 packaging/check-whats-new.py
