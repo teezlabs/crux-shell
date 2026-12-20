@@ -5,6 +5,12 @@
     "items": [
       {
         "symbol": "tune",
+        "title": "The bar has depth",
+        "text": "The bar and the panels that open from it now cast a soft shadow.",
+        "page": ""
+      },
+      {
+        "symbol": "tune",
         "title": "Dragging bar widgets works again",
         "text": "Press and hold a widget on the bar, then drag it where you want it.",
         "page": ""

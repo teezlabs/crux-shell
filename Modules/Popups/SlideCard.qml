@@ -163,6 +163,34 @@ Item {
   x: root.barLeft ? root.barOffset : (root.barRight ? root.host.width - root.barOffset - root.width : root.crossPos)
   y: root.barBottom ? root.host.height - root.barOffset - root.height : (root.barLeft || root.barRight ? root.crossPos : root.barOffset)
 
+  // Cast outside `body`, which clips; cut off on the bar's side so it never crosses the join.
+  Item {
+    id: shadowClip
+    readonly property real pad: Tokens.shadowBlurPanel + Tokens.shadowOffsetPanel
+    anchors.fill: body
+    anchors.leftMargin: root.barLeft ? 0 : -pad
+    anchors.topMargin: root.barTop ? 0 : -pad
+    anchors.rightMargin: root.barRight ? 0 : -pad
+    anchors.bottomMargin: root.barBottom ? 0 : -pad
+    clip: true
+    visible: (root.shown || root._folding) && root._travel > 0
+
+    Chamfer {
+      x: root.barLeft ? 0 : shadowClip.pad
+      y: root.barTop ? 0 : shadowClip.pad
+      width: root.width + root._growX
+      height: root.height + root._growY
+      chamferSize: Tokens.chamferPanel
+      chamferExtra: Tokens.barStrip ? Tokens.barBorderChamferExtra : 0
+      cutTopLeft: root.barBottom || root.barRight
+      cutTopRight: root.barBottom || root.barLeft
+      cutBottomLeft: root.barTop || root.barRight
+      cutBottomRight: root.barTop || root.barLeft
+      // A sliver blows the effect's padding up past the maximum texture size.
+      shadow: shadowClip.visible && width > Tokens.chamferPanel * 2 && height > Tokens.chamferPanel * 2
+    }
+  }
+
   Item {
     id: body
     anchors.fill: parent
@@ -194,7 +222,7 @@ Item {
     // Joined popups carry on the bar's own line, when the Border option is on.
     strokeColor: !Tokens.barStrip ? Colors.outline : Settings.data.bar.showBorder ? Colors.barLine : "transparent"
     strokeWidth: Tokens.barStrip ? Settings.data.bar.borderWidth : Tokens.borderPanel
-    // Rim only: body clips for the collapse, which would cut a shadow off at the edge.
+    // The shadow is shadowClip's: body clips for the collapse, which would cut it off.
     rimLight: (root.barLeft || root.barRight) && !Tokens.barStrip
   }
 
