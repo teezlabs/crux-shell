@@ -4,6 +4,12 @@
     "version": "",
     "items": [
       {
+        "symbol": "tune",
+        "title": "Dragging bar widgets works again",
+        "text": "Press and hold a widget on the bar, then drag it where you want it.",
+        "page": ""
+      },
+      {
         "symbol": "close",
         "title": "The Sidebar is gone",
         "text": "Control Center and Notification History cover what it showed.",

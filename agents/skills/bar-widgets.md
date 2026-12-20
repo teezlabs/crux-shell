@@ -30,7 +30,7 @@ The bar can sit on any edge (`Settings.data.bar.position`), and that can change 
 
 ## Drag reordering
 
-`Modules/Bar/Extras/BarSection.qml` handles long-press-then-drag. A passive `TapHandler` detects the long press, then arms a `DragHandler` on the same press. All sections share the `"crux-bar-widget"` drag key, so cross-section drops work, and `Settings.moveBarWidget` commits them. If you touch it:
+`Modules/Bar/Extras/BarSection.qml` handles long-press-then-drag. A passive `TapHandler` detects the long press, then arms a `DragHandler` on the same press by dropping its `dragThreshold` to 0. Don't gate it with `enabled`: a handler enabled mid-press never sees that press, and the drag never starts. All sections share the `"crux-bar-widget"` drag key, so cross-section drops work, and `Settings.moveBarWidget` commits them. If you touch it:
 
 - `DragHandler` doesn't call `Drag.drop()` on release. It's called explicitly in `onActiveChanged`
 - `Drag.drop()` rebuilds the `Repeater` and destroys the running delegate. Capture `dragState` and anything else before calling it
