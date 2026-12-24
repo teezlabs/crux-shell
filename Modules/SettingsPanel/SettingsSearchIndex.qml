@@ -36,6 +36,7 @@ Item {
     { "label": "Home", "description": "crux overview: theme, quick settings and shortcuts", "tab": "home", "subTab": "", "keywords": "overview start dashboard github" },
     { "label": "Restart crux", "description": "Reload every widget and settings page", "tab": "home", "subTab": "", "keywords": "reload relaunch" },
     { "label": "Color presets", "description": "Built-in palette presets for the theme", "tab": "look", "subTab": "presets", "keywords": "palette scheme" },
+    { "label": "Saved looks", "description": "Save the wallpaper, colors and bar together, and switch between them", "tab": "look", "subTab": "saved", "keywords": "preset profile rice switch theme" },
     { "label": "Manual colors", "description": "Hand-pick individual theme role colors", "tab": "look", "subTab": "presets", "keywords": "palette hex" },
     { "label": "Dark mode", "description": "Switch between the cached dark and light theme branches", "tab": "look", "subTab": "presets", "keywords": "light theme" },
 

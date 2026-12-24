@@ -141,6 +141,8 @@ Singleton {
     property JsonObject plugins: PluginsSettings {}
 
     property JsonObject windowCorners: WindowCornersSettings {}
+
+    property JsonObject looks: LooksSettings {}
   }
 
   // -----------------------------------------------------

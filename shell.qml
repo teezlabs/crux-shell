@@ -74,6 +74,7 @@ ShellRoot {
       NightLightService.init();
       WindowCorners.init();
       ClipboardService.init();
+      Looks.init();
       // Off leaves the user's own Hyprland config alone.
       if (Settings.data.general.reverseScroll)
         applyReverseScroll();

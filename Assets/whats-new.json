@@ -4,6 +4,12 @@
     "version": "",
     "items": [
       {
+        "symbol": "brush",
+        "title": "Saved looks",
+        "text": "Save your wallpaper, colors and bar together, and switch between looks in one click.",
+        "page": "look/saved"
+      },
+      {
         "symbol": "music_note",
         "title": "Lyrics that follow the song",
         "text": "The media popup and Control Center show the current line when LRCLIB has timed lyrics for the track.",
@@ -22,12 +28,6 @@
         "page": ""
       },
       {
-        "symbol": "tune",
-        "title": "The bar has depth",
-        "text": "The bar and the panels that open from it now cast a soft shadow.",
-        "page": ""
-      },
-      {
         "symbol": "close",
         "title": "The Sidebar is gone",
         "text": "Control Center and Notification History cover what it showed.",
@@ -36,7 +36,7 @@
       {
         "symbol": "notifications",
         "title": "Notifications follow your theme",
-        "text": "Cards are tinted with your accent color, and Dismiss is no longer red.",
+        "text": "Cards are tinted with your accent color, and the bar and its panels now cast a soft shadow.",
         "page": ""
       },
       {
