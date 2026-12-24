@@ -5,7 +5,7 @@
   <img src=".github/logo-light.svg" alt="crux" height="72">
 </picture>
 
-<img src=".github/screenshot.png" alt="crux with a floating top bar, and a floating vertical bar with the calendar drawer open" width="800">
+<img src=".github/screenshot.webp" alt="crux with the bar on the left edge: the calendar drawer open in front, and the launcher listing apps behind" width="800">
 
 <h4>Sharp by design.</h4>
 
@@ -46,9 +46,9 @@
 - Chamfered window corners through Hyprland shader overrides, with a choice of which corners are cut
 
 <div align="center">
-<img src=".github/screenshot-3.png" alt="the weather popup with its 24-hour curve and 7-day ranges, and the Control Center with toggle tiles, shortcuts, audio, weather, stats and the homelab card" width="800">
+<img src=".github/screenshot-3.webp" alt="the weather popup with its 24-hour curve and 7-day ranges, and the Control Center with shortcuts, toggle tiles, audio, weather, stats and the homelab card" width="800">
 <br><br>
-<img src=".github/screenshot-2.png" alt="the wallpaper browser's slice strip, and the settings panel's Bar page with its icon sidebar" width="800">
+<img src=".github/screenshot-2.webp" alt="the wallpaper browser's slice strip, and the settings panel's bar position and size page" width="800">
 </div>
 
 ## Requirements
