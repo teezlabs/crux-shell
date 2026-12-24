@@ -5,7 +5,7 @@ import qs.Commons
 import qs.Widgets
 import qs.Modules.Popups
 
-// Volume popup: default-output volume, mute and output device list.
+// Volume popup: default-output volume, mute, output device list and per-app volume.
 ColumnLayout {
   id: root
 
@@ -147,4 +147,6 @@ ColumnLayout {
       }
     }
   }
+
+  AppVolumes {}
 }
