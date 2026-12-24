@@ -121,16 +121,22 @@ Item {
   on_TravelChanged: if (root._travel <= 0)
     root._folding = false
 
+  // Follows shown once the duration is set, so closing is quicker than opening.
+  property bool _open: false
+  property int _duration: Tokens.durationSlide
+
   onShownChanged: {
     root._folding = !root.shown;
+    root._duration = root.shown ? Tokens.durationSlide : Tokens.durationQuick;
+    root._open = root.shown;
     if (root.morphing)
       root.crossPos = root.shown ? Qt.binding(() => root._openCross()) : root.morphCross;
   }
 
   // Travel axis collapses to 0; the cross axis keeps full size unless morphing.
   readonly property real _crossClosed: root.morphing ? root.morphExtent : -1
-  readonly property real _animWidth: (root.barLeft || root.barRight) ? (root.shown ? root.cardWidth : 0) : (root.shown || !root.morphing ? root.cardWidth : root._crossClosed)
-  readonly property real _animHeight: (root.barTop || root.barBottom) ? (root.shown ? root.cardHeight : 0) : (root.shown || !root.morphing ? root.cardHeight : root._crossClosed)
+  readonly property real _animWidth: (root.barLeft || root.barRight) ? (root._open ? root.cardWidth : 0) : (root._open || !root.morphing ? root.cardWidth : root._crossClosed)
+  readonly property real _animHeight: (root.barTop || root.barBottom) ? (root._open ? root.cardHeight : 0) : (root._open || !root.morphing ? root.cardHeight : root._crossClosed)
 
   width: _animWidth
   height: _animHeight
@@ -140,21 +146,21 @@ Item {
   Behavior on width {
     enabled: !root._snap
     NumberAnimation {
-      duration: Tokens.durationSlide
+      duration: root._duration
       easing.type: Tokens.easingSlide
     }
   }
   Behavior on height {
     enabled: !root._snap
     NumberAnimation {
-      duration: Tokens.durationSlide
+      duration: root._duration
       easing.type: Tokens.easingSlide
     }
   }
   Behavior on crossPos {
     enabled: root.morphing && !root._snap
     NumberAnimation {
-      duration: Tokens.durationSlide
+      duration: root._duration
       easing.type: Tokens.easingSlide
     }
   }
@@ -214,10 +220,10 @@ Item {
     x: (root.barRight ? root.width - root.cardWidth : 0) + root._growLeft + root.contentMargins
     y: (root.barBottom ? root.height - root.cardHeight : 0) + root._growTop + root.contentMargins
     // The content can't morph with the frame, so it fades in behind it.
-    opacity: root.morphing && !root.shown ? 0 : 1
+    opacity: root.morphing && !root._open ? 0 : 1
     Behavior on opacity {
       NumberAnimation {
-        duration: Tokens.durationSlide
+        duration: root._duration
         easing.type: Tokens.easingSlide
       }
     }
