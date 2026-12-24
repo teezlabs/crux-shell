@@ -39,6 +39,9 @@ Settings → Launcher & Clipboard. Typing a prefix first switches what the launc
 | `>` | Run the rest as a shell command (`sh -c`) |
 | `@` | Your `~/.ssh/config` hosts. Enter opens `ssh <host>` in the SSH terminal (default `kitty -e`). Anything that isn't a host is offered as `ssh <what you typed>` |
 | `?` | Web search, with `{}` in the search URL replaced by your terms. A domain like `?example.com` also gets an "Open" row |
+| `/` | Files and folders in your home folder, by name. Hidden ones are skipped. Enter opens the file |
+
+With no prefix, open windows whose title or app matches are listed too, and Enter switches to one.
 
 Typing a sum with no prefix (`12*4.5`) shows the answer, and Enter copies it.
 
