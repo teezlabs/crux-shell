@@ -145,8 +145,8 @@ Item {
 
           Behavior on longSide {
             NumberAnimation {
-              duration: Tokens.durationWorkspaceMarker
-              easing.type: Tokens.easingWorkspaceMarker
+              duration: Tokens.durationQuick
+              easing.type: Tokens.easingQuick
             }
           }
 
@@ -175,8 +175,8 @@ Item {
 
             Behavior on opacity {
               NumberAnimation {
-                duration: Tokens.durationWorkspaceMarker
-                easing.type: Tokens.easingWorkspaceMarker
+                duration: Tokens.durationQuick
+                easing.type: Tokens.easingQuick
               }
             }
           }
@@ -188,8 +188,8 @@ Item {
 
             Behavior on opacity {
               NumberAnimation {
-                duration: Tokens.durationWorkspaceMarker
-                easing.type: Tokens.easingWorkspaceMarker
+                duration: Tokens.durationQuick
+                easing.type: Tokens.easingQuick
               }
             }
           }
@@ -212,8 +212,8 @@ Item {
 
             Behavior on opacity {
               NumberAnimation {
-                duration: Tokens.durationWorkspaceMarker
-                easing.type: Tokens.easingWorkspaceMarker
+                duration: Tokens.durationQuick
+                easing.type: Tokens.easingQuick
               }
             }
           }

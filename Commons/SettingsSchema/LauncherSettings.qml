@@ -1,6 +1,6 @@
 import Quickshell.Io
 
-// App launcher: fuzzy matching, result cap, and the run-command, SSH and web-search prefixes.
+// App launcher: fuzzy matching, result cap, and the run-command, SSH, web-search and file prefixes.
 JsonObject {
     property bool fuzzyMatch: false // false = the original plain substring filter
     property int resultLimit: 30
@@ -13,5 +13,7 @@ JsonObject {
     property string sshTerminal: "kitty -e" // ssh <host> is appended
     // A query starting with this searches the web; {} in searchUrl becomes the query. "" disables it.
     property string webPrefix: "?"
+    // A query starting with this finds files in the home folder. "" disables it.
+    property string filePrefix: "/"
     property string searchUrl: "https://duckduckgo.com/?q={}"
 }

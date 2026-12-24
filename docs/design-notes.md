@@ -846,6 +846,12 @@ Hyprland's scrolling layout keeps drawing columns that are scrolled off-screen, 
 
 Within a layer, Hyprland stacks surfaces in the order they are created, so the bar's `visible` waits on the backdrop's. The backdrop does not follow wallpaper-switch transitions, so the strip snaps to the new image while the rest of the screen animates. With auto-hide on, the bar reserves no space and the backdrop stays unmapped.
 
+## Bar and drawer shadows
+
+The bar window is only as big as the bar, so `BarBackdrop` casts the bar's shadow from a copy of the strip's outline. It falls away from the screen edge and uses the card tier, because the backdrop ends `gaps_out` past the bar and a wider blur would be cut off. With auto-hide on there's no backdrop, so no shadow, and a bar without a background casts none.
+
+`SlideCard` clips `body` for its collapse, so its shadow is a second outline in a clip of its own, padded on every side but the bar's. That keeps it from falling across the join.
+
 ## Long-running child processes
 
 QuickShell stops a `Process` when crux quits normally, but not when crux crashes or is killed with `kill -9`, which is how the dev loop restarts it. Children that never exit by themselves were reparented to init and kept running. Every restart added another pair of clipboard watchers, so each copy was stored several times, and an orphaned `systemd-inhibit` would keep the machine awake with no toggle left to turn it off.

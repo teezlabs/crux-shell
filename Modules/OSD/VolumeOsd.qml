@@ -77,8 +77,8 @@ PanelWindow {
     opacity: root.opened ? 1 : 0
     Behavior on opacity {
       NumberAnimation {
-        duration: Tokens.durationOsdFade
-        easing.type: Tokens.easingOsdFade
+        duration: Tokens.durationQuick
+        easing.type: Tokens.easingQuick
       }
     }
 

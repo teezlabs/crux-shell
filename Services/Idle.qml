@@ -65,7 +65,7 @@ Singleton {
     }
     var idle = Settings.data.idle;
     if (stage === "screenOff") {
-      Quickshell.execDetached(["sh", "-c", idle.resumeScreenOffCommand || "hyprctl dispatch dpms on"]);
+      Quickshell.execDetached(["sh", "-c", idle.resumeScreenOffCommand || "hyprctl dispatch 'hl.dsp.dpms({ action = \"enable\" })'"]);
     } else if (stage === "suspend" && idle.resumeSuspendCommand) {
       Quickshell.execDetached(["sh", "-c", idle.resumeSuspendCommand]);
     }
@@ -75,7 +75,7 @@ Singleton {
     root.pendingStage = "";
     var idle = Settings.data.idle;
     if (stage === "screenOff") {
-      Quickshell.execDetached(["sh", "-c", idle.screenOffCommand || "hyprctl dispatch dpms off"]);
+      Quickshell.execDetached(["sh", "-c", idle.screenOffCommand || "hyprctl dispatch 'hl.dsp.dpms({ action = \"disable\" })'"]);
     } else if (stage === "lock") {
       Quickshell.execDetached(["sh", "-c", idle.lockCommand || "qs ipc -c crux call lockscreen lock"]);
     } else if (stage === "suspend") {

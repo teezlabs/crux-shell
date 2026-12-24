@@ -121,16 +121,22 @@ Item {
   on_TravelChanged: if (root._travel <= 0)
     root._folding = false
 
+  // Follows shown once the duration is set, so closing is quicker than opening.
+  property bool _open: false
+  property int _duration: Tokens.durationSlide
+
   onShownChanged: {
     root._folding = !root.shown;
+    root._duration = root.shown ? Tokens.durationSlide : Tokens.durationQuick;
+    root._open = root.shown;
     if (root.morphing)
       root.crossPos = root.shown ? Qt.binding(() => root._openCross()) : root.morphCross;
   }
 
   // Travel axis collapses to 0; the cross axis keeps full size unless morphing.
   readonly property real _crossClosed: root.morphing ? root.morphExtent : -1
-  readonly property real _animWidth: (root.barLeft || root.barRight) ? (root.shown ? root.cardWidth : 0) : (root.shown || !root.morphing ? root.cardWidth : root._crossClosed)
-  readonly property real _animHeight: (root.barTop || root.barBottom) ? (root.shown ? root.cardHeight : 0) : (root.shown || !root.morphing ? root.cardHeight : root._crossClosed)
+  readonly property real _animWidth: (root.barLeft || root.barRight) ? (root._open ? root.cardWidth : 0) : (root._open || !root.morphing ? root.cardWidth : root._crossClosed)
+  readonly property real _animHeight: (root.barTop || root.barBottom) ? (root._open ? root.cardHeight : 0) : (root._open || !root.morphing ? root.cardHeight : root._crossClosed)
 
   width: _animWidth
   height: _animHeight
@@ -140,28 +146,56 @@ Item {
   Behavior on width {
     enabled: !root._snap
     NumberAnimation {
-      duration: Tokens.durationSidebarSlide
-      easing.type: Tokens.easingSidebarSlide
+      duration: root._duration
+      easing.type: Tokens.easingSlide
     }
   }
   Behavior on height {
     enabled: !root._snap
     NumberAnimation {
-      duration: Tokens.durationSidebarSlide
-      easing.type: Tokens.easingSidebarSlide
+      duration: root._duration
+      easing.type: Tokens.easingSlide
     }
   }
   Behavior on crossPos {
     enabled: root.morphing && !root._snap
     NumberAnimation {
-      duration: Tokens.durationSidebarSlide
-      easing.type: Tokens.easingSidebarSlide
+      duration: root._duration
+      easing.type: Tokens.easingSlide
     }
   }
 
   // The bar-facing edge stays pinned, so the card grows out of the bar.
   x: root.barLeft ? root.barOffset : (root.barRight ? root.host.width - root.barOffset - root.width : root.crossPos)
   y: root.barBottom ? root.host.height - root.barOffset - root.height : (root.barLeft || root.barRight ? root.crossPos : root.barOffset)
+
+  // Cast outside `body`, which clips; cut off on the bar's side so it never crosses the join.
+  Item {
+    id: shadowClip
+    readonly property real pad: Tokens.shadowBlurPanel + Tokens.shadowOffsetPanel
+    anchors.fill: body
+    anchors.leftMargin: root.barLeft ? 0 : -pad
+    anchors.topMargin: root.barTop ? 0 : -pad
+    anchors.rightMargin: root.barRight ? 0 : -pad
+    anchors.bottomMargin: root.barBottom ? 0 : -pad
+    clip: true
+    visible: (root.shown || root._folding) && root._travel > 0
+
+    Chamfer {
+      x: root.barLeft ? 0 : shadowClip.pad
+      y: root.barTop ? 0 : shadowClip.pad
+      width: root.width + root._growX
+      height: root.height + root._growY
+      chamferSize: Tokens.chamferPanel
+      chamferExtra: Tokens.barStrip ? Tokens.barBorderChamferExtra : 0
+      cutTopLeft: root.barBottom || root.barRight
+      cutTopRight: root.barBottom || root.barLeft
+      cutBottomLeft: root.barTop || root.barRight
+      cutBottomRight: root.barTop || root.barLeft
+      // A sliver blows the effect's padding up past the maximum texture size.
+      shadow: shadowClip.visible && width > Tokens.chamferPanel * 2 && height > Tokens.chamferPanel * 2
+    }
+  }
 
   Item {
     id: body
@@ -194,7 +228,7 @@ Item {
     // Joined popups carry on the bar's own line, when the Border option is on.
     strokeColor: !Tokens.barStrip ? Colors.outline : Settings.data.bar.showBorder ? Colors.barLine : "transparent"
     strokeWidth: Tokens.barStrip ? Settings.data.bar.borderWidth : Tokens.borderPanel
-    // Rim only: body clips for the collapse, which would cut a shadow off at the edge.
+    // The shadow is shadowClip's: body clips for the collapse, which would cut it off.
     rimLight: (root.barLeft || root.barRight) && !Tokens.barStrip
   }
 
@@ -214,11 +248,11 @@ Item {
     x: (root.barRight ? root.width - root.cardWidth : 0) + root._growLeft + root.contentMargins
     y: (root.barBottom ? root.height - root.cardHeight : 0) + root._growTop + root.contentMargins
     // The content can't morph with the frame, so it fades in behind it.
-    opacity: root.morphing && !root.shown ? 0 : 1
+    opacity: root.morphing && !root._open ? 0 : 1
     Behavior on opacity {
       NumberAnimation {
-        duration: Tokens.durationSidebarSlide
-        easing.type: Tokens.easingSidebarSlide
+        duration: root._duration
+        easing.type: Tokens.easingSlide
       }
     }
   }

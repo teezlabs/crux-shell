@@ -215,7 +215,8 @@ Item {
           DragHandler {
             id: dragHandler
             target: draggableContent
-            enabled: sectionRoot.dragState.sourceSection === sectionRoot.section && sectionRoot.dragState.sourceIndex === wrapper.index
+            // Always enabled: a handler enabled mid-press never sees that press. The threshold holds it until armed.
+            dragThreshold: wrapper.isDragged ? 0 : 32767
             grabPermissions: PointerHandler.CanTakeOverFromItems | PointerHandler.CanTakeOverFromHandlersOfDifferentType
             onActiveChanged: {
               if (!active && sectionRoot.dragState.sourceSection === sectionRoot.section && sectionRoot.dragState.sourceIndex === wrapper.index) {

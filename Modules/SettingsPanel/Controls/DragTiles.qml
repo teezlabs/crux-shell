@@ -119,15 +119,15 @@ Item {
       Behavior on x {
         enabled: root.group.source !== null && !tile.held
         NumberAnimation {
-          duration: Tokens.durationPanel
-          easing.type: Tokens.easingPanel
+          duration: Tokens.durationQuick
+          easing.type: Tokens.easingQuick
         }
       }
       Behavior on y {
         enabled: root.group.source !== null && !tile.held
         NumberAnimation {
-          duration: Tokens.durationPanel
-          easing.type: Tokens.easingPanel
+          duration: Tokens.durationQuick
+          easing.type: Tokens.easingQuick
         }
       }
 

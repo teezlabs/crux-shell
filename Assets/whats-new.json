@@ -4,6 +4,30 @@
     "version": "",
     "items": [
       {
+        "symbol": "music_note",
+        "title": "Lyrics that follow the song",
+        "text": "The media popup and Control Center show the current line when LRCLIB has timed lyrics for the track.",
+        "page": ""
+      },
+      {
+        "symbol": "search",
+        "title": "Find windows and files",
+        "text": "The launcher lists matching open windows, and typing / first finds files in your home folder.",
+        "page": ""
+      },
+      {
+        "symbol": "volume_up",
+        "title": "A volume for each app",
+        "text": "The sound popup and Control Center have a slider and mute button for every app playing sound.",
+        "page": ""
+      },
+      {
+        "symbol": "tune",
+        "title": "The bar has depth",
+        "text": "The bar and the panels that open from it now cast a soft shadow.",
+        "page": ""
+      },
+      {
         "symbol": "close",
         "title": "The Sidebar is gone",
         "text": "Control Center and Notification History cover what it showed.",
@@ -17,20 +41,8 @@
       },
       {
         "symbol": "tune",
-        "title": "Steadier border slider",
-        "text": "The bar's Border width slider no longer jumps back and forth while you drag it.",
-        "page": "bar/appearance"
-      },
-      {
-        "symbol": "tune",
-        "title": "Thicker borders grow outward",
-        "text": "Raising the bar's Border width now adds the extra width outside the bar, so the bar and its widgets keep their size.",
-        "page": "bar/appearance"
-      },
-      {
-        "symbol": "wifi",
-        "title": "DNS choice stays current",
-        "text": "The network panel rereads your DNS setting each time you open it.",
+        "title": "Small fixes",
+        "text": "Dragging bar widgets works again, thicker bar borders grow outward, and the DNS setting stays current.",
         "page": ""
       }
     ]

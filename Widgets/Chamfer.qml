@@ -26,6 +26,7 @@ Item {
   property real shadowBlur: Tokens.shadowBlurPanel
   property real shadowOpacity: Tokens.shadowOpacityPanel
   property real shadowOffset: Tokens.shadowOffsetPanel
+  property real shadowOffsetX: 0
 
   // Lit top edge, the other half of elevation (docs/look-and-feel.md, "Depth").
   property bool rimLight: false
@@ -152,7 +153,7 @@ Item {
     shadowColor: Tokens.shadowColor
     shadowOpacity: root.shadowOpacity
     shadowVerticalOffset: root.shadowOffset
-    shadowHorizontalOffset: 0
+    shadowHorizontalOffset: root.shadowOffsetX
     // Cuts the caster back out, leaving only what falls outside the shape.
     maskEnabled: true
     maskSource: silhouette

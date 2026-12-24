@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Wayland
 import qs.Commons
 import qs.Services
+import qs.Widgets
 
 // Wallpaper strip under the floating bar, hiding scrolled-off windows the layout still draws there (docs/design-notes.md).
 PanelWindow {
@@ -84,5 +85,27 @@ PanelWindow {
     maskSource: fadeMask
     maskThresholdMin: 0.5
     maskSpreadAtMin: 1
+  }
+
+  // The bar's shadow is cast from here: the bar window is only as big as the bar (docs/design-notes.md, "Bar and drawer shadows").
+  Chamfer {
+    readonly property real inset: Tokens.barMargin - Tokens.barBorderGrow
+    readonly property real thick: Settings.data.bar.thickness + (Tokens.barDocked ? Tokens.barJoinGap : 0) + Tokens.barBorderGrow * 2
+
+    visible: Settings.data.bar.showBackground
+    x: root.barPosition === "right" ? root.width - inset - thick : inset
+    y: root.barPosition === "bottom" ? root.height - inset - thick : inset
+    width: root.vertical ? thick : root.width - inset * 2
+    height: root.vertical ? root.height - inset * 2 : thick
+    chamferSize: Settings.data.bar.floating ? Tokens.chamferBarFloating : 0
+    chamferExtra: Tokens.barBorderChamferExtra
+    cutTopRight: Settings.data.bar.floating
+    cutBottomLeft: Settings.data.bar.floating
+    shadow: true
+    shadowBlur: Tokens.shadowBlurCard
+    shadowOpacity: Tokens.shadowOpacityCard
+    // Falls away from the screen edge, whichever edge the bar is on.
+    shadowOffset: root.barPosition === "top" ? Tokens.shadowOffsetCard : root.barPosition === "bottom" ? -Tokens.shadowOffsetCard : 0
+    shadowOffsetX: root.barPosition === "left" ? Tokens.shadowOffsetCard : root.barPosition === "right" ? -Tokens.shadowOffsetCard : 0
   }
 }

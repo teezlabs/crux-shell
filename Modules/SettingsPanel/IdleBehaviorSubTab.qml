@@ -108,7 +108,7 @@ NScrollView {
       }
       CommandField {
         Layout.fillWidth: true
-        placeholder: "hyprctl dispatch dpms off"
+        placeholder: "hyprctl dispatch 'hl.dsp.dpms({ action = \"disable\" })'"
         value: Settings.data.idle.screenOffCommand
         onCommitted: v => Settings.data.idle.screenOffCommand = v
       }
@@ -120,7 +120,7 @@ NScrollView {
       }
       CommandField {
         Layout.fillWidth: true
-        placeholder: "hyprctl dispatch dpms on"
+        placeholder: "hyprctl dispatch 'hl.dsp.dpms({ action = \"enable\" })'"
         value: Settings.data.idle.resumeScreenOffCommand
         onCommitted: v => Settings.data.idle.resumeScreenOffCommand = v
       }

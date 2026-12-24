@@ -31,14 +31,14 @@ Item {
 
   Behavior on implicitWidth {
     NumberAnimation {
-      duration: Tokens.durationPanel
-      easing.type: Tokens.easingPanel
+      duration: Tokens.durationQuick
+      easing.type: Tokens.easingQuick
     }
   }
   Behavior on implicitHeight {
     NumberAnimation {
-      duration: Tokens.durationPanel
-      easing.type: Tokens.easingPanel
+      duration: Tokens.durationQuick
+      easing.type: Tokens.easingQuick
     }
   }
 
@@ -81,8 +81,8 @@ Item {
 
     Behavior on opacity {
       NumberAnimation {
-        duration: Tokens.durationOsdFade
-        easing.type: Tokens.easingOsdFade
+        duration: Tokens.durationQuick
+        easing.type: Tokens.easingQuick
       }
     }
   }

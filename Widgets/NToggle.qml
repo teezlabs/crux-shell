@@ -32,8 +32,8 @@ Item {
 
     Behavior on x {
       NumberAnimation {
-        duration: Tokens.durationPanel
-        easing.type: Tokens.easingPanel
+        duration: Tokens.durationQuick
+        easing.type: Tokens.easingQuick
       }
     }
   }

@@ -57,7 +57,7 @@ PanelWindow {
   // Short gap between toasts so they never overlap.
   Timer {
     id: nextTimer
-    interval: Tokens.durationOsdFade + 40
+    interval: Tokens.durationQuick + 40
     repeat: false
     onTriggered: root._processQueue()
   }
@@ -96,14 +96,14 @@ PanelWindow {
 
     Behavior on opacity {
       NumberAnimation {
-        duration: Tokens.durationOsdFade
-        easing.type: Tokens.easingOsdFade
+        duration: Tokens.durationQuick
+        easing.type: Tokens.easingQuick
       }
     }
     Behavior on scale {
       NumberAnimation {
-        duration: Tokens.durationOsdFade
-        easing.type: Tokens.easingOsdFade
+        duration: Tokens.durationQuick
+        easing.type: Tokens.easingQuick
       }
     }
 

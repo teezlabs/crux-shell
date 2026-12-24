@@ -100,16 +100,16 @@ ColumnLayout {
         property: "opacity"
         from: 0
         to: 1
-        duration: Tokens.durationSidebarSlide
-        easing.type: Tokens.easingSidebarSlide
+        duration: Tokens.durationSlide
+        easing.type: Tokens.easingSlide
       }
       NumberAnimation {
         id: pageSlideFrom
         target: pageShift
         property: "y"
         to: 0
-        duration: Tokens.durationSidebarSlide
-        easing.type: Tokens.easingSidebarSlide
+        duration: Tokens.durationSlide
+        easing.type: Tokens.easingSlide
       }
     }
 

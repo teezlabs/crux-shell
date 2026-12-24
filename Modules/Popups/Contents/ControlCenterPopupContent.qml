@@ -234,14 +234,14 @@ Item {
 
     Behavior on opacity {
       NumberAnimation {
-        duration: Tokens.durationSidebarSlide
-        easing.type: Tokens.easingSidebarSlide
+        duration: Tokens.durationSlide
+        easing.type: Tokens.easingSlide
       }
     }
     Behavior on x {
       NumberAnimation {
-        duration: Tokens.durationSidebarSlide
-        easing.type: Tokens.easingSidebarSlide
+        duration: Tokens.durationSlide
+        easing.type: Tokens.easingSlide
       }
     }
 
@@ -949,14 +949,14 @@ Item {
 
     Behavior on opacity {
       NumberAnimation {
-        duration: Tokens.durationSidebarSlide
-        easing.type: Tokens.easingSidebarSlide
+        duration: Tokens.durationSlide
+        easing.type: Tokens.easingSlide
       }
     }
     Behavior on x {
       NumberAnimation {
-        duration: Tokens.durationSidebarSlide
-        easing.type: Tokens.easingSidebarSlide
+        duration: Tokens.durationSlide
+        easing.type: Tokens.easingSlide
       }
     }
 
