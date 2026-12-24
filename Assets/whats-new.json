@@ -4,6 +4,12 @@
     "version": "",
     "items": [
       {
+        "symbol": "music_note",
+        "title": "Lyrics that follow the song",
+        "text": "The media popup and Control Center show the current line when LRCLIB has timed lyrics for the track.",
+        "page": ""
+      },
+      {
         "symbol": "close",
         "title": "The Sidebar is gone",
         "text": "Control Center and Notification History cover what it showed.",

@@ -12,6 +12,8 @@ ColumnLayout {
 
   spacing: Tokens.spaceLg
 
+  property bool active: false
+
   readonly property var activePlayer: MediaService.activePlayer
   readonly property bool isPlaying: MediaService.isPlaying
   readonly property real position: MediaService.position
@@ -145,6 +147,11 @@ ColumnLayout {
       color: Colors.labelText
       size: NText.Size.Caption
     }
+  }
+
+  LyricsView {
+    Layout.fillWidth: true
+    active: root.active
   }
 
   RowLayout {
