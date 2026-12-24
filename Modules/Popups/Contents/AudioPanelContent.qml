@@ -152,6 +152,8 @@ ColumnLayout {
           }
         }
       }
+
+      AppVolumes {}
     }
   }
 }
