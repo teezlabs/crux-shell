@@ -77,6 +77,27 @@ NScrollView {
     }
 
     SettingRow {
+      label: "File search prefix"
+
+      NTextInput {
+        Layout.preferredWidth: 80
+        Layout.minimumWidth: 80
+        Layout.maximumWidth: 80
+        height: 28
+        text: Settings.data.launcher.filePrefix
+        onEditingFinished: Settings.data.launcher.filePrefix = text
+      }
+
+      NText {
+        text: "Type this first to find files in your home folder."
+        color: Colors.hintText
+        size: NText.Size.Body
+        wrapMode: Text.WordWrap
+        Layout.fillWidth: true
+      }
+    }
+
+    SettingRow {
       label: "SSH prefix"
 
       NTextInput {

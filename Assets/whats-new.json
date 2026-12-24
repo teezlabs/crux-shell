@@ -10,6 +10,12 @@
         "page": ""
       },
       {
+        "symbol": "search",
+        "title": "Find windows and files",
+        "text": "The launcher lists matching open windows, and typing / first finds files in your home folder.",
+        "page": ""
+      },
+      {
         "symbol": "volume_up",
         "title": "A volume for each app",
         "text": "The sound popup and Control Center have a slider and mute button for every app playing sound.",

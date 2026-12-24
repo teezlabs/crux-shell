@@ -45,17 +45,33 @@ NPanelWindow {
   readonly property bool sshMode: !root.execMode && root._sshPrefix !== "" && query.indexOf(root._sshPrefix) === 0
   readonly property string _webPrefix: Settings.isLoaded ? Settings.data.launcher.webPrefix : ""
   readonly property bool webMode: !root.execMode && !root.sshMode && root._webPrefix !== "" && query.indexOf(root._webPrefix) === 0
-  readonly property string calcResult: root.execMode || root.sshMode || root.webMode ? "" : Calculator.evaluate(query)
+  readonly property string _filePrefix: Settings.isLoaded ? Settings.data.launcher.filePrefix : ""
+  readonly property bool fileMode: !root.execMode && !root.sshMode && !root.webMode && root._filePrefix !== "" && query.indexOf(root._filePrefix) === 0
+  readonly property string fileQuery: root.fileMode ? query.slice(root._filePrefix.length).trim() : ""
+  onFileQueryChanged: FileSearch.search(root.fileQuery)
+  readonly property string calcResult: root.execMode || root.sshMode || root.webMode || root.fileMode ? "" : Calculator.evaluate(query)
   readonly property bool calcMode: root.calcResult !== ""
   readonly property int _resultLimit: Settings.isLoaded ? Settings.data.launcher.resultLimit : 30
 
+  // Open windows go under the best app match, so Enter still launches what it always did.
   readonly property var results: {
+    const q = query.trim().toLowerCase();
+    if (q === "" || root.execMode || root.calcMode || root.sshMode || root.webMode || root.fileMode)
+      return root._found;
+    const windows = root._windowResults(q);
+    const lead = root._found.length > 0 && (root._found[0].name || "").toLowerCase().indexOf(q) !== -1 ? 1 : 0;
+    return root._found.slice(0, lead).concat(windows, root._found.slice(lead)).slice(0, root._resultLimit);
+  }
+
+  readonly property var _found: {
     if (root.execMode || root.calcMode)
       return [];
     if (root.sshMode)
       return root._sshResults(query.slice(root._sshPrefix.length).trim());
     if (root.webMode)
       return root._webResults(query.slice(root._webPrefix.length).trim());
+    if (root.fileMode)
+      return root._fileResults();
     var q = query.trim().toLowerCase();
     var list = allApps;
     if (q !== "") {
@@ -166,6 +182,32 @@ NPanelWindow {
       "run": () => root.openUrl(template.replace("{}", encodeURIComponent(q)))
     });
     return rows;
+  }
+
+  function _windowResults(q) {
+    const open = ToplevelManager.toplevels ? ToplevelManager.toplevels.values : [];
+    return open.filter(t => t && ((t.title || "") + " " + (t.appId || "")).toLowerCase().indexOf(q) !== -1).map(t => {
+      const entry = DesktopEntries.heuristicLookup(t.appId);
+      return {
+        "name": t.title || t.appId,
+        "detail": "open window",
+        "icon": entry ? entry.icon : t.appId,
+        "run": () => t.activate()
+      };
+    });
+  }
+
+  function _fileResults() {
+    const home = Quickshell.env("HOME");
+    return FileSearch.paths.slice(0, root._resultLimit).map(p => {
+      const cut = p.lastIndexOf("/");
+      return {
+        "name": p.slice(cut + 1),
+        "detail": p.slice(0, cut).replace(home, "~"),
+        "icon": "text-x-generic",
+        "run": () => Quickshell.execDetached(["xdg-open", p])
+      };
+    });
   }
 
   function openSsh(target) {
@@ -312,8 +354,8 @@ NPanelWindow {
 
         NText {
           tracking: true
-          text: root.execMode ? "RUN" : root.calcMode ? "CALC" : root.sshMode ? "SSH" : root.webMode ? "WEB" : String(root.results.length).padStart(2, "0") + " MATCHES"
-          color: root.execMode || root.calcMode || root.sshMode || root.webMode ? Colors.primary : Colors.labelText
+          text: root.execMode ? "RUN" : root.calcMode ? "CALC" : root.sshMode ? "SSH" : root.webMode ? "WEB" : root.fileMode ? "FILES" : String(root.results.length).padStart(2, "0") + " MATCHES"
+          color: root.execMode || root.calcMode || root.sshMode || root.webMode || root.fileMode ? Colors.primary : Colors.labelText
           size: NText.Size.LabelXs
         }
       }
@@ -324,18 +366,18 @@ NPanelWindow {
         color: Colors.surfaceContainerHigh
       }
 
-      // ---- Exec mode hint, or an empty web search (shown instead of the results list) ----
+      // ---- Exec mode hint, or an empty web or file search (shown instead of the results list) ----
       Item {
         Layout.fillWidth: true
         Layout.fillHeight: true
-        visible: root.execMode || (root.webMode && root.results.length === 0)
+        visible: root.execMode || ((root.webMode || root.fileMode) && root.results.length === 0)
 
         NText {
           anchors.left: parent.left
           anchors.top: parent.top
           anchors.margins: 18
-          text: root.webMode ? "Type to search the web, or a link to open…" : root.execCommand.trim() === "" ? "Type a command to run…" : "⏎  sh -c \"" + root.execCommand + "\""
-          color: root.webMode || root.execCommand.trim() === "" ? Colors.labelText : Colors.surfaceText
+          text: root.fileMode ? (root.fileQuery === "" ? "Type a file or folder name…" : FileSearch.searching ? "Searching…" : "No files found") : root.webMode ? "Type to search the web, or a link to open…" : root.execCommand.trim() === "" ? "Type a command to run…" : "⏎  sh -c \"" + root.execCommand + "\""
+          color: root.fileMode || root.webMode || root.execCommand.trim() === "" ? Colors.labelText : Colors.surfaceText
           wrapMode: Text.WordWrap
           width: parent.width - 36
         }
@@ -406,7 +448,7 @@ NPanelWindow {
         Layout.fillWidth: true
         Layout.fillHeight: true
         clip: true
-        visible: !root.execMode && !root.calcMode && !(root.webMode && root.results.length === 0)
+        visible: !root.execMode && !root.calcMode && !((root.webMode || root.fileMode) && root.results.length === 0)
         model: root.results
         currentIndex: root.selectedIndex
 
