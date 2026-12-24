@@ -32,7 +32,7 @@ PanelWindow {
 
   readonly property bool shownOnThisScreen: Settings.data.notifications.monitors.length === 0 || (root.targetScreen && Settings.data.notifications.monitors.includes(root.targetScreen.name))
 
-  visible: Settings.data.notifications.enabled && !Settings.data.notifications.doNotDisturb && notifications.length > 0 && root.shownOnThisScreen
+  visible: Settings.data.notifications.enabled && !Settings.data.notifications.doNotDisturb && (notifications.length > 0 || root._stackHeight > 0) && root.shownOnThisScreen
   color: "transparent"
 
   // Sized to the stack and corner-anchored, so empty space never blocks clicks and no mask is needed.
@@ -43,7 +43,15 @@ PanelWindow {
     right: root.pos === "top_right" || root.pos === "bottom_right"
   }
   implicitWidth: 388 + root.padLeft + root.padRight
-  implicitHeight: stack.contentHeight + root.padTop + root.padBottom
+  implicitHeight: root._stackHeight + root.padTop + root.padBottom
+
+  // Grows at once, but shrinks only after the cards have settled: resizing mid-slide stretches them.
+  property real _stackHeight: 0
+  Timer {
+    id: shrink
+    interval: Tokens.durationSlide + 50
+    onTriggered: root._stackHeight = stack.contentHeight
+  }
 
   WlrLayershell.layer: WlrLayer.Overlay
   WlrLayershell.namespace: "crux-notifications"
@@ -56,12 +64,18 @@ PanelWindow {
     id: stack
     // Plain x/y, not conditional anchors, which go stale (docs/qml-gotchas.md).
     x: root.padLeft
-    y: root.padTop
+    y: root.padTop + (root.pos.startsWith("bottom") ? root._stackHeight - contentHeight : 0)
     width: 388
     // Taller than the window, so every card is built and contentHeight is exact.
     height: root.screen ? root.screen.height : 2000
     spacing: 8
     interactive: false
+    onContentHeightChanged: {
+      if (contentHeight >= root._stackHeight)
+        root._stackHeight = contentHeight;
+      else
+        shrink.restart();
+    }
 
     // Diffs the list, so cards that stay keep their delegate.
     model: ScriptModel {
@@ -98,6 +112,13 @@ PanelWindow {
         object: card.modelData
         locked: true
       }
+      property bool closed: false
+      Connections {
+        target: card.modelData
+        function onClosed(): void {
+          card.closed = true;
+        }
+      }
 
       // Fade and scale in; position is owned by the ListView.
       opacity: 0
@@ -129,7 +150,7 @@ PanelWindow {
         readonly property int _urgencySec: card.urgencyLevel === NotificationUrgency.Critical ? Settings.data.notifications.criticalUrgencyDurationSec : (card.urgencyLevel === NotificationUrgency.Low ? Settings.data.notifications.lowUrgencyDurationSec : Settings.data.notifications.normalUrgencyDurationSec)
         // An app's own positive expireTimeout wins when respectAppExpireTimeout is on.
         readonly property int _effectiveMs: (Settings.data.notifications.respectAppExpireTimeout && card.modelData && card.modelData.expireTimeout > 0) ? card.modelData.expireTimeout : _urgencySec * 1000
-        running: card.modelData && !card.modelData.resident && _effectiveMs > 0 && !replyField.inputFocused && replyField.text === ""
+        running: card.modelData && !card.closed && !card.modelData.resident && _effectiveMs > 0 && !replyField.inputFocused && replyField.text === ""
         interval: _effectiveMs
         onTriggered: if (card.modelData)
           card.modelData.dismiss()
