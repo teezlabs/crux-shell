@@ -42,5 +42,3 @@ Hyprland's blur rule in `~/.config/hypr/windowrules.lua` matches layer namespace
 qs ipc -c crux call launcher toggle
 qs ipc -c crux call controlCenter_DP-2 toggle
 ```
-
-Known gap: notifications animate in but not out, because a `Repeater` destroys its delegate immediately. Fixing it needs a `ListView` with remove transitions.
