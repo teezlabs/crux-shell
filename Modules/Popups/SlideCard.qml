@@ -140,22 +140,22 @@ Item {
   Behavior on width {
     enabled: !root._snap
     NumberAnimation {
-      duration: Tokens.durationSidebarSlide
-      easing.type: Tokens.easingSidebarSlide
+      duration: Tokens.durationSlide
+      easing.type: Tokens.easingSlide
     }
   }
   Behavior on height {
     enabled: !root._snap
     NumberAnimation {
-      duration: Tokens.durationSidebarSlide
-      easing.type: Tokens.easingSidebarSlide
+      duration: Tokens.durationSlide
+      easing.type: Tokens.easingSlide
     }
   }
   Behavior on crossPos {
     enabled: root.morphing && !root._snap
     NumberAnimation {
-      duration: Tokens.durationSidebarSlide
-      easing.type: Tokens.easingSidebarSlide
+      duration: Tokens.durationSlide
+      easing.type: Tokens.easingSlide
     }
   }
 
@@ -245,8 +245,8 @@ Item {
     opacity: root.morphing && !root.shown ? 0 : 1
     Behavior on opacity {
       NumberAnimation {
-        duration: Tokens.durationSidebarSlide
-        easing.type: Tokens.easingSidebarSlide
+        duration: Tokens.durationSlide
+        easing.type: Tokens.easingSlide
       }
     }
   }

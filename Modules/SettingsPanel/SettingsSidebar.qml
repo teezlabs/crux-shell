@@ -213,8 +213,8 @@ ColumnLayout {
 
             Behavior on Layout.preferredHeight {
               NumberAnimation {
-                duration: Tokens.durationPanel
-                easing.type: Tokens.easingPanel
+                duration: Tokens.durationQuick
+                easing.type: Tokens.easingQuick
               }
             }
 

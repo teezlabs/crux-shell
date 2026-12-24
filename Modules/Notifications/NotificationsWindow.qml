@@ -83,15 +83,15 @@ PanelWindow {
             target: card
             property: "opacity"
             to: 1
-            duration: Tokens.durationNotifEnter
-            easing.type: Tokens.easingNotifEnter
+            duration: Tokens.durationSlide
+            easing.type: Tokens.easingSlide
           }
           NumberAnimation {
             target: card
             property: "scale"
             to: 1
-            duration: Tokens.durationNotifEnter
-            easing.type: Tokens.easingNotifEnter
+            duration: Tokens.durationSlide
+            easing.type: Tokens.easingSlide
           }
         }
 
