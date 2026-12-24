@@ -37,6 +37,25 @@ ColumnLayout {
     size: NText.Size.BodySm
   }
 
+  // The lines glide up one row as the song moves on.
+  property real _shift: 0
+  Connections {
+    target: LyricsService
+    enabled: root.active
+    function onIndexChanged(): void {
+      glide.restart();
+    }
+  }
+  NumberAnimation {
+    id: glide
+    target: root
+    property: "_shift"
+    from: 18
+    to: 0
+    duration: Tokens.durationSlide
+    easing.type: Tokens.easingSlide
+  }
+
   Repeater {
     model: [-1, 0, 1]
 
@@ -47,6 +66,9 @@ ColumnLayout {
       readonly property var line: LyricsService.lines[LyricsService.index + modelData]
 
       Layout.fillWidth: true
+      transform: Translate {
+        y: root._shift
+      }
       // A blank row keeps the popup from changing height between lines.
       text: line ? (line.text || "♪") : " "
       horizontalAlignment: Text.AlignHCenter
