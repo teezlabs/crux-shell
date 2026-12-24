@@ -14,7 +14,7 @@ The panel saves to `~/.config/crux/settings.json` as you change things. You shou
 | Group | Id | Pages |
 | --- | --- | --- |
 | Home | `home` | |
-| Look | `look` | Wallpaper, Wallpaper colors, Color presets, Fonts & corners |
+| Look | `look` | Wallpaper, Wallpaper colors, Color presets, Fonts & corners, Saved looks |
 | Bar | `bar` | Position & size, Style, Widgets, Monitors |
 | Desktop | `desktopWidgets` | Widgets, Clock, Music, Weather |
 | Control Center | `controlCenter` | Cards, Tiles & shortcuts |

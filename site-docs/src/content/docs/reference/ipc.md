@@ -78,6 +78,9 @@ Example: `qs ipc -c crux call settings openTab audio`
 | `theme` | `schemes` | List the color presets | one per line |
 | `theme` | `scheme <name>` | Apply a color preset by name | |
 | `theme` | `current` | Report the preset in use | name, or `(wallpaper colors)` |
+| `looks` | `list` | List saved looks | one name per line |
+| `looks` | `apply <name>` | Switch to a saved look: wallpaper, colors and bar | `ok`, or an error |
+| `looks` | `save <name>` | Save the current look, replacing one with the same name | |
 | `wallpaper` | `set <path>` | Set the wallpaper, and re-theme from it if auto-theme is on | |
 | `wallpaper` | `retheme <scheme> <index>` | Regenerate colors from the current wallpaper with a matugen scheme (`scheme-content`, `scheme-expressive`, `scheme-fidelity`, …) and source-color index | |
 | `desktopWidgets` | `toggleEdit`, `startEdit`, `stopEdit` | Edit the desktop widget layout | |

@@ -140,6 +140,11 @@ ColumnLayout {
       visible: panel.path === "look/interface"
     }
 
+    LooksSubTab {
+      anchors.fill: parent
+      visible: panel.path === "look/saved"
+    }
+
     BarLayoutSubTab {
       anchors.fill: parent
       visible: panel.path === "bar/layout"

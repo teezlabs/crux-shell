@@ -77,7 +77,8 @@ NPanelWindow {
         { "id": "library", "label": "Wallpaper" },
         { "id": "theme", "label": "Wallpaper colors" },
         { "id": "presets", "label": "Color presets" },
-        { "id": "interface", "label": "Fonts & corners" }
+        { "id": "interface", "label": "Fonts & corners" },
+        { "id": "saved", "label": "Saved looks" }
       ]
     },
     {

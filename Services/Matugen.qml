@@ -205,9 +205,13 @@ Singleton {
 
   property string _pendingImagePath: ""
 
-  function generateFrom(imagePath) {
+  property bool _keepColors: false
+
+  // keepColors rewrites only the app templates and leaves crux's own colors alone.
+  function generateFrom(imagePath, keepColors) {
     if (!imagePath)
       return;
+    root._keepColors = keepColors === true;
     root.running = true;
     root.lastError = "";
     root._pendingImagePath = imagePath;
@@ -266,6 +270,11 @@ Singleton {
       root.running = false;
       if (exitCode !== 0) {
         root.lastError = stderrCollector.text || ("matugen exited " + exitCode);
+        return;
+      }
+      if (root._keepColors) {
+        root._runPostHooks();
+        Hooks.runColorGenerationHook();
         return;
       }
       try {
