@@ -26,6 +26,9 @@ Singleton {
   // [{time, text}] for the current track; empty when there are none.
   readonly property var lines: root.cache[root.key] || []
 
+  // True once it is known there are none, so not while still loading.
+  readonly property bool missing: root.title !== "" && (!root.artist || (root.cache[root.key] !== undefined && !root.lines.length))
+
   property int _tick: 0
   readonly property int index: {
     root._tick;
