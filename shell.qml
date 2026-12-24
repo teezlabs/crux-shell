@@ -74,16 +74,18 @@ ShellRoot {
       NightLightService.init();
       WindowCorners.init();
       ClipboardService.init();
-      applyReverseScroll();
+      // Off leaves the user's own Hyprland config alone.
+      if (Settings.data.general.reverseScroll)
+        applyReverseScroll();
     }
   }
 
-  // natural_scroll is a runtime Hyprland keyword, so it's applied on every boot and live on toggle.
+  // Set at runtime, so it's applied on every boot and live on toggle.
   Process {
     id: reverseScrollProc
   }
   function applyReverseScroll() {
-    reverseScrollProc.command = ["hyprctl", "keyword", "input:natural_scroll", Settings.data.general.reverseScroll ? "true" : "false"];
+    reverseScrollProc.command = ["hyprctl", "eval", "hl.config({ input = { natural_scroll = " + Settings.data.general.reverseScroll + " } })"];
     reverseScrollProc.running = true;
   }
   Connections {
