@@ -124,14 +124,14 @@ Item {
 
         Behavior on width {
           NumberAnimation {
-            duration: Tokens.durationPanel
-            easing.type: Tokens.easingPanel
+            duration: Tokens.durationQuick
+            easing.type: Tokens.easingQuick
           }
         }
         Behavior on height {
           NumberAnimation {
-            duration: Tokens.durationPanel
-            easing.type: Tokens.easingPanel
+            duration: Tokens.durationQuick
+            easing.type: Tokens.easingQuick
           }
         }
 

@@ -638,7 +638,7 @@ NPanelWindow {
         highlightRangeMode: ListView.StrictlyEnforceRange
         preferredHighlightBegin: (width - root._expandedWidth) / 2
         preferredHighlightEnd: (width + root._expandedWidth) / 2
-        highlightMoveDuration: Tokens.durationSidebarSlide
+        highlightMoveDuration: Tokens.durationSlide
         cacheBuffer: root._expandedWidth
         header: Item {
           width: (strip.width - root._expandedWidth) / 2
@@ -749,7 +749,7 @@ NPanelWindow {
               opacity: status === Image.Ready ? 1 : 0
               Behavior on opacity {
                 NumberAnimation {
-                  duration: Tokens.durationPanel
+                  duration: Tokens.durationQuick
                 }
               }
             }
@@ -909,7 +909,7 @@ NPanelWindow {
     opacity: root.previewFile ? 1 : 0
     Behavior on opacity {
       NumberAnimation {
-        duration: Tokens.durationPanel
+        duration: Tokens.durationQuick
       }
     }
 

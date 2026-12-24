@@ -119,8 +119,8 @@ Item {
         property: "opacity"
         from: 0
         to: 1
-        duration: Tokens.durationPanel
-        easing.type: Tokens.easingPanel
+        duration: Tokens.durationQuick
+        easing.type: Tokens.easingQuick
       }
 
       Chamfer {

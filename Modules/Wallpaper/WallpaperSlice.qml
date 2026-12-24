@@ -36,8 +36,8 @@ Item {
 
   Behavior on width {
     NumberAnimation {
-      duration: Tokens.durationSidebarSlide
-      easing.type: Tokens.easingSidebarSlide
+      duration: Tokens.durationSlide
+      easing.type: Tokens.easingSlide
     }
   }
 

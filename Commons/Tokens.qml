@@ -118,23 +118,19 @@ QtObject {
   readonly property int meterCellSpacing: 2
 
   // §7 Motion
-  readonly property int durationPanel: 140
-  readonly property int easingPanel: Easing.OutCubic
-  readonly property int durationOsdFade: 150
-  readonly property int easingOsdFade: Easing.OutQuad
-  readonly property int durationNotifEnter: 180
-  readonly property int easingNotifEnter: Easing.OutCubic
+  // Surfaces arriving or changing size.
+  readonly property int durationSlide: 200
+  readonly property int easingSlide: Easing.OutCubic
+  // Surfaces leaving, and small parts moving inside one.
+  readonly property int durationQuick: 140
+  readonly property int easingQuick: Easing.OutCubic
   readonly property int durationMeterFill: 90
   readonly property int easingMeterFill: Easing.Linear
-  readonly property int durationWorkspaceMarker: 110
-  readonly property int easingWorkspaceMarker: Easing.OutCubic
   readonly property int durationBarFade: 200
   // The bar moving to another edge: once to leave, once to arrive.
   readonly property int durationBarSlide: 200
   readonly property int easingBarSlideOut: Easing.InCubic
   readonly property int easingBarSlideIn: Easing.OutCubic
-  readonly property int durationSidebarSlide: 200
-  readonly property int easingSidebarSlide: Easing.OutCubic
   readonly property int durationCaretBlink: 500
   readonly property int durationDragLift: 120
   readonly property int durationDropPulse: 400

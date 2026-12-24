@@ -85,7 +85,7 @@ PanelWindow {
 
     Behavior on opacity {
       NumberAnimation {
-        duration: Tokens.durationOsdFade
+        duration: Tokens.durationQuick
       }
     }
 
