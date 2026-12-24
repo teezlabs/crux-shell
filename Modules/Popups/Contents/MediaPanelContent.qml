@@ -109,6 +109,12 @@ ColumnLayout {
       }
     }
 
+    LyricsView {
+      Layout.fillWidth: true
+      Layout.topMargin: Tokens.spaceSm
+      active: root.panelActive
+    }
+
     CcSpectrum {
       Layout.fillWidth: true
       Layout.topMargin: Tokens.spaceSm
