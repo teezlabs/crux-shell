@@ -27,7 +27,8 @@ PanelWindow {
   }
 
   WlrLayershell.namespace: "crux-tooltip"
-  WlrLayershell.layer: WlrLayer.Top
+  // Same layer as PopupHost; mapped on each show, so it lands above open popups.
+  WlrLayershell.layer: WlrLayer.Overlay
   WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
   exclusionMode: ExclusionMode.Ignore
 
