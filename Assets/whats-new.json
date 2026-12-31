@@ -42,7 +42,7 @@
       {
         "symbol": "tune",
         "title": "Small fixes",
-        "text": "Dragging bar widgets works again, thicker bar borders grow outward, and the DNS setting stays current.",
+        "text": "Dragging bar widgets works again, thicker bar borders grow outward, the DNS setting stays current, and tooltips show above open popups.",
         "page": ""
       }
     ]
