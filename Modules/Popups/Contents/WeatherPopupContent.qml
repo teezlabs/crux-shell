@@ -6,7 +6,7 @@ import qs.Widgets
 import qs.Modules.ControlCenter
 import qs.Modules.Popups
 
-// Weather now, the next 24 hours over a temperature curve, and the week's ranges on one shared scale.
+// Weather now, the next 24 hours over a dotted temperature curve, and the week's ranges on one shared scale.
 ColumnLayout {
   id: root
 
@@ -104,9 +104,10 @@ ColumnLayout {
           color: Colors.labelText
           size: NText.Size.LabelXs
         }
-        NText {
+        NDotText {
+          Layout.topMargin: Tokens.spaceXs
+          Layout.bottomMargin: Tokens.spaceSm
           text: isNaN(Weather.currentTempF) ? "--°" : Math.round(Weather.currentTempF) + "°"
-          size: NText.Size.Title
         }
         NText {
           text: Weather.description(Weather.currentWeatherCode)
@@ -242,10 +243,12 @@ ColumnLayout {
 
         // Canvas colours aren't bindings, so repaint on a theme change.
         readonly property color lineColor: Colors.primary
+        readonly property color hourColor: Colors.surfaceText
         readonly property var points: root.hours
 
         onWidthChanged: requestPaint()
         onLineColorChanged: requestPaint()
+        onHourColorChanged: requestPaint()
         onPointsChanged: requestPaint()
 
         onPaint: {
@@ -255,36 +258,22 @@ ColumnLayout {
           if (pts.length < 2)
             return;
 
-          const path = () => {
-            ctx.moveTo(pts[0][0], pts[0][1]);
-            for (let i = 1; i < pts.length; i++) {
-              const mx = (pts[i - 1][0] + pts[i][0]) / 2;
-              ctx.bezierCurveTo(mx, pts[i - 1][1], mx, pts[i][1], pts[i][0], pts[i][1]);
-            }
-          };
+          // Columns of dots filled up to the curve, with a column on every hour shown.
+          const perHour = Math.max(1, Math.round(hoursArea.columnWidth / 7));
           const bottom = hoursArea.curveTop + hoursArea.curveHeight;
-
-          ctx.beginPath();
-          path();
-          ctx.lineTo(pts[pts.length - 1][0], bottom);
-          ctx.lineTo(pts[0][0], bottom);
-          ctx.closePath();
-          const grad = ctx.createLinearGradient(0, hoursArea.curveTop, 0, bottom);
-          grad.addColorStop(0, Colors.alpha(lineColor, 0.35));
-          grad.addColorStop(1, Colors.alpha(lineColor, 0));
-          ctx.fillStyle = grad;
-          ctx.fill();
-
-          ctx.beginPath();
-          path();
-          ctx.strokeStyle = lineColor;
-          ctx.lineWidth = 1.6;
-          ctx.stroke();
-
-          // Square markers: crux has no round shapes.
-          ctx.fillStyle = lineColor;
-          for (const p of pts)
-            ctx.fillRect(p[0] - 2, p[1] - 2, 4, 4);
+          for (let c = 0; c <= (pts.length - 1) * perHour; c++) {
+            const i = Math.min(pts.length - 2, Math.floor(c / perHour));
+            const t = c / perHour - i;
+            const top = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t * t * (3 - 2 * t);
+            const x = pts[0][0] + c * hoursArea.columnWidth / perHour;
+            const rows = Math.floor((bottom - top) / 6 + 0.01);
+            for (let r = 0; r <= rows; r++) {
+              ctx.fillStyle = r < rows ? Colors.alpha(lineColor, 0.1 + 0.3 * r / rows) : c % perHour === 0 ? hourColor : lineColor;
+              ctx.beginPath();
+              ctx.arc(x, bottom - r * 6, 2, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
         }
       }
 
@@ -328,19 +317,22 @@ ColumnLayout {
             font.weight: Font.DemiBold
           }
 
-          // Rain chance as a bar on a faint track.
-          Rectangle {
+          // Rain chance as three dots, lit from the bottom.
+          Column {
             y: hoursArea.rainTop
             anchors.horizontalCenter: parent.horizontalCenter
-            width: 4
-            height: hoursArea.rainHeight
-            color: Colors.alpha(Colors.surfaceContainerHigh, 0.8)
+            spacing: 3
 
-            Rectangle {
-              anchors.bottom: parent.bottom
-              width: parent.width
-              height: hour.modelData.rain > 0 ? Math.max(2, parent.height * hour.modelData.rain / 100) : 0
-              color: Colors.alpha(Colors.primary, hour.modelData.rain >= hoursArea.rainShown ? 1 : 0.45)
+            Repeater {
+              model: 3
+
+              Rectangle {
+                required property int index
+                width: 4
+                height: 4
+                radius: 2
+                color: Math.ceil(hour.modelData.rain * 3 / 100) >= 3 - index ? Colors.alpha(Colors.primary, hour.modelData.rain >= hoursArea.rainShown ? 1 : 0.45) : Colors.dotOff
+              }
             }
           }
 
@@ -428,29 +420,29 @@ ColumnLayout {
 
           readonly property real span: Math.max(1, root.weekMax - root.weekMin)
 
-          Rectangle {
-            anchors.fill: parent
-            color: Colors.surfaceContainerHigh
-          }
+          readonly property real from: (day.modelData.tempMinF - root.weekMin) / span
+          readonly property real to: (day.modelData.tempMaxF - root.weekMin) / span
 
-          Rectangle {
-            x: parent.width * (day.modelData.tempMinF - root.weekMin) / range.span
-            width: Math.max(parent.height, parent.width * (day.modelData.tempMaxF - day.modelData.tempMinF) / range.span)
-            height: parent.height
-            gradient: Gradient {
-              orientation: Gradient.Horizontal
-              GradientStop {
-                position: 0
-                color: Colors.primary
-              }
-              GradientStop {
-                position: 1
-                color: Colors.tertiary
-              }
+          Repeater {
+            id: rangeDots
+            model: Math.floor((range.width + 3) / 7)
+
+            Rectangle {
+              required property int index
+              readonly property real ratio: index / Math.max(1, rangeDots.count - 1)
+              // Half a dot of slack, so a day with no spread still lights one.
+              readonly property real slack: 0.5 / Math.max(1, rangeDots.count - 1)
+              readonly property real warmth: Math.max(0, Math.min(1, (ratio - range.from) / Math.max(0.01, range.to - range.from)))
+              x: Math.round(ratio * (range.width - width))
+              anchors.verticalCenter: parent.verticalCenter
+              width: 4
+              height: 4
+              radius: 2
+              color: ratio >= range.from - slack && ratio <= range.to + slack ? Qt.tint(Colors.primary, Colors.alpha(Colors.tertiary, warmth)) : Colors.dotOff
             }
           }
 
-          // The current temperature on today's bar.
+          // The current temperature on today's row.
           Rectangle {
             visible: day.index === 0 && !isNaN(Weather.currentTempF)
             readonly property real ratio: (Weather.currentTempF - root.weekMin) / range.span
@@ -458,7 +450,7 @@ ColumnLayout {
             anchors.verticalCenter: parent.verticalCenter
             width: 10
             height: 10
-            rotation: 45
+            radius: 5
             color: Colors.surfaceText
             border.width: Tokens.borderMarker
             border.color: Colors.surface
