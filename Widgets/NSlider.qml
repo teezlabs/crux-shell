@@ -9,6 +9,8 @@ Item {
   property real to: 1
   property real value: 0
   property real stepSize: 0
+  // Dots in place of the solid track.
+  property bool dotted: false
   signal moved(real value)
 
   implicitWidth: 200
@@ -35,7 +37,7 @@ Item {
     anchors.verticalCenter: parent.verticalCenter
     width: Math.max(0, thumb.x - 4)
     height: 8
-    visible: width > 2
+    visible: !root.dotted && width > 2
     chamferSize: Tokens.chamferModule / 2
     cutBottomLeft: true
     fillColor: Colors.primary
@@ -45,10 +47,29 @@ Item {
     x: thumb.x + thumb.width + 4
     width: Math.max(0, root.width - x)
     height: 8
-    visible: width > 2
+    visible: !root.dotted && width > 2
     chamferSize: Tokens.chamferModule / 2
     cutTopRight: true
     fillColor: Colors.flatHover
+  }
+
+  Repeater {
+    id: dots
+    readonly property int pitch: 7
+    model: root.dotted ? Math.floor((root.width + 3) / pitch) : 0
+
+    delegate: Rectangle {
+      required property int index
+      anchors.verticalCenter: parent.verticalCenter
+      // Spread over the whole width, so the last dot ends flush.
+      x: Math.round(index * (root.width - width) / Math.max(1, dots.count - 1))
+      width: 4
+      height: 4
+      radius: 2
+      // The handle keeps a gap around itself.
+      visible: x + width <= thumb.x - 2 || x >= thumb.x + thumb.width + 2
+      color: x < thumb.x ? Colors.primary : Colors.dotOff
+    }
   }
 
   Rectangle {

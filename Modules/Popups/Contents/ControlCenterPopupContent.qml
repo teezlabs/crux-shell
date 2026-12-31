@@ -471,6 +471,7 @@ Item {
           }
 
           NSlider {
+            dotted: true
             to: 100
             Layout.fillWidth: true
             value: level.pct
@@ -575,6 +576,7 @@ Item {
             color: Colors.labelText
           }
           NSlider {
+            dotted: true
             to: 100
             implicitHeight: 14
             Layout.fillWidth: true
@@ -650,9 +652,9 @@ Item {
           ColumnLayout {
             Layout.fillWidth: true
             spacing: 0
-            NText {
+            NDotText {
+              Layout.bottomMargin: Tokens.spaceSm
               text: Math.round(Weather.currentTempF) + "°"
-              size: NText.Size.Title
             }
             NText {
               Layout.fillWidth: true

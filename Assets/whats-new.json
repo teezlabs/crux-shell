@@ -35,8 +35,8 @@
       },
       {
         "symbol": "notifications",
-        "title": "Notifications follow your theme",
-        "text": "Cards are tinted with your accent color, and the bar and its panels now cast a soft shadow.",
+        "title": "Visual touches",
+        "text": "Notifications use your accent color, the bar and panels cast a shadow, and Control Center has dotted gauges and sliders.",
         "page": ""
       },
       {
