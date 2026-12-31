@@ -955,3 +955,7 @@ The grown shape's chamfer is longer by `grow * (1.5 - sqrt 2)` (`chamferExtra`),
 ## Dot-matrix accents
 
 Added 2026-12-30 at the user's request for Nothing-style (the phone brand) styling, limited to accents in the Control Center and the weather popup, in the wallpaper's colors. `NDotText` draws its own 5x7 digits instead of loading a dot-matrix font: it needs twelve characters, whole-pixel dots stay sharp at this size, and the font (Doto) is 457 KB. `NSlider` keeps its bar handle when `dotted`, so the exact value still reads between dots, and settings sliders stay solid. `CircularGauge` has no switch, since only the Control Center and the system stats panel use it.
+
+The bar's clock and workspaces and the desktop clock were drawn in dots too, and put back the same day at the user's request.
+
+`CcSpectrum` samples cava at 30 fps and repaints only when a dot moves. The first version drew circles on every 60 fps frame and used about twice the CPU of the curve it replaced; this one uses less than the curve did, measured offscreen with the same fake cava input.

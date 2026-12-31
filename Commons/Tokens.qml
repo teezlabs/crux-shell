@@ -109,8 +109,6 @@ QtObject {
   readonly property int meterControlCenterCellHeight: 9
   readonly property int meterTelemetryCells: 18
   readonly property int meterTelemetryCellHeight: 5
-  readonly property int meterMediaSeekCells: 20
-  readonly property int meterMediaSeekCellHeight: 5
   readonly property int meterSidebarSeekCells: 12
   readonly property int meterSidebarSeekCellHeight: 4
   readonly property int meterBarBatteryCells: 5
