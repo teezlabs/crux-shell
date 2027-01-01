@@ -471,7 +471,7 @@ Item {
           }
 
           NSlider {
-            dotted: true
+            dotted: Settings.data.controlCenter.dotted
             to: 100
             Layout.fillWidth: true
             value: level.pct
@@ -576,7 +576,7 @@ Item {
             color: Colors.labelText
           }
           NSlider {
-            dotted: true
+            dotted: Settings.data.controlCenter.dotted
             to: 100
             implicitHeight: 14
             Layout.fillWidth: true
@@ -653,8 +653,14 @@ Item {
             Layout.fillWidth: true
             spacing: 0
             NDotText {
+              visible: Settings.data.controlCenter.dotted
               Layout.bottomMargin: Tokens.spaceSm
               text: Math.round(Weather.currentTempF) + "°"
+            }
+            NText {
+              visible: !Settings.data.controlCenter.dotted
+              text: Math.round(Weather.currentTempF) + "°"
+              size: NText.Size.Title
             }
             NText {
               Layout.fillWidth: true

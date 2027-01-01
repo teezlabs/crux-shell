@@ -116,7 +116,7 @@ ColumnLayout {
   }
 
   NSlider {
-    dotted: true
+    dotted: Settings.data.controlCenter.dotted
     to: 100
     Layout.fillWidth: true
     visible: !!root.activePlayer

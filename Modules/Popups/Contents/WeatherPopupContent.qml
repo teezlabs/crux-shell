@@ -6,7 +6,7 @@ import qs.Widgets
 import qs.Modules.ControlCenter
 import qs.Modules.Popups
 
-// Weather now, the next 24 hours over a dotted temperature curve, and the week's ranges on one shared scale.
+// Weather now, the next 24 hours over a temperature curve, and the week's ranges on one shared scale.
 ColumnLayout {
   id: root
 
@@ -105,9 +105,15 @@ ColumnLayout {
           size: NText.Size.LabelXs
         }
         NDotText {
+          visible: Settings.data.controlCenter.dotted
           Layout.topMargin: Tokens.spaceXs
           Layout.bottomMargin: Tokens.spaceSm
           text: isNaN(Weather.currentTempF) ? "--°" : Math.round(Weather.currentTempF) + "°"
+        }
+        NText {
+          visible: !Settings.data.controlCenter.dotted
+          text: isNaN(Weather.currentTempF) ? "--°" : Math.round(Weather.currentTempF) + "°"
+          size: NText.Size.Title
         }
         NText {
           text: Weather.description(Weather.currentWeatherCode)
@@ -245,11 +251,13 @@ ColumnLayout {
         readonly property color lineColor: Colors.primary
         readonly property color hourColor: Colors.surfaceText
         readonly property var points: root.hours
+        readonly property bool dotted: Settings.data.controlCenter.dotted
 
         onWidthChanged: requestPaint()
         onLineColorChanged: requestPaint()
         onHourColorChanged: requestPaint()
         onPointsChanged: requestPaint()
+        onDottedChanged: requestPaint()
 
         onPaint: {
           const ctx = getContext("2d");
@@ -258,9 +266,42 @@ ColumnLayout {
           if (pts.length < 2)
             return;
 
+          const bottom = hoursArea.curveTop + hoursArea.curveHeight;
+          if (!dotted) {
+            const path = () => {
+              ctx.moveTo(pts[0][0], pts[0][1]);
+              for (let i = 1; i < pts.length; i++) {
+                const mx = (pts[i - 1][0] + pts[i][0]) / 2;
+                ctx.bezierCurveTo(mx, pts[i - 1][1], mx, pts[i][1], pts[i][0], pts[i][1]);
+              }
+            };
+
+            ctx.beginPath();
+            path();
+            ctx.lineTo(pts[pts.length - 1][0], bottom);
+            ctx.lineTo(pts[0][0], bottom);
+            ctx.closePath();
+            const grad = ctx.createLinearGradient(0, hoursArea.curveTop, 0, bottom);
+            grad.addColorStop(0, Colors.alpha(lineColor, 0.35));
+            grad.addColorStop(1, Colors.alpha(lineColor, 0));
+            ctx.fillStyle = grad;
+            ctx.fill();
+
+            ctx.beginPath();
+            path();
+            ctx.strokeStyle = lineColor;
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+
+            // Square markers: crux has no round shapes.
+            ctx.fillStyle = lineColor;
+            for (const p of pts)
+              ctx.fillRect(p[0] - 2, p[1] - 2, 4, 4);
+            return;
+          }
+
           // Columns of dots filled up to the curve, with a column on every hour shown.
           const perHour = Math.max(1, Math.round(hoursArea.columnWidth / 7));
-          const bottom = hoursArea.curveTop + hoursArea.curveHeight;
           for (let c = 0; c <= (pts.length - 1) * perHour; c++) {
             const i = Math.min(pts.length - 2, Math.floor(c / perHour));
             const t = c / perHour - i;
@@ -317,8 +358,26 @@ ColumnLayout {
             font.weight: Font.DemiBold
           }
 
-          // Rain chance as three dots, lit from the bottom.
+          // Rain chance as a bar on a faint track.
+          Rectangle {
+            visible: !Settings.data.controlCenter.dotted
+            y: hoursArea.rainTop
+            anchors.horizontalCenter: parent.horizontalCenter
+            width: 4
+            height: hoursArea.rainHeight
+            color: Colors.alpha(Colors.surfaceContainerHigh, 0.8)
+
+            Rectangle {
+              anchors.bottom: parent.bottom
+              width: parent.width
+              height: hour.modelData.rain > 0 ? Math.max(2, parent.height * hour.modelData.rain / 100) : 0
+              color: Colors.alpha(Colors.primary, hour.modelData.rain >= hoursArea.rainShown ? 1 : 0.45)
+            }
+          }
+
+          // Or as three dots, lit from the bottom.
           Column {
+            visible: Settings.data.controlCenter.dotted
             y: hoursArea.rainTop
             anchors.horizontalCenter: parent.horizontalCenter
             spacing: 3
@@ -423,9 +482,33 @@ ColumnLayout {
           readonly property real from: (day.modelData.tempMinF - root.weekMin) / span
           readonly property real to: (day.modelData.tempMaxF - root.weekMin) / span
 
+          Rectangle {
+            visible: !Settings.data.controlCenter.dotted
+            anchors.fill: parent
+            color: Colors.surfaceContainerHigh
+          }
+
+          Rectangle {
+            visible: !Settings.data.controlCenter.dotted
+            x: parent.width * (day.modelData.tempMinF - root.weekMin) / range.span
+            width: Math.max(parent.height, parent.width * (day.modelData.tempMaxF - day.modelData.tempMinF) / range.span)
+            height: parent.height
+            gradient: Gradient {
+              orientation: Gradient.Horizontal
+              GradientStop {
+                position: 0
+                color: Colors.primary
+              }
+              GradientStop {
+                position: 1
+                color: Colors.tertiary
+              }
+            }
+          }
+
           Repeater {
             id: rangeDots
-            model: Math.floor((range.width + 3) / 7)
+            model: !Settings.data.controlCenter.dotted ? 0 : Math.floor((range.width + 3) / 7)
 
             Rectangle {
               required property int index
@@ -450,7 +533,8 @@ ColumnLayout {
             anchors.verticalCenter: parent.verticalCenter
             width: 10
             height: 10
-            radius: 5
+            radius: Settings.data.controlCenter.dotted ? 5 : 0
+            rotation: Settings.data.controlCenter.dotted ? 0 : 45
             color: Colors.surfaceText
             border.width: Tokens.borderMarker
             border.color: Colors.surface

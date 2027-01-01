@@ -954,7 +954,9 @@ The grown shape's chamfer is longer by `grow * (1.5 - sqrt 2)` (`chamferExtra`),
 
 ## Dot-matrix accents
 
-Added 2026-12-30 at the user's request for Nothing-style (the phone brand) styling, limited to accents in the Control Center and the weather popup, in the wallpaper's colors. `NDotText` draws its own 5x7 digits instead of loading a dot-matrix font: it needs twelve characters, whole-pixel dots stay sharp at this size, and the font (Doto) is 457 KB. `NSlider` keeps its bar handle when `dotted`, so the exact value still reads between dots, and settings sliders stay solid. `CircularGauge` has no switch, since only the Control Center and the system stats panel use it.
+Added 2026-12-30 at the user's request for Nothing-style (the phone brand) styling, limited to accents in the Control Center and the weather popup, in the wallpaper's colors. `NDotText` draws its own 5x7 digits instead of loading a dot-matrix font: it needs twelve characters, whole-pixel dots stay sharp at this size, and the font (Doto) is 457 KB. `NSlider` keeps its bar handle when `dotted`, so the exact value still reads between dots, and settings sliders stay solid. `CircularGauge` reads the setting itself, since only the Control Center and the system stats panel use it.
+
+`controlCenter.dotted` (added 2026-12-31) picks dots or the earlier solid drawing. It covers the weather, music and stats popups too because the Control Center opens those same contents as its pages, and the desktop music card because it shares the spectrum.
 
 The bar's clock and workspaces and the desktop clock were drawn in dots too, and put back the same day at the user's request.
 

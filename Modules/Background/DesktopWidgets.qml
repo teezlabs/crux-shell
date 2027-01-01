@@ -355,7 +355,7 @@ Variants {
               elide: Text.ElideRight
             }
             NSlider {
-              dotted: true
+              dotted: Settings.data.controlCenter.dotted
               to: 100
               implicitHeight: 14
               Layout.fillWidth: true

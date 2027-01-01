@@ -76,6 +76,7 @@ Item {
     { "label": "Show weather card", "description": "Toggle the forecast card in the Control Center popup", "tab": "controlCenter", "subTab": "cards", "keywords": "forecast weather" },
     { "label": "Temperature unit", "description": "Fahrenheit or Celsius for the weather card", "tab": "advanced", "subTab": "region", "keywords": "fahrenheit celsius degrees" },
     { "label": "Control Center cards", "description": "Reorder or hide the cards in the Control Center", "tab": "controlCenter", "subTab": "cards", "keywords": "order hide drag reorder media notifications homelab stats" },
+    { "label": "Control Center style", "description": "Draw charts and sliders in dots or solid", "tab": "controlCenter", "subTab": "cards", "keywords": "dot matrix dotted solid nothing gauges weather music" },
     { "label": "Shortcut buttons", "description": "Choose and order the Control Center's shortcut buttons", "tab": "controlCenter", "subTab": "buttons", "keywords": "control center shortcuts buttons actions record lock clipboard" },
     { "label": "Toggle tiles", "description": "Choose and order the Control Center's toggle tiles", "tab": "controlCenter", "subTab": "buttons", "keywords": "control center quick toggles tiles wifi bluetooth" },
     { "label": "Screenshot command", "description": "Command run by the screenshot shortcut", "tab": "controlCenter", "subTab": "buttons", "keywords": "capture rishot screenshot" },

@@ -36,8 +36,8 @@
       {
         "symbol": "notifications",
         "title": "Visual touches",
-        "text": "Notifications use your accent color, the bar and panels cast a shadow, and Control Center, weather and music use dots.",
-        "page": ""
+        "text": "Notifications use your accent color, the bar and panels cast a shadow, and Control Center, weather and music use dots, or solid shapes if you prefer.",
+        "page": "controlCenter/cards"
       },
       {
         "symbol": "tune",

@@ -2,12 +2,12 @@ import QtQuick
 import qs.Commons
 import qs.Widgets
 
-// Dotted ring gauge for Control Center telemetry, a deliberate exception to the no-radius rule.
+// Ring gauge, dotted or solid, for Control Center telemetry, a deliberate exception to the no-radius rule.
 Item {
   id: root
 
   property real percent: 0 // 0..100
-  property color trackColor: Colors.dotOff
+  property color trackColor: Settings.data.controlCenter.dotted ? Colors.dotOff : Colors.surfaceContainerHigh
   property color fillColor: Colors.primary
   property string value: ""
   property string label: ""
@@ -21,6 +21,8 @@ Item {
     readonly property real pct: root.percent
     readonly property color track: root.trackColor
     readonly property color fill: root.fillColor
+    readonly property bool dotted: Settings.data.controlCenter.dotted
+    onDottedChanged: requestPaint()
     onPctChanged: requestPaint()
     onTrackChanged: requestPaint()
     onFillChanged: requestPaint()
@@ -32,8 +34,25 @@ Item {
       var r = Math.min(width, height) / 2 - 4;
       var start = Math.PI * 0.75;
       var span = Math.PI * 1.5;
-      var dots = 19;
       var frac = Math.max(0, Math.min(1, pct / 100));
+
+      if (!dotted) {
+        ctx.lineCap = "round";
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = track;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, start, start + span);
+        ctx.stroke();
+        if (frac > 0) {
+          ctx.strokeStyle = fill;
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, start, start + span * frac);
+          ctx.stroke();
+        }
+        return;
+      }
+
+      var dots = 19;
       var lit = frac > 0 ? Math.max(1, Math.round(frac * dots)) : 0;
 
       for (var i = 0; i < dots; i++) {

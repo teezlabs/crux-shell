@@ -6,7 +6,7 @@ import qs.Modules.SettingsPanel.Controls
 import qs.Services
 import qs.Widgets
 
-// The Control Center's cards: order, visibility, and the weather setting.
+// The Control Center's cards: order, visibility, style, and the weather setting.
 NScrollView {
   id: root
   contentHeight: col.implicitHeight
@@ -40,6 +40,28 @@ NScrollView {
         Settings.data.controlCenter.cardOrder = list;
       }
       onToggled: (index, on) => CcCardRegistry.setOn(CcCardRegistry.order[index], on)
+    }
+  }
+
+  SettingsSection {
+    title: "Style"
+
+    SettingRow {
+      label: "Charts and sliders"
+      description: "Also changes the weather, music and system stats popups, and the desktop music card."
+
+      NSegmented {
+        model: [{
+            "key": "dots",
+            "label": "Dots"
+          }, {
+            "key": "solid",
+            "label": "Solid"
+          }]
+        currentKey: Settings.data.controlCenter.dotted ? "dots" : "solid"
+        uppercase: false
+        onSelected: key => Settings.data.controlCenter.dotted = key === "dots"
+      }
     }
   }
 
