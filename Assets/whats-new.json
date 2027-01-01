@@ -1,7 +1,8 @@
 [
   {
-    "id": "2026-12-no-sidebar",
-    "version": "",
+    "id": "2026-12-0.5.5",
+    "version": "0.5.5",
+    "date": "December 2026",
     "items": [
       {
         "symbol": "brush",
@@ -42,7 +43,7 @@
       {
         "symbol": "tune",
         "title": "Small fixes",
-        "text": "Dragging bar widgets works again, thicker bar borders grow outward, the DNS setting stays current, and tooltips show above open popups.",
+        "text": "Dragging bar widgets works again, thicker bar borders grow outward, the DNS setting stays current, tooltips show above open popups, the weather loads after a reboot, and yazi shows which row you are on.",
         "page": ""
       }
     ]
