@@ -123,6 +123,7 @@ ColumnLayout {
     }
 
     NSlider {
+      dotted: Settings.data.controlCenter.dotted
       to: 100
       Layout.fillWidth: true
       Layout.topMargin: Tokens.spaceSm

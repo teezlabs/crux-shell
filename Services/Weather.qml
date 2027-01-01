@@ -157,7 +157,7 @@ Singleton {
     root.ready = true;
   }
 
-  // Geolocation is fetched once; only the forecast refreshes.
+  // Geolocation is fetched until it succeeds once; only the forecast refreshes.
   Component.onCompleted: geoProc.running = true
 
   Connections {
@@ -172,6 +172,14 @@ Singleton {
     running: true
     repeat: true
     onTriggered: root.refreshForecast()
+  }
+
+  // After a failed fetch: at login crux is often up before the network.
+  Timer {
+    interval: 15 * 1000
+    running: root.lastError !== ""
+    repeat: true
+    onTriggered: root.refresh()
   }
 
   // WMO codes collapsed to the categories WeatherIcon draws.

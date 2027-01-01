@@ -5,7 +5,8 @@ Crux follows the spec in `docs/Quickshell Hyprland Shell v2.pdf`. `Commons/Token
 ## Current direction
 
 - Outlined panels, Control Center circles, round sliders and ring gauges
-- Every corner is a chamfer. No radii anywhere.
+- Every corner is a chamfer. No radii anywhere, except the dots below
+- Dot-matrix accents, after Nothing's phones, in the Control Center and the weather popup: `NDotText` for the temperature, dotted charts in `WeatherPopupContent`, `CcSpectrum` and the seek sliders wherever music shows (Control Center, media popup and page, desktop card), `dotted: true` on `NSlider`, and `CircularGauge`'s ring. `controlCenter.dotted` switches them all back to the solid drawing; anything new in dots needs both. Accents only: body text, panels and theme colors stay as they are
 - Workspaces: a filled cell marks the focused workspace; the accent edge mark and accent number mark the workspace each monitor is showing, so the unfocused monitor still reads
 - **Direction D was reverted on 2026-10-17** (fill-only, no outlines, cut squares, segmented meters). Commit `6623f0b` undid it. Don't reapply D-style changes unless asked
 

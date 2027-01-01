@@ -115,15 +115,13 @@ ColumnLayout {
     }
   }
 
-  SegMeter {
+  NSlider {
+    dotted: Settings.data.controlCenter.dotted
+    to: 100
     Layout.fillWidth: true
     visible: !!root.activePlayer
-    cellCount: Tokens.meterMediaSeekCells
-    cellHeight: Tokens.meterMediaSeekCellHeight
     value: root.length > 0 ? (root.position / root.length) * 100 : 0
-    interactive: !!root.activePlayer && root.activePlayer.canSeek
-    filledColor: Colors.primary
-    emptyColor: Colors.surfaceContainerHigh
+    enabled: !!root.activePlayer && root.activePlayer.canSeek
     onMoved: pct => {
       if (root.activePlayer && root.activePlayer.canSeek)
         root.activePlayer.position = (pct / 100) * root.length;

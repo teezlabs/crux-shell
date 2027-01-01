@@ -2,14 +2,11 @@ import QtQuick
 import qs.Commons
 import qs.Services
 
-// FFT bands from SpectrumService drawn like the weather curve: a smooth line over a fading fill. Holds cava only while `running`.
+// FFT bands from SpectrumService drawn like the weather curve: columns of dots, or a smooth line over a fading fill. Holds cava only while `running`.
 Item {
   id: root
 
   property bool running: false
-  // Square markers on each band, as on the weather curve; off where they'd crowd.
-  property bool markers: true
-
   implicitHeight: 28
 
   onRunningChanged: running ? SpectrumService.acquire() : SpectrumService.release()
@@ -24,18 +21,65 @@ Item {
 
     // Canvas colours aren't bindings, so repaint on a theme change.
     readonly property color lineColor: Colors.primary
-    readonly property var values: SpectrumService.values
+    readonly property bool dotted: Settings.data.controlCenter.dotted
+    readonly property int pitch: 5
+    readonly property int dot: 3
+    readonly property int columns: Math.floor((width + pitch - dot) / pitch)
+    readonly property int rows: Math.floor((height + pitch - dot) / pitch)
+    // The lit row of each column. A string, so frames that move no dot don't repaint.
+    property string tops: ""
 
+    function sample() {
+      const raw = SpectrumService.values;
+      const out = [];
+      for (let c = 0; c < columns; c++) {
+        const at = c / Math.max(1, columns - 1) * (raw.length - 1);
+        const i = Math.max(0, Math.min(raw.length - 2, Math.floor(at)));
+        const level = raw.length < 2 ? 0 : raw[i] + (raw[i + 1] - raw[i]) * (at - i);
+        out.push(Math.round(Math.max(0, Math.min(1, level)) * (rows - 1)));
+      }
+      curve.tops = out.join(" ");
+    }
+
+    // Half of cava's rate: every repaint redraws the whole popup window, and dots move in steps anyway.
+    Timer {
+      interval: 33
+      running: root.running && curve.dotted
+      repeat: true
+      onTriggered: curve.sample()
+    }
+
+    onColumnsChanged: sample()
+    onRowsChanged: sample()
     onWidthChanged: requestPaint()
     onHeightChanged: requestPaint()
     onLineColorChanged: requestPaint()
-    onValuesChanged: requestPaint()
+    onTopsChanged: requestPaint()
+    onDottedChanged: {
+      sample();
+      requestPaint();
+    }
+
+    Connections {
+      target: SpectrumService
+      enabled: root.running && !curve.dotted
+      function onValuesChanged() {
+        curve.requestPaint();
+      }
+    }
 
     onPaint: {
       const ctx = getContext("2d");
       ctx.reset();
+      if (dotted)
+        paintDots(ctx);
+      else
+        paintLine(ctx);
+    }
+
+    function paintLine(ctx) {
       // Neighbouring bands averaged in pairs, so the markers sit about as far apart as the weather curve's.
-      const raw = curve.values || [];
+      const raw = SpectrumService.values || [];
       const v = [];
       for (let i = 0; i + 1 < raw.length; i += 2)
         v.push((raw[i] + raw[i + 1]) / 2);
@@ -74,12 +118,26 @@ Item {
       ctx.lineWidth = 1.6;
       ctx.stroke();
 
-      if (!root.markers)
-        return;
       // Square markers: crux has no round shapes.
       ctx.fillStyle = lineColor;
       for (const p of pts)
         ctx.fillRect(p[0] - 1.5, p[1] - 1.5, 3, 3);
+    }
+
+    function paintDots(ctx) {
+      const left = Math.floor((width - columns * pitch + pitch - dot) / 2);
+      const bottom = Math.round(height) - dot;
+      const lit = curve.tops.split(" ").map(Number);
+
+      // Squares: at 3px they read as dots, and they're cheaper to draw.
+      // Every column keeps its bottom dot, so silence is a row of dots.
+      ctx.fillStyle = Colors.alpha(lineColor, 0.35);
+      for (let c = 0; c < columns; c++)
+        for (let r = 0; r < lit[c]; r++)
+          ctx.fillRect(left + c * pitch, bottom - r * pitch, dot, dot);
+      ctx.fillStyle = lineColor;
+      for (let c = 0; c < columns; c++)
+        ctx.fillRect(left + c * pitch, bottom - lit[c] * pitch, dot, dot);
     }
   }
 }

@@ -951,3 +951,13 @@ The Border width setting grows the bar's outline outward: at 1px it looks as it 
 The grown shape's chamfer is longer by `grow * (1.5 - sqrt 2)` (`chamferExtra`), which keeps the stroke's inner diagonal exactly where the 1px stroke's was. Joined SlideCards grow the same way on every side but the bar's, and still start 1px inside the strip so they cover its line.
 
 `Chamfer.outline()` moves an inset ring's cut further in than a true parallel offset (by `inset / sqrt 2` across the diagonal), so a stroke's outer diagonal sits inside the fill's edge and a dark sliver of fill shows past it. At 1px that's a third of a pixel and part of the look; at 4px it was 1.4px and read as the border being clipped at the cut corners. Grown shapes widen the fill's cut by `grow / 2` (`fillCutExtra`), which holds the sliver at its 1px size without touching the stroke.
+
+## Dot-matrix accents
+
+Added 2026-12-30 at the user's request for Nothing-style (the phone brand) styling, limited to accents in the Control Center and the weather popup, in the wallpaper's colors. `NDotText` draws its own 5x7 digits instead of loading a dot-matrix font: it needs twelve characters, whole-pixel dots stay sharp at this size, and the font (Doto) is 457 KB. `NSlider` keeps its bar handle when `dotted`, so the exact value still reads between dots, and settings sliders stay solid. `CircularGauge` reads the setting itself, since only the Control Center and the system stats panel use it.
+
+`controlCenter.dotted` (added 2026-12-31) picks dots or the earlier solid drawing. It covers the weather, music and stats popups too because the Control Center opens those same contents as its pages, and the desktop music card because it shares the spectrum.
+
+The bar's clock and workspaces and the desktop clock were drawn in dots too, and put back the same day at the user's request.
+
+`CcSpectrum` samples cava at 30 fps and repaints only when a dot moves. The first version drew circles on every 60 fps frame and used about twice the CPU of the curve it replaced; this one uses less than the curve did, measured offscreen with the same fake cava input.
